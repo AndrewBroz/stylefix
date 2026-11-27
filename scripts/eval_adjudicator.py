@@ -101,23 +101,24 @@ def build_quote_items() -> list[Item]:
     return items
 
 
+# The target spelling of each capitalised or quoted case word.
+SPELLING = {"Labour": "Labor", "Centre": "Center", "Colour": "Color", "Defence": "Defense",
+            "Color": "Colour", "colour": "color"}
+
+
 def build_items() -> list[Item]:
+    """Items as the API builds them, so the eval measures the real prompt."""
     items = []
     for i, (target, word, sentence, _gold) in enumerate(CASES, 1):
         cand = candidates.lookup(target, word)
         if cand:
-            options, rule = cand.options, cand.rule
-        elif word[:1].isupper():
-            us_or_uk = {"Labour": "Labor", "Centre": "Center", "Colour": "Color",
-                        "Defence": "Defense", "Color": "Colour"}[word]
-            options = (us_or_uk, "KEEP")
-            rule = "Capitalised mid-sentence: may be a proper name or title. Otherwise use the target spelling."
+            options, rule, explain = cand.options, cand.rule, cand.explain
         else:
-            options = ("color", "KEEP")
-            rule = "Inside a quotation: quoted text keeps its own spelling. Otherwise use the target spelling."
-        items.append(Item(i, word, options, rule, sentence, 1, 1, 1))
+            source = "capitalized" if word[:1].isupper() else "quoted"
+            options = (SPELLING[word], "KEEP")
+            explain, rule = candidates.spelling_question(target, False, SPELLING[word], source)
+        items.append(Item(i, word, options, rule, sentence, 1, 1, 1, explain=explain))
     return items
-
 
 def main() -> int:
     ap = argparse.ArgumentParser()

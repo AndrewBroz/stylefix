@@ -93,6 +93,11 @@ def get(name: str) -> StyleGuide:
     return GUIDES[name]
 
 
+def style_name(guide: StyleGuide) -> str:
+    """The guide as the subject of a sentence: "Chicago style", "Guardian style"."""
+    return f"{guide.title} style" if guide.title else "The style guide"
+
+
 def choices() -> list[str]:
     return list(GUIDES)
 

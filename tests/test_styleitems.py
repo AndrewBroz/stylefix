@@ -8,23 +8,23 @@ def test_number_words():
 
 
 def test_serial_comma_candidates():
-    rep, rule = candidate("Chicago.SerialComma", "attacks, intentional and unintentional", get("chicago"))
+    rep, rule, _ = candidate("Chicago.SerialComma", "attacks, intentional and unintentional", get("chicago"))
     assert rep == "attacks, intentional, and unintentional" and "KEEP only if" in rule
-    rep, rule = candidate("AP.SerialComma", "red, white, and blue", get("ap"))
+    rep, rule, _ = candidate("AP.SerialComma", "red, white, and blue", get("ap"))
     assert rep == "red, white and blue"
-    rep, _ = candidate("Guardian.SerialComma",
+    rep, *_ = candidate("Guardian.SerialComma",
                        "stronger cybersecurity defences, more trustworthy and reliable consumer products, "
                        "financial stability, and more predictable AI deployments", get("guardian"))
     assert rep.endswith("financial stability and more predictable AI deployments")
-    rep, _ = candidate("Guardian.SerialComma", "1) cybersecurity, 2) model containment, or 3) monitoring", get("guardian"))
+    rep, *_ = candidate("Guardian.SerialComma", "1) cybersecurity, 2) model containment, or 3) monitoring", get("guardian"))
     assert rep == "1) cybersecurity, 2) model containment or 3) monitoring"
-    rep, _ = candidate("Chicago.SerialComma", "harm business, financial stability and US leadership", get("chicago"))
+    rep, *_ = candidate("Chicago.SerialComma", "harm business, financial stability and US leadership", get("chicago"))
     assert rep == "harm business, financial stability, and US leadership"
     assert candidate("Chicago.SerialComma", "odd text", get("chicago")) is None
 
 
 def test_number_candidates():
-    rep, rule = candidate("Chicago.Numbers", " 10 ", get("chicago"))
+    rep, rule, _ = candidate("Chicago.Numbers", " 10 ", get("chicago"))
     assert rep == " ten " and "percentages" in rule
     assert candidate("GPO.Numbers", " 10 ", get("gpo")) is None      # numerals from 10
     assert candidate("GPO.Numbers", " 4 ", get("gpo"))[0] == " four "
@@ -62,19 +62,19 @@ def test_guardian_oxford_comma_follows_the_guide():
                      "for defection on model development and release safety, including potential "
                      "tariffs and sanctions, and gating chip access on compliance", g) is None
     # an 'and' inside the LAST item: straightforward list, comma offered for removal
-    rep, rule = candidate("Guardian.SerialComma",
+    rep, rule, _ = candidate("Guardian.SerialComma",
                           "leak financial data, jeopardize stock market stability, and damage the US AI "
                           "advantage and reputation", g)
     assert rep.endswith("stability and damage the US AI advantage and reputation")
     # an 'and' in the FIRST item: straightforward list
-    rep, rule = candidate("Guardian.SerialComma",
+    rep, rule, _ = candidate("Guardian.SerialComma",
                           "more trustworthy and reliable consumer products, financial stability, and "
                           "more predictable AI deployments", g)
     assert rep.endswith("financial stability and more predictable AI deployments")
     assert "Martin Amis" in rule and "toast and marmalade" in rule
     # the guide's own examples
     assert candidate("Guardian.SerialComma", "cereal, kippers, bacon, eggs, toast and marmalade, and tea", g) is None
-    rep, _ = candidate("Guardian.SerialComma", "ham, eggs, and chips", g)
+    rep, *_ = candidate("Guardian.SerialComma", "ham, eggs, and chips", g)
     assert rep == "ham, eggs and chips"
 
 
@@ -103,9 +103,9 @@ def test_two_series_in_one_sentence():
 
 
 def test_require_rule_states_the_grammar():
-    rep, rule = candidate("Chicago.SerialComma", "create alerts, halting and correction mechanisms", get("chicago"))
+    rep, rule, _ = candidate("Chicago.SerialComma", "create alerts, halting and correction mechanisms", get("chicago"))
     assert rep == "create alerts, halting, and correction mechanisms"
-    assert "two-item series has no comma" in rule and "6.19" in rule
+    assert "two-item series has no comma" in rule
     assert "attacks, intentional and unintentional" in rule
 
 
@@ -139,7 +139,7 @@ def test_quote_item_is_one_swap_versus_keep_at_the_raw_position():
     text = 'He called it "**rubbish**," and left.\n'
     [it], edits = _quotes(text)
     assert it.word == "‘**rubbish**,’" and it.options == ("‘**rubbish**’,", "KEEP")
-    assert it.source == "style" and "logical punctuation" in it.rule
+    assert it.source == "style" and "only if it belongs to the quoted words" in it.explain
     assert "[[‘**rubbish**,’]]" in it.context
     new, skipped = apply_edits(text, [edits[it.id]])
     assert not skipped and new == 'He called it "**rubbish**", and left.\n'

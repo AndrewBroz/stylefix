@@ -180,6 +180,29 @@ def decide(word: str, family: str, target: str, oxford: bool = False) -> Outcome
     return {"our": our_family, "re": re_family, "ll": ll_family}[family](word, target)
 
 
+# How each family's ending is spelt in each variety, with a familiar example.
+_ENDING = {
+    ("ise", "uk"): "this ending is usually spelt '-ise' (organise)",
+    ("ise", "oxford"): "this ending is usually spelt '-ize' (organize)",
+    ("ise", "us"): "this ending is usually spelled '-ize' (organize)",
+    ("our", "uk"): "this ending is usually spelt '-our' (colour)",
+    ("our", "us"): "this ending is usually spelled '-or' (color)",
+    ("re", "uk"): "this ending is usually spelt '-re' (centre)",
+    ("re", "us"): "this ending is usually spelled '-er' (center)",
+    ("ll", "uk"): "a final l is usually doubled before an ending (travelled)",
+    ("ll", "us"): "a final l is usually not doubled before an ending (traveled)",
+}
+
+
+def explain(family: str, target: str, oxford: bool, candidate: str) -> str:
+    """Plain prose for a pattern question: the variety's ending, and why it is asked."""
+    from .candidates import VARIETY, variety_key
+    key = variety_key(target, oxford)
+    ending = _ENDING.get((family, key)) or _ENDING[(family, target)]
+    return (f"In {VARIETY[key]} {ending}, which gives '{candidate}'. Neither spelling is in "
+            "the dictionary, so this may be a name or a coined word.")
+
+
 # Detection regexes for the Vale existence rules.
 VALE_TOKENS = {
     "us": {
