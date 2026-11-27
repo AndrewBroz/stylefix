@@ -228,11 +228,11 @@ class Result:
 
 
 def _annotations(applied: list[Edit], decisions: list[Decision],
-                 model_used: bool, series_edits: dict | None = None) -> list[Annotation]:
+                 model_used: bool, style_edits: dict | None = None) -> list[Annotation]:
     by_edit = {}
     for d in decisions:
         if d.replacement:
-            e = (series_edits or {}).get(d.item.id)
+            e = (style_edits or {}).get(d.item.id)
             key = (e.original, e.replacement) if e else (d.item.word, d.replacement)
             by_edit.setdefault(key, d)
     out = []
@@ -267,25 +267,37 @@ def fix(text: str, options: Options, endpoint: Endpoint | None, cache: Cache) ->
     asking = ep is not None or o.replay_cache
     edits, items, review = partition(text, alerts, o.target, guide, o.oxford_ize,
                                      adjudicate_style=asking)
+    g = styleguides.get(guide)
     if "serial-comma" in o.skip:
-        series, series_edits = [], {}
+        series, style_edits = [], {}
     else:
-        series, series_edits = styleitems.series_items(text, styleguides.get(guide),
-                                                       next_id=len(items) + 1)
+        series, style_edits = styleitems.series_items(text, g, next_id=len(items) + 1)
+    if "punctuation" in o.skip:
+        quotes, quote_edits = [], {}
+    else:
+        quotes, quote_edits = styleitems.quote_items(text, g, o.target,
+                                                     next_id=len(items) + len(series) + 1)
+    style_edits |= quote_edits
     if asking:
-        items += series
+        items += series + quotes
     else:
         for it in series:
-            review.append(Alert(it.line, it.start, it.end, f"{styleguides.get(guide).title}.SerialComma",
-                                it.word, f"{styleguides.get(guide).title}: check the comma before "
+            review.append(Alert(it.line, it.start, it.end, f"{g.title}.SerialComma",
+                                it.word, f"{g.title}: check the comma before "
                                 f"'and'/'or' in '{it.word[:60]}'.", "suggestion", "", []))
+        for it in quotes:
+            mark = "comma" if it.word[-2] == "," else "full stop"
+            review.append(Alert(it.line, it.start, it.end, f"{g.title}.QuotePunctuation", it.word,
+                                f"{g.title}: the {mark} in '{it.word[-60:]}' goes outside the "
+                                "quotation marks unless it belongs to the quotation.",
+                                "suggestion", "", []))
     if "abbreviations" in o.skip:
         ab_edits, ab_items, ab_warnings = [], [], []
     else:
         ab_edits, ab_items, ab_warnings = abbreviations.plan(text, guide, o.abbreviation_nouns,
                                                              next_id=len(items) + 1)
     edits += ab_edits
-    title = styleguides.get(guide).title or "Style"
+    title = g.title or "Style"
     if asking:
         items += ab_items
     else:
@@ -307,8 +319,8 @@ def fix(text: str, options: Options, endpoint: Endpoint | None, cache: Cache) ->
         if d.choice is None and ep is None and not o.replay_cache and d.item.source == "capitalized":
             d.choice, d.reason = d.item.options[0], "applied without adjudication"
         rep = d.replacement
-        if rep and d.item.id in series_edits:
-            e = series_edits[d.item.id]
+        if rep and d.item.id in style_edits:
+            e = style_edits[d.item.id]
             edits.append(Edit(e.line, e.start, e.end, e.original, e.replacement, "adjudicated"))
         elif rep:
             edits.append(Edit(d.item.line, d.item.start, d.item.end, d.item.word, rep, "adjudicated"))
@@ -325,7 +337,7 @@ def fix(text: str, options: Options, endpoint: Endpoint | None, cache: Cache) ->
     review_items = [ReviewItem(a.line, "alert", a.message, a.check, "stylefix") for a in review]
     review_items += [ReviewItem(d.item.line, "undecided", f"'{d.item.word}': {d.reason}",
                                 d.item.source, "stylefix") for d in decisions if d.choice is None]
-    changes = derive_changes(text, new_text, _annotations(applied, decisions, ep is not None, series_edits), "punctuation")
+    changes = derive_changes(text, new_text, _annotations(applied, decisions, ep is not None, style_edits), "punctuation")
     for c in changes:
         c.pass_ = "stylefix"
     return Result(new_text, changes, review_items, skipped, guide, applied, rejected,

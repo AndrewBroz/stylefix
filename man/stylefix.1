@@ -1,4 +1,4 @@
-.TH STYLEFIX 1 "October 2026" "stylefix 0.8.2" "User Commands"
+.TH STYLEFIX 1 "November 2026" "stylefix 0.9.0" "User Commands"
 .SH NAME
 stylefix \- regularize a Markdown file to US or UK English and a style guide
 .SH SYNOPSIS
@@ -52,8 +52,12 @@ correct nesting, fixes apostrophes, normalizes parenthetical dashes
 (unspaced em dash for Chicago, spaced en dash for Oxford), puts en dashes in
 number ranges, and reorders dates (September 4, 2026 for US, 4 September
 2026 for UK). Chicago also moves commas and periods inside closing quotes.
-The UK direction never moves punctuation outside quotes, because whether it
-belongs to the quotation is not knowable mechanically.
+Oxford and the Guardian use logical punctuation: a comma or full stop
+inside a closing quote stays only if it belongs to the quotation. Whether it
+does is not knowable mechanically, so each one is adjudicated, except where
+it plainly belongs there and is kept: an ellipsis, an abbreviation point, a
+quoted sentence that ends the sentence around it, and a comma before a
+reporting clause.
 .SH STYLE GUIDES
 .TP
 .B chicago
@@ -75,12 +79,12 @@ inside quotes. U.S. with periods; PhD without.
 .TP
 .B oxford
 Spaced en dash, Oxford comma required, numbers below 101 spelled out,
-towards/amongst, logical punctuation (placement left as written). US, UK,
+towards/amongst, logical punctuation (adjudicated). US, UK,
 PhD without points; vs without a point.
 .TP
 .B guardian
 Spaced en dash, serial comma omitted unless needed, numerals from 10,
-towards, logical punctuation. US, UK, PhD; 10am; v; eg, ie, etc without
+towards, logical punctuation (adjudicated). US, UK, PhD; 10am; v; eg, ie, etc without
 points.
 .TP
 .B none
@@ -105,8 +109,9 @@ listed for review;
 has the model decide each "the U.S." (noun: United States; adjective: keep
 the abbreviation).
 .PP
-Dashes, toward/towards and punctuation placement are applied outright.
-Serial-comma and numeral hits are adjudicated: the model chooses between one
+Dashes, toward/towards and the US placement of commas and periods inside
+quotes are applied outright. Serial-comma, numeral and logical-punctuation
+hits are adjudicated: the model chooses between one
 concrete edit and KEEP from the sentence and the guide's rule; without a
 model they are listed for review.
 .SH OPTIONS

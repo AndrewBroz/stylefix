@@ -198,3 +198,38 @@ def test_short_fragments_are_left_alone(word, target):
 def test_a_normal_swap_still_converts():
     r = api.fix("The color was bright.\n", api.Options(target="uk"), None, Cache(None))
     assert "colour" in r.text
+
+
+def test_logical_punctuation_goes_to_review_without_a_model():
+    text = 'He called it "rubbish," and left.\n'
+    r = api.fix(text, api.Options(target="uk", require_vale=False, skip=api.VALE_TIERS),
+                None, Cache(None))
+    assert r.text == "He called it ‘rubbish,’ and left.\n"
+    assert any(i.kind == "alert" and i.check == "Oxford.QuotePunctuation" for i in r.review)
+
+
+def test_logical_punctuation_decision_moves_the_comma():
+    from adjudicate import Decision
+    text = 'He called it "rubbish," and left. She said, "I agree."\n'
+    opts = api.Options(target="uk", require_vale=False, skip=api.VALE_TIERS, replay_cache=True)
+    first = api.fix(text, opts, None, Cache(None))
+    [it] = [d.item for d in first.decisions]           # the full sentence asks nothing
+    cache = Cache(None)
+    cache.put(Cache.key("uk", it), Decision(it, it.options[0], 0.95, "a quoted word"))
+    r = api.fix(text, opts, None, cache)
+    assert r.text == "He called it ‘rubbish’, and left. She said, ‘I agree.’\n"
+    assert apply_changes(text, r.changes) == r.text
+    assert any(c.decided_by == "cache" and c.check == "style" for c in r.changes)
+
+
+def test_skip_punctuation_skips_logical_punctuation():
+    text = 'He called it "rubbish," and left.\n'
+    r = api.fix(text, api.Options(target="uk", require_vale=False,
+                                  skip=api.VALE_TIERS | {"punctuation"}), None, Cache(None))
+    assert r.text == text and not r.review
+
+
+def test_us_direction_still_moves_punctuation_inside():
+    r = api.fix("He called it 'rubbish', and left.\n",
+                api.Options(target="us", require_vale=False, skip=api.VALE_TIERS), None, Cache(None))
+    assert r.text == "He called it “rubbish,” and left.\n"
