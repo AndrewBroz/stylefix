@@ -28,6 +28,8 @@ from dataclasses import dataclass
 
 from adjudicate import Edit, Item, prose_regions, sentence_context
 
+from . import styleguides
+
 # Period-groups of capitals, allowing a lowercase letter after a capital
 # (Ph.D., B.Sc., D.Phil.), two or more parts.
 _GROUP = re.compile(r"(?<![A-Za-z.])(?:[A-Z][a-z]?\.\s?){2,}(?<=\.)(?![A-Za-z])")
@@ -74,17 +76,20 @@ PROFILES = {
     "none": Abbreviations(None, None, None, None, None),
 }
 
-DROP_RULE = ("The style guide writes abbreviations in capitals without periods. This one is followed "
-             "by a capitalised word, so it is one of: the last word of its sentence, part of a name "
-             "or title ('U.S. Treasury'), or a person's initials ('J.K. Rowling'). The readings:\n"
+# The explains name the guide and are spelt in its variety: "periods" in American guides,
+# "full stops" in British.
+DROP_EXPLAIN = ("{style} writes abbreviations in capitals without {points} (US, PhD), but a person's "
+                "initials keep theirs (J.K. Rowling). A {capitalised} word follows here, so this may "
+                "end a sentence, begin a name, or be initials.")
+DROP_RULE = ("The readings:\n"
              "  A (sentence ends here): {a}\n  B (name or title continues): {b}\n"
              "Choose '{end}' for A, '{bare}' for B. KEEP if these are a person's initials, which keep "
              "their periods.")
-NOUN_RULE = ("{guide} uses '{abbr}' only as an adjective ('{abbr} policy', '{abbr} exports') and writes "
-             "the noun out: 'the United States'. Here it follows 'the'. Choose 'United States' if the "
-             "abbreviation stands alone as a noun (subject or object: 'the US has', 'in the US', "
-             "'the US and its allies'). Choose '{abbr}' if it modifies a following noun ('the US "
-             "economy'). KEEP only if neither.")
+NOUN_EXPLAIN = ("{style} uses '{abbr}' only as an adjective ('{abbr} policy') and writes the noun out "
+                "as 'the United States'.")
+NOUN_RULE = ("Here it follows 'the'. Choose 'United States' if the abbreviation stands alone as a noun "
+             "(subject or object: 'the US has', 'in the US', 'the US and its allies'). Choose '{abbr}' "
+             "if it modifies a following noun ('the US economy'). KEEP only if neither.")
 
 
 def _line_col(text: str, pos: int) -> tuple[int, int]:
@@ -96,10 +101,11 @@ def _edit(text: str, start: int, end: int, replacement: str) -> Edit:
     return Edit(line, col, col + (end - start) - 1, text[start:end], replacement, "abbreviations")
 
 
-def _item(text: str, s: int, e: int, options: tuple[str, ...], rule: str, next_id: int) -> Item:
+def _item(text: str, s: int, e: int, options: tuple[str, ...], rule: str, explain: str,
+          next_id: int) -> Item:
     line, col = _line_col(text, s)
     return Item(next_id, text[s:e], options, rule, sentence_context(text, s, e),
-                line, col, col + (e - s) - 1, source="abbreviation")
+                line, col, col + (e - s) - 1, source="abbreviation", explain=explain)
 
 
 def bare(group: str) -> str:
@@ -112,6 +118,8 @@ def plan(text: str, guide: str, nouns: str = "default", next_id: int = 1
     (line, phrase). `nouns`: default (warn if the guide has the rule),
     warn, enforce, off."""
     prof = PROFILES.get(guide, PROFILES["none"])
+    g = styleguides.GUIDES.get(guide, styleguides.GUIDES["none"])
+    style = styleguides.style_name(g)
     noun_mode = nouns if nouns != "default" else ("warn" if prof.noun_rule else "off")
     edits: list[Edit] = []
     items: list[Item] = []
@@ -128,9 +136,9 @@ def plan(text: str, guide: str, nouns: str = "default", next_id: int = 1
                 tail = region[m.end():m.end() + 12]
                 if noun_mode == "enforce":
                     canonical = COUNTRIES["US"] if prof.caps == "keep" else "US"
-                    rule = NOUN_RULE.format(guide={"gpo": "GPO", "apa": "APA"}.get(guide, "The guide"),
-                                            abbr=canonical)
-                    items.append(_item(text, s, e, ("United States", canonical, "KEEP"), rule, next_id))
+                    items.append(_item(text, s, e, ("United States", canonical, "KEEP"),
+                                       NOUN_RULE.format(abbr=canonical),
+                                       NOUN_EXPLAIN.format(style=style, abbr=canonical), next_id))
                     next_id += 1
                     claimed.add(s)
                 elif _NOUN_TAIL.match(tail):
@@ -153,7 +161,11 @@ def plan(text: str, guide: str, nouns: str = "default", next_id: int = 1
                     rule = DROP_RULE.format(a="…" + before + canonical + "." + after + "…",
                                             b="…" + before + canonical + after + "…",
                                             end=canonical + ".", bare=canonical)
-                    items.append(_item(text, s, e, (canonical + ".", canonical, "KEEP"), rule, next_id))
+                    us = g.variety == "us"
+                    explain = DROP_EXPLAIN.format(style=style, points="periods" if us else "full stops",
+                                                  capitalised="capitalized" if us else "capitalised")
+                    items.append(_item(text, s, e, (canonical + ".", canonical, "KEEP"), rule, explain,
+                                       next_id))
                     next_id += 1
                 else:
                     edits.append(_edit(text, s, e, canonical))

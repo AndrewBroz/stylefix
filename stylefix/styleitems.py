@@ -14,7 +14,7 @@ from dataclasses import dataclass
 
 from adjudicate import HTML_ENTITY, Edit, Item, protected_spans, sentence_context
 
-from .styleguides import StyleGuide
+from .styleguides import StyleGuide, style_name
 
 _ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
          "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen",
@@ -54,8 +54,11 @@ _SENTENCE_BREAK = re.compile(r"[.;:!?]\s|\n")
 _PAIRED_QUESTION = re.compile(r"\b(?:how|when|where|why|whether|if|what|which|who|whom)$", re.I)
 
 
+# Each serial-comma question carries an explain for the person answering and a
+# rule for the model, which goes on from the explain and does not repeat it.
+REQUIRE_EXPLAIN = ("{t} puts a comma before the last 'and' or 'or' in a list of three or more "
+                   "(ham, eggs, and chips).")
 REQUIRE_RULE = (
-    "{t} puts a comma before 'and'/'or' in a series of three or more items (Chicago 6.19). "
     "Grammar first: 'X, Y and Z' with a single conjunction is a three-item series; a two-item "
     "series has no comma at all, so 'Y and Z are one item' is not a reason to KEEP unless the text "
     "actually reads 'X and Y and Z'. If an item next to the final conjunction is itself compound "
@@ -67,6 +70,13 @@ REQUIRE_RULE = (
     "same sentence closes a larger list and this conjunction merely joins two parts of one item "
     "('which to involve, how and under what conditions reporting is shared, and at which parts').")
 
+OMIT_EXPLAINS = {
+    "guardian": ("{t} leaves out the comma before the last 'and' in a simple list (ham, eggs and "
+                 "chips). It uses one where the list would otherwise be misread."),
+    "ap": ("{t} leaves out the comma before the last 'and' or 'or' in a simple list (red, white and "
+           "blue). It uses one when an item has its own 'and' or the items are long phrases."),
+    "default": "{t} leaves out the comma before the last 'and' or 'or' in a simple list (red, white and blue).",
+}
 OMIT_RULES = {
     "guardian": (
         "The Guardian and Observer style guide ('Oxford comma' entry) says: a comma before the "
@@ -81,15 +91,12 @@ OMIT_RULES = {
         "itself call for the comma, and neither does numbering of the items (1) ..., 2) ..., "
         "or 3) ...)."),
     "ap": (
-        "AP Stylebook: no comma before the conjunction in a simple series ('the flag is red, white "
-        "and blue'); use one when an element of the series contains a conjunction or when the "
-        "series is made up of complex phrases. Here no item adjacent to the final conjunction "
-        "contains its own. Choose the version without the comma unless the items are long complex "
-        "phrases or the last two could be read as one; then KEEP."),
+        "Here no item adjacent to the final conjunction contains its own. Choose the version without "
+        "the comma unless the items are long complex phrases or the last two could be read as one; "
+        "then KEEP."),
     "default": (
-        "{t} omits the comma before 'and'/'or' in a simple series. Choose the version without it "
-        "unless the last two items could be misread as one, or the conjunction joins two "
-        "independent clauses; then KEEP."),
+        "Choose the version without it unless the last two items could be misread as one, or the "
+        "conjunction joins two independent clauses; then KEEP."),
 }
 
 
@@ -173,26 +180,26 @@ def series_items(text: str, guide: StyleGuide, next_id: int = 1) -> tuple[list[I
         built = candidate(f"{guide.title}.SerialComma", sr.text, guide)
         if built is None:                 # the guide settles it mechanically; nothing to ask
             continue
-        rule = built[1]
+        _, rule, explain = built
         line, col = _line_col(text, sr.start)
         items.append(Item(next_id, sr.text, (sr.candidate, "KEEP"), rule,
                           sentence_context(text, sr.start, sr.end), line, col,
-                          col + (sr.end - sr.start) - 1, source="style"))
+                          col + (sr.end - sr.start) - 1, source="style", explain=explain))
         edits[next_id] = sr.edit
         next_id += 1
     return items, edits
 
 
-def candidate(check: str, match: str, guide: StyleGuide) -> tuple[str, str] | None:
-    """(replacement, rule of thumb) for a style alert, or None if not adjudicable."""
+def candidate(check: str, match: str, guide: StyleGuide) -> tuple[str, str, str] | None:
+    """(replacement, rule for the model, explain) for a style alert, or None if not adjudicable."""
     rule = check.rsplit(".", 1)[-1]
-    t = guide.title or "The style guide"
+    t = style_name(guide)
     if rule == "SerialComma":
         if guide.serial_comma == "require":
             m = _SERIAL_MISSING.match(match)
             if not m:
                 return None
-            return (m.group(1) + "," + m.group(2), REQUIRE_RULE.format(t=t))
+            return m.group(1) + "," + m.group(2), REQUIRE_RULE, REQUIRE_EXPLAIN.format(t=t)
         if guide.serial_comma == "omit":
             m = _SERIAL_PRESENT.match(match)
             if not m:
@@ -203,7 +210,8 @@ def candidate(check: str, match: str, guide: StyleGuide) -> tuple[str, str] | No
             penultimate = m.group(1).rsplit(", ", 1)[-1]
             if re.search(r"\b(?:and|or)\b", penultimate):
                 return None
-            return (m.group(1) + m.group(2), OMIT_RULES.get(guide.name, OMIT_RULES["default"]).format(t=t))
+            key = guide.name if guide.name in OMIT_RULES else "default"
+            return m.group(1) + m.group(2), OMIT_RULES[key], OMIT_EXPLAINS[key].format(t=t)
         return None
     if rule == "Numbers":
         m = _NUMBER.match(match)
@@ -213,11 +221,13 @@ def candidate(check: str, match: str, guide: StyleGuide) -> tuple[str, str] | No
         if not 0 < n < guide.spell_out_below:
             return None
         return (m.group(1) + number_words(n) + m.group(3),
-                f"{t} spells out whole numbers below {guide.spell_out_below} in running text. "
                 "Choose the spelled-out form for an ordinary count in prose ('three options', "
                 "'ten years'). KEEP for percentages, measurements with units, money, dates, "
                 "times, ages in technical text, page, figure, table, section and version "
-                "numbers, scores, ratios, and any number in a table or a list of figures.")
+                "numbers, scores, ratios, and any number in a table or a list of figures.",
+                f"{t} spells out whole numbers from one to {number_words(guide.spell_out_below - 1)} "
+                "in ordinary running text (three chapters), but uses figures for measurements, "
+                "money, percentages and dates.")
     return None
 
 
@@ -229,19 +239,20 @@ def candidate(check: str, match: str, guide: StyleGuide) -> tuple[str, str] | No
 # Detection reads conventions.curled_quotes, where every quote is curled and
 # nested as the punctuation pass will leave it, at the same offsets as the text.
 
+LOGICAL_EXPLAIN = (
+    "{t} puts a comma or full stop inside the closing quotation mark only if it belongs to the "
+    "quoted words. A quoted word or phrase has it outside (he called it ‘rubbish’, then left).")
 LOGICAL_RULE = (
-    "{t} uses logical punctuation: a comma or full stop goes inside the closing quotation mark "
-    "only if it belongs to the quoted material; otherwise it goes outside. The other option moves "
-    "it outside. Choose that when the quotation is a word, a phrase, a title, a scare quote or a "
-    "fragment worked into the surrounding sentence ('he called it ‘rubbish’.'; 'the so-called "
-    "‘experts’, who were wrong'; 'we sang ‘Hey Jude’, then went home'): the mark is the "
-    "surrounding sentence's. KEEP when the quotation is a complete sentence of speech or writing "
-    "and the mark is its own: a full stop that ends the quoted sentence, a comma that stands in for "
-    "the quoted sentence's full stop before 'she said' or similar, or a comma that is part of the "
-    "quoted text itself. A quotation introduced by 'that', or one that begins with a lower-case "
-    "letter, is worked into the sentence even when it is grammatically complete ('Orwell wrote "
-    "that ‘all animals are equal’.'): choose the version with the mark outside. Being inside a "
-    "quotation is not by itself a reason to KEEP.")
+    "The other option moves the mark outside. Choose that when the quotation is a word, a phrase, "
+    "a title, a scare quote or a fragment worked into the surrounding sentence ('he called it "
+    "‘rubbish’.'; 'the so-called ‘experts’, who were wrong'; 'we sang ‘Hey Jude’, then went home'): "
+    "the mark is the surrounding sentence's. KEEP when the quotation is a complete sentence of "
+    "speech or writing and the mark is its own: a full stop that ends the quoted sentence, a comma "
+    "that stands in for the quoted sentence's full stop before 'she said' or similar, or a comma "
+    "that is part of the quoted text itself. A quotation introduced by 'that', or one that begins "
+    "with a lower-case letter, is worked into the sentence even when it is grammatically complete "
+    "('Orwell wrote that ‘all animals are equal’.'): choose the version with the mark outside. "
+    "Being inside a quotation is not by itself a reason to KEEP.")
 
 # A comma or full stop, then a closing quote that is not an apostrophe ("the U.S.’s").
 _PUNCT_CLOSE = re.compile(r"[.,][”’](?![\w])")
@@ -303,7 +314,7 @@ def quote_items(text: str, guide: StyleGuide, target: str,
     if len(view) != len(text):          # the view must keep every offset
         return [], {}
     protected = protected_spans(text)
-    rule = LOGICAL_RULE.format(t=guide.title or "The style guide")
+    explain = LOGICAL_EXPLAIN.format(t=style_name(guide))
     items, edits = [], {}
     for m in _PUNCT_CLOSE.finditer(view):
         p, close = m.start(), m.start() + 1
@@ -319,9 +330,9 @@ def quote_items(text: str, guide: StyleGuide, target: str,
         word = view[open_:close + 1]
         line, col = _line_col(text, p)
         sline, scol = _line_col(text, open_)
-        items.append(Item(next_id, word, (word[:-2] + word[-1] + word[-2], "KEEP"), rule,
+        items.append(Item(next_id, word, (word[:-2] + word[-1] + word[-2], "KEEP"), LOGICAL_RULE,
                           sentence_context(view, open_, close + 1), sline, scol,
-                          scol + len(word) - 1, source="style"))
+                          scol + len(word) - 1, source="style", explain=explain))
         edits[next_id] = Edit(line, col, col + 1, text[p:close + 1], text[close] + text[p], "style")
         next_id += 1
     return items, edits

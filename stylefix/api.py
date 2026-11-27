@@ -132,14 +132,14 @@ def partition(text: str, alerts: list[Alert], target: str, guide: str,
             if out.status in ("skip", "reject"):
                 continue
             if out.status == "ask":
-                items.append(Item(next_id, a.match, (match_case(a.match, out.candidate), "KEEP"),
-                                  f"'{a.match}' looks like it takes the {target.upper()} ending "
-                                  f"'{out.candidate[-4:]}', but neither spelling is in our dictionaries. "
+                cand = match_case(a.match, out.candidate)
+                items.append(Item(next_id, a.match, (cand, "KEEP"),
                                   "Choose the rewritten form if this is an ordinary English word with "
                                   "that ending; KEEP if it is a name, a deliberate coinage, or not "
                                   "that suffix at all.",
                                   sentence_context(text, s, e), a.line, a.start, a.end,
-                                  source="pattern"))
+                                  source="pattern",
+                                  explain=patterns.explain(out.family, target, oxford, cand)))
                 next_id += 1
                 continue
             # auto: treat exactly like a table replacement from here on
@@ -150,13 +150,12 @@ def partition(text: str, alerts: list[Alert], target: str, guide: str,
                 and not at_sentence_start(text, s)
             quoted = inside_quotes(text, s)
             if capitalized or quoted:
-                why = ("Capitalised mid-sentence: may be a proper name or title."
-                       if capitalized else "Inside a quotation: quoted text keeps its own spelling.")
-                items.append(Item(next_id, a.match,
-                                  (match_case(a.match, a.replacement), "KEEP"),
-                                  why + " Otherwise use the target spelling.",
+                source = "capitalized" if capitalized else "quoted"
+                spelling = match_case(a.match, a.replacement)
+                explain, rule = candidates.spelling_question(target, oxford, spelling, source)
+                items.append(Item(next_id, a.match, (spelling, "KEEP"), rule,
                                   sentence_context(text, s, e), a.line, a.start, a.end,
-                                  source="capitalized" if capitalized else "quoted"))
+                                  source=source, explain=explain))
                 next_id += 1
             else:
                 edits.append(Edit(a.line, a.start, a.end, a.match, a.replacement, a.check))
@@ -165,9 +164,10 @@ def partition(text: str, alerts: list[Alert], target: str, guide: str,
             if built is None:
                 review.append(a)
                 continue
-            cand, rule = built
+            cand, rule, explain = built
             items.append(Item(next_id, a.match, (cand, "KEEP"), rule,
-                              sentence_context(text, s, e), a.line, a.start, a.end, source="style"))
+                              sentence_context(text, s, e), a.line, a.start, a.end, source="style",
+                              explain=explain))
             next_id += 1
         elif a.check.endswith(".Ambiguous"):
             cand = candidates.lookup(target, a.match, oxford)
@@ -175,7 +175,8 @@ def partition(text: str, alerts: list[Alert], target: str, guide: str,
                 review.append(a)
                 continue
             items.append(Item(next_id, a.match, cand.options, cand.rule,
-                              sentence_context(text, s, e), a.line, a.start, a.end))
+                              sentence_context(text, s, e), a.line, a.start, a.end,
+                              explain=cand.explain))
             next_id += 1
         else:
             review.append(a)

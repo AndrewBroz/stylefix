@@ -105,13 +105,18 @@ class Maps:
     ambiguous: dict[str, set[str]]          # spelling -> candidate target forms
     glosses: dict[str, list[str]]           # target form -> what it means
 
-    def rule(self, word: str, variety_name: str) -> str:
-        """A rule of thumb for the adjudicator, from VarCon's glosses."""
-        parts = []
-        for form in sorted(self.ambiguous.get(word, ())):
-            g = [x for x in self.glosses.get(form, []) if x]
-            parts.append(f"'{form}'" + (f" for {'; '.join(dict.fromkeys(g))}" if g else ""))
-        return f"{variety_name}: " + "; ".join(parts) + "." if parts else ""
+    def explain(self, word: str, variety: str) -> str:
+        """The spellings a word may take in a variety, in plain prose from VarCon's glosses.
+        variety names it in full, such as "British English"."""
+        forms = sorted(self.ambiguous.get(word, ()))
+        if not forms:
+            return ""
+        named = []
+        for f in forms:
+            g = "; ".join(dict.fromkeys(x for x in self.glosses.get(f, []) if x))
+            named.append(f"'{f}' ({g})" if g else f"'{f}'")
+        tail = "are different words" if any("(" in n for n in named) else "are both used, in different senses"
+        return f"In {variety}, {', '.join(named[:-1])} and {named[-1]} {tail}."
 
 
 _ISE = re.compile(r"is(e|es|ed|ing|er|ers|ation|ations|able)$")
@@ -171,5 +176,5 @@ if __name__ == "__main__":
                   "organize", "practise", "practice", "analyse", "analyze", "tyre", "tire",
                   "catalogue", "travelling", "traveling", "aluminium", "grey", "cheque", "check",
                   "storey", "story", "metre", "meter", "incentivise", "incentivize", "prise", "prize"):
-            print(f"   {w:13} -> {m.convert.get(w, '·'):13} {sorted(m.ambiguous.get(w, ()))}  {m.rule(w, t)}")
+            print(f"   {w:13} -> {m.convert.get(w, '·'):13} {sorted(m.ambiguous.get(w, ()))}  {m.explain(w, t)}")
         print("   ambiguous sample:", [w for w in sorted(m.ambiguous) if "'" not in w][:50])

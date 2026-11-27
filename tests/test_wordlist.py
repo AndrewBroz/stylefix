@@ -37,10 +37,11 @@ def test_oxford_ize_split():
     assert "prise" not in ox or ox["prise"] != "prize"
 
 
-def test_glosses_make_rules():
+def test_glosses_make_explains():
     m = varcon.maps("uk")
-    assert m.rule("check", "British") == "British: 'check' for verify; 'cheque' for bank."
-    assert "'licence' for noun" in m.rule("license", "British")
+    assert m.explain("check", "British English") == \
+        "In British English, 'check' (verify) and 'cheque' (bank) are different words."
+    assert "'licence' (noun)" in m.explain("license", "British English")
 
 
 def test_legacy_tables_are_covered():
