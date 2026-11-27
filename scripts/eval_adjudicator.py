@@ -145,9 +145,13 @@ def main() -> int:
         for d in adjudicate(ep, target, its, Cache(None), args.batch_size, args.parallel):
             decisions[d.item.id] = d
     elapsed = time.time() - t0
+    # Each repeat of the quote cases is its own run, so the runs are independent samples.
     quotes = build_quote_items()
-    qdecisions = {d.item.id: d for d in adjudicate(ep, "uk", quotes, Cache(None),
-                                                    args.batch_size, args.parallel)}
+    qt0 = time.time()
+    qruns = [{d.item.id: d for d in adjudicate(ep, "uk", quotes, Cache(None),
+                                               args.batch_size, args.parallel)}
+             for _ in range(args.repeat)]
+    qelapsed = time.time() - qt0
     right = 0
     for it in items[:len(CASES)]:
         gold = CASES[it.id - 1][3]
@@ -165,12 +169,19 @@ def main() -> int:
     qright = 0
     for it in quotes:
         _guide, text, gold = QUOTE_CASES[it.id - 1]
-        d = qdecisions[it.id]
-        got = d.choice and ("KEEP" if d.choice == "KEEP" else "move")    # None: undecided
-        qright += got == gold
-        if got != gold:
-            print(f"  MISS {text!r}: got {d.choice!r} ({d.confidence:.2f}, {d.reason}), want {gold}")
-    print(f"quote punctuation: {qright}/{len(quotes)} correct ({100*qright/len(quotes):.0f}%)")
+        misses = []
+        for run in qruns:
+            d = run[it.id]
+            got = d.choice and ("KEEP" if d.choice == "KEEP" else "move")    # None: undecided
+            if got == gold:
+                qright += 1
+            else:
+                misses.append(f"{d.choice!r} ({d.confidence:.2f}, {d.reason})")
+        if misses:
+            print(f"  MISS {len(misses)}/{len(qruns)} {text!r}, want {gold}: " + "; ".join(misses))
+    qn = len(quotes) * len(qruns)
+    print(f"quote punctuation: {qright}/{qn} correct ({100*qright/qn:.0f}%) over {len(qruns)} run(s), "
+          f"{qelapsed:.1f}s ({qelapsed/qn*1000:.0f} ms/item)")
     return 0
 
 
