@@ -36,6 +36,8 @@ not decide is listed in a report written next to the output.
 A final pass fixes punctuation: curly quotes with the right primary style
 (double for US, single for UK), apostrophes, em or spaced en dashes, en dashes
 in number ranges, and date order (September 4, 2026 / 4 September 2026).
+Under Oxford and Guardian logical punctuation, each comma or full stop inside
+a closing quote that may belong outside it is put to the model.
 """
 
 EPILOG = """\

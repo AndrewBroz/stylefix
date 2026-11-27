@@ -20,7 +20,8 @@ class StyleGuide:
     serial_comma: str | None        # "require", "omit", None = no opinion
     spell_out_below: int | None     # flag numerals below this in running text; None = no rule
     adverb_s: str | None            # "drop" (toward, among), "keep" (towards, amongst), None
-    punctuation_inside_quotes: bool # move commas and periods inside closing quotes
+    quote_punctuation: str | None   # "inside": commas and periods moved inside closing quotes;
+                                    # "logical": each one adjudicated; None = leave
     variety: str                    # "us" or "uk": the variety the guide assumes
     url: str = ""
     abbreviations: str = ""         # one-line summary of the abbreviation forms
@@ -32,7 +33,7 @@ GUIDES: dict[str, StyleGuide] = {g.name: g for g in [
                "numbers one through one hundred spelled out, toward/among, "
                "commas and periods inside closing quotes.",
                dash="em", serial_comma="require", spell_out_below=101, adverb_s="drop",
-               punctuation_inside_quotes=True, variety="us",
+               quote_punctuation="inside", variety="us",
                url="https://www.chicagomanualofstyle.org/",
                abbreviations="no periods in capital abbreviations (US, UK, EU, PhD, DC); 10 a.m.; vs.; e.g."),
     StyleGuide("gpo", "GPO",
@@ -40,7 +41,7 @@ GUIDES: dict[str, StyleGuide] = {g.name: g for g in [
                "Unspaced em dash, serial comma, numerals from 10, toward, "
                "punctuation inside quotes.",
                dash="em", serial_comma="require", spell_out_below=10, adverb_s="drop",
-               punctuation_inside_quotes=True, variety="us",
+               quote_punctuation="inside", variety="us",
                url="https://www.govinfo.gov/collection/gpo-style-manual",
                abbreviations="U.S., U.K., U.N., D.C., B.A., Ph.D. with periods (EU, NATO without); noun is 'the United States'; 10 a.m.; vs.; e.g."),
     StyleGuide("ap", "AP",
@@ -48,7 +49,7 @@ GUIDES: dict[str, StyleGuide] = {g.name: g for g in [
                "comma in a simple series, numerals from 10, toward, punctuation "
                "inside quotes.",
                dash="em-spaced", serial_comma="omit", spell_out_below=10, adverb_s="drop",
-               punctuation_inside_quotes=True, variety="us",
+               quote_punctuation="inside", variety="us",
                url="https://www.apstylebook.com/",
                abbreviations="periods in two-letter country, place, degree and era abbreviations (U.S., U.K., D.C., B.A., Ph.D., B.C.); EU, GI, ID excepted; 10 a.m.; vs.; e.g."),
     StyleGuide("apa", "APA",
@@ -56,7 +57,7 @@ GUIDES: dict[str, StyleGuide] = {g.name: g for g in [
                "Unspaced em dash, serial comma, numerals from 10, punctuation "
                "inside quotes.",
                dash="em", serial_comma="require", spell_out_below=10, adverb_s=None,
-               punctuation_inside_quotes=True, variety="us",
+               quote_punctuation="inside", variety="us",
                url="https://apastyle.apa.org/",
                abbreviations="U.S., U.K. with periods, as adjectives only (noun: the United States); degrees without (PhD, MA); 10 a.m.; vs.; e.g."),
     StyleGuide("oxford", "Oxford",
@@ -64,7 +65,7 @@ GUIDES: dict[str, StyleGuide] = {g.name: g for g in [
                "up to one hundred spelled out in general text, towards/amongst, "
                "logical punctuation (only what belongs to the quote goes inside).",
                dash="en-spaced", serial_comma="require", spell_out_below=101, adverb_s="keep",
-               punctuation_inside_quotes=False, variety="uk",
+               quote_punctuation="logical", variety="uk",
                url="https://global.oup.com/academic/product/new-harts-rules-9780199570027",
                abbreviations="no points in capital abbreviations (US, UK, EU, PhD); 10 a.m.; vs; e.g."),
     StyleGuide("guardian", "Guardian",
@@ -72,7 +73,7 @@ GUIDES: dict[str, StyleGuide] = {g.name: g for g in [
                "no serial comma unless needed, numerals from 10, towards, logical "
                "punctuation.",
                dash="en-spaced", serial_comma="omit", spell_out_below=10, adverb_s="keep",
-               punctuation_inside_quotes=False, variety="uk",
+               quote_punctuation="logical", variety="uk",
                url="https://www.theguardian.com/guardian-observer-style-guide-a",
                abbreviations="no points in capital abbreviations; 10am; v; eg, ie, etc without points"),
     StyleGuide("none", "",
@@ -82,7 +83,7 @@ GUIDES: dict[str, StyleGuide] = {g.name: g for g in [
                "commas, numerals, toward/towards and punctuation placement are left "
                "exactly as written.",
                dash=None, serial_comma=None, spell_out_below=None, adverb_s=None,
-               punctuation_inside_quotes=False, variety=""),
+               quote_punctuation=None, variety=""),
 ]}
 
 DEFAULT_FOR = {"us": "chicago", "uk": "oxford"}

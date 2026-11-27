@@ -219,3 +219,106 @@ def candidate(check: str, match: str, guide: StyleGuide) -> tuple[str, str] | No
                 "times, ages in technical text, page, figure, table, section and version "
                 "numbers, scores, ratios, and any number in a table or a list of figures.")
     return None
+
+
+# --- logical punctuation at closing quotes ------------------------------------
+#
+# Under logical punctuation (Oxford, Guardian) a comma or full stop goes inside
+# the closing quote only if it belongs to the quotation. Text in US style puts
+# it inside every time, so each one is a question: move it outside, or KEEP.
+# Detection reads conventions.curled_quotes, where every quote is curled and
+# nested as the punctuation pass will leave it, at the same offsets as the text.
+
+LOGICAL_RULE = (
+    "{t} uses logical punctuation: a comma or full stop goes inside the closing quotation mark "
+    "only if it belongs to the quoted material; otherwise it goes outside. The other option moves "
+    "it outside. Choose that when the quotation is a word, a phrase, a title, a scare quote or a "
+    "fragment worked into the surrounding sentence ('he called it ‘rubbish’.'; 'the so-called "
+    "‘experts’, who were wrong'; 'we sang ‘Hey Jude’, then went home'): the mark is the "
+    "surrounding sentence's. KEEP when the quotation is a complete sentence of speech or writing "
+    "and the mark is its own: a full stop that ends the quoted sentence, a comma that stands in for "
+    "the quoted sentence's full stop before 'she said' or similar, or a comma that is part of the "
+    "quoted text itself. Being inside a quotation is not by itself a reason to KEEP.")
+
+# A comma or full stop, then a closing quote that is not an apostrophe ("the U.S.’s").
+_PUNCT_CLOSE = re.compile(r"[.,][”’](?![\w])")
+_OPENER = {"”": "“", "’": "‘"}
+_REPORTING = (r"(?:said|says|say|asked|asks|replied|replies|wrote|writes|added|adds|told|tells|"
+              r"answered|answers|explained|explains|insisted|insists|continued|continues|cried|"
+              r"shouted|whispered|murmured|admitted|admits|argued|argues|claimed|claims|noted|notes|"
+              r"warned|warns|suggested|suggests|recalled|recalls|remarked|declared|announced|"
+              r"observed|went on)")
+# After ",’": a reporting clause, subject first ("she said", "the minister added")
+# or verb first ("said Jane").
+_REPORTING_CLAUSE = re.compile(
+    rf"[ \t]+(?:(?:he|she|they|I|we|you|it|(?:the|a|an|his|her|their|my|our)\s+\w+"
+    rf"|[A-Z][\w’'-]*(?:\s+[A-Z][\w’'-]*)*)\s+{_REPORTING}|{_REPORTING}\s)\b")
+_REPORTING_END = re.compile(rf"\b{_REPORTING}$")
+_ABBREVIATION = re.compile(r"(?:\b[A-Za-z]\.)+[A-Za-z]$|\b(?:etc|vs|al|Inc|Ltd|Co|Jr|Sr)$")
+_MARKUP = "*_"
+
+
+def _settled(view: str, open_: int, p: int, close: int) -> bool:
+    """True when the mark plainly belongs to the quotation, so nothing is asked."""
+    inner = view[open_ + 1:p]
+    if view[p] == ".":
+        # An ellipsis: the stop belongs to it.
+        if inner.endswith((".", "…")):
+            return True
+        # An abbreviation point ('the U.S.'): moving it would strand the abbreviation.
+        if _ABBREVIATION.search(inner):
+            return True
+        # A quoted sentence that ends the sentence around it: Hart's keeps the stop inside.
+        rest = view[close + 1:].lstrip(_MARKUP + ")]")
+        ends = not rest or (rest[0].isspace() and not rest.lstrip()[:1].islower())
+        starts_sentence = inner.lstrip(_MARKUP)[:1].isupper()
+        if ends and starts_sentence and _introduced_as_speech(view, open_):
+            return True
+        return False
+    # A comma before a reporting clause ("‘I’m leaving,’ she said") stands in for
+    # the quoted sentence's full stop and stays inside.
+    return bool(_REPORTING_CLAUSE.match(view, close + 1))
+
+
+def _introduced_as_speech(view: str, open_: int) -> bool:
+    """The quotation opens its sentence, or follows a comma, a colon or a reporting verb."""
+    para = view.rfind("\n", 0, open_) + 1
+    head = view[para:open_].rstrip(" \t" + _MARKUP)
+    brk = list(_SENTENCE_BREAK.finditer(head + " "))
+    head = head[brk[-1].end():] if brk else head
+    return not head.strip() or head.endswith((",", ":")) or bool(_REPORTING_END.search(head))
+
+
+def quote_items(text: str, guide: StyleGuide, target: str,
+                next_id: int = 1) -> tuple[list[Item], dict[int, Edit]]:
+    """Adjudication items for each comma or full stop inside a closing quote,
+    under a guide with logical punctuation, and the edit each decision applies."""
+    from .conventions import curled_quotes
+    if guide.quote_punctuation != "logical":
+        return [], {}
+    view = curled_quotes(text, target)
+    if len(view) != len(text):          # the view must keep every offset
+        return [], {}
+    protected = protected_spans(text)
+    rule = LOGICAL_RULE.format(t=guide.title or "The style guide")
+    items, edits = [], {}
+    for m in _PUNCT_CLOSE.finditer(view):
+        p, close = m.start(), m.start() + 1
+        if any(s <= p < e or s <= close < e for s, e in protected):
+            continue
+        para = view.rfind("\n\n", 0, p) + 1
+        opener = _OPENER[view[close]]
+        open_ = view.rfind(opener, para, p)
+        while open_ >= 0 and opener == "‘" and view[open_ + 1].isdigit():
+            open_ = view.rfind(opener, para, open_)          # ‘90s is an apostrophe
+        if open_ < 0 or _settled(view, open_, p, close):
+            continue
+        word = view[open_:close + 1]
+        line, col = _line_col(text, p)
+        sline, scol = _line_col(text, open_)
+        items.append(Item(next_id, word, (word[:-2] + word[-1] + word[-2], "KEEP"), rule,
+                          sentence_context(view, open_, close + 1), sline, scol,
+                          scol + len(word) - 1, source="style"))
+        edits[next_id] = Edit(line, col, col + 1, text[p:close + 1], text[close] + text[p], "style")
+        next_id += 1
+    return items, edits

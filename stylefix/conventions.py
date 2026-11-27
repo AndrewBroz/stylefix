@@ -232,7 +232,7 @@ def normalize(text: str, target: str, guide: str = "none") -> tuple[str, Stats]:
     g = get(guide)
     stats = Stats()
     primary = "double" if target == "us" else "single"
-    move = g.punctuation_inside_quotes
+    move = g.quote_punctuation == "inside"
 
     def fn(seg: str) -> str:
         seg = straighten_apostrophes(seg, stats)
@@ -244,10 +244,30 @@ def normalize(text: str, target: str, guide: str = "none") -> tuple[str, Stats]:
         seg = dates_us(seg, stats) if target == "us" else dates_uk(seg, stats)
         return seg
 
-    # Protected spans become one sentinel each, so a quote is judged by what really
-    # surrounds it in the document and quotes pair up across constructs.
+    return _on_prose(text, fn), stats
+
+
+def curled_quotes(text: str, target: str) -> str:
+    """The text with apostrophes and quotes as normalize leaves them, and
+    nothing else changed. Every step swaps one character for one, so an
+    offset here is the same offset in the text."""
+    stats = Stats()
+    primary = "double" if target == "us" else "single"
+
+    def fn(seg: str) -> str:
+        seg = straighten_apostrophes(seg, stats)
+        seg = curl_straight_quotes(seg, stats)
+        return set_primary_quotes(seg, primary, stats, move_punct=False)
+
+    return _on_prose(text, fn)
+
+
+def _on_prose(text: str, fn) -> str:
+    """Apply fn to the prose. Protected spans become one sentinel each, so a
+    quote is judged by what really surrounds it in the document and quotes
+    pair up across constructs."""
     if any(c in text for c in _SENTINELS):
-        return map_prose(text, fn), stats
+        return map_prose(text, fn)
     masked, held, cursor = [], [], 0
     for st, en in protected_spans(text):
         span = text[st:en]
@@ -258,7 +278,7 @@ def normalize(text: str, target: str, guide: str = "none") -> tuple[str, Stats]:
     masked.append(text[cursor:])
     out = fn("".join(masked))
     parts = iter(held)
-    return re.sub(f"[{_SENTINELS}]", lambda m: next(parts), out), stats
+    return re.sub(f"[{_SENTINELS}]", lambda m: next(parts), out)
 
 
 def _is_boundary(span: str) -> bool:

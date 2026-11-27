@@ -78,8 +78,8 @@ every other British form.
 | `gpo` | US Government Publishing Office Style Manual, the federal standard | unspaced em | required | 10 | toward | inside | U.S., U.K.; Ph.D.; 10 a.m.; vs.; e.g. |
 | `ap` | Associated Press, journalism | spaced em | omitted in a simple series | 10 | toward | inside | U.S., U.K.; Ph.D.; 10 a.m.; vs.; e.g. |
 | `apa` | APA 7th, academic and policy research | unspaced em | required | 10 | no rule | inside | U.S.; PhD; 10 a.m.; vs.; e.g. |
-| `oxford` (UK default) | New Hart's Rules | spaced en | required | 101 | towards | logical (unchanged) | US, UK; PhD; 10 a.m.; vs; e.g. |
-| `guardian` | Guardian/Observer, UK journalism | spaced en | omitted unless needed | 10 | towards | logical (unchanged) | US, UK; PhD; 10am; v; eg, ie, etc |
+| `oxford` (UK default) | New Hart's Rules | spaced en | required | 101 | towards | logical (adjudicated) | US, UK; PhD; 10 a.m.; vs; e.g. |
+| `guardian` | Guardian/Observer, UK journalism | spaced en | omitted unless needed | 10 | towards | logical (adjudicated) | US, UK; PhD; 10am; v; eg, ie, etc |
 | `none` | no guide | unchanged | no rule | no rule | no rule | unchanged | unchanged |
 
 **Abbreviations** follow the guides' general rules, not a word list.
@@ -104,12 +104,13 @@ part-of-speech question, it is a warning by default under those guides
 `--abbreviation-nouns enforce` puts every "the U.S." to the model, which
 chooses "United States", the adjective form, or KEEP. `off` silences it.
 
-Dashes, toward/towards and punctuation placement are applied outright.
-Serial commas and numerals need judgement (is "attacks, intentional and
-unintentional" a list of three? is "10" a count or a percentage?), so each
-hit becomes an adjudication item: the model sees the sentence and the
-guide's rule of thumb and chooses between one concrete edit ("ten",
-"a, b, and c") and KEEP. With no model configured they are listed for
+Dashes, toward/towards and the US placement of commas and periods inside
+closing quotes are applied outright. Serial commas, numerals and logical
+punctuation need judgement (is "attacks, intentional and unintentional" a
+list of three? is "10" a count or a percentage? does this comma belong to
+the quotation?), so each hit becomes an adjudication item: the model sees
+the sentence and the guide's rule of thumb and chooses between one concrete
+edit ("ten", "a, b, and c", "‘rubbish’,") and KEEP. With no model configured they are listed for
 review instead. A guide from the other variety (`--target uk --style
 chicago`) is allowed and noted on stderr.
 
@@ -121,7 +122,12 @@ cannot: curly quotes, primary double (US) or single (UK) quotes with correct
 nesting, apostrophes, parenthetical dashes (Chicago em dash / Oxford spaced en
 dash), en dashes in number ranges, and date order (September 4, 2026 /
 4 September 2026). Chicago also moves commas and periods inside closing
-quotes. Front matter, fenced code, inline code, link targets and URLs are
+quotes. Oxford and the Guardian use logical punctuation: a comma or full stop
+inside a closing quote stays only if it belongs to the quotation. Each one is
+adjudicated, except where it plainly belongs there and is kept: an
+ellipsis, an abbreviation point, a quoted sentence that ends the sentence
+around it, and a comma before a reporting clause ("‘I’m leaving,’ she said").
+Front matter, fenced code, inline code, link targets and URLs are
 never touched.
 
 The report next to the output lists every deterministic swap, every model
@@ -247,10 +253,10 @@ only the `--accept` file.
 
 ## Limitations
 
-- The UK direction does not move punctuation outside quotation marks: whether
-  a comma belongs to the quote is not knowable mechanically.
-- Numeral and serial-comma detection is heuristic, so no hit is applied
-  mechanically: each goes to the model, which chooses the edit or KEEP, or to
+- Whether a comma or full stop belongs to a quotation is not knowable
+  mechanically, so logical punctuation (Oxford, Guardian) is never applied
+  without a model. Numeral and serial-comma detection is heuristic. No hit
+  of these three is applied mechanically: each goes to the model, which chooses the edit or KEEP, or to
   the report when no model is available (`--llm none`, or no endpoint reachable).
 - `.docx` files: convert with pandoc first
   (`pandoc in.docx -t gfm -o in.md`), fix, convert back.

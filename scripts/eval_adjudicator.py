@@ -12,7 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from stylefix import candidates                                  # noqa: E402
+from stylefix import candidates, styleguides, styleitems        # noqa: E402
 from stylefix.adjudicate import Cache, Item, adjudicate         # noqa: E402
 from stylefix.llm import resolve_endpoint                        # noqa: E402
 
@@ -69,6 +69,37 @@ CASES = [
     ("uk", "Color", "Read [[Color]] Theory for Designers, the new book by Ito.", "KEEP"),
 ]
 
+# Logical punctuation at a closing quote: (guide, text, gold). Each text must
+# give exactly one item; "move" means the mark goes outside the quote.
+QUOTE_CASES = [
+    # the mark belongs to the surrounding sentence: single words, scare quotes, titles, fragments
+    ("oxford", 'He called it "rubbish."', "move"),
+    ("oxford", 'The so-called "experts," who had predicted growth, were wrong.', "move"),
+    ("guardian", 'We sang "Hey Jude," then went home.', "move"),
+    ("oxford", 'The report described the plan as "ambitious but unfunded."', "move"),
+    ("guardian", 'Words like "synergy," leverage and bandwidth annoy readers.', "move"),
+    ("oxford", 'The sign read "No entry," but we went in anyway.', "move"),
+    ("oxford", 'Orwell wrote that "all animals are equal."', "move"),
+    ("guardian", 'The minister insisted that "the vote is final."', "move"),
+    # the mark belongs to the quotation: quoted full sentences and speech
+    ("oxford", '"Stop," came the reply.', "KEEP"),
+    ("oxford", '"I\'m not sure," was all she said.', "KEEP"),
+    ("guardian", '"Never again," the headline ran.', "KEEP"),
+    ("oxford", 'His only words were "I am sorry."', "KEEP"),
+    ("oxford", 'The telegram read "Arriving Tuesday. Meet me at the station."', "KEEP"),
+    ("guardian", '"Yes," came the answer from the back of the hall.', "KEEP"),
+]
+
+
+def build_quote_items() -> list[Item]:
+    items = []
+    for i, (guide, text, _gold) in enumerate(QUOTE_CASES, 1):
+        found, _ = styleitems.quote_items(text + "\n", styleguides.get(guide), "uk", next_id=i)
+        if len(found) != 1:
+            raise SystemExit(f"quote case {i} gives {len(found)} items, not 1: {text!r}")
+        items += found
+    return items
+
 
 def build_items() -> list[Item]:
     items = []
@@ -114,6 +145,9 @@ def main() -> int:
         for d in adjudicate(ep, target, its, Cache(None), args.batch_size, args.parallel):
             decisions[d.item.id] = d
     elapsed = time.time() - t0
+    quotes = build_quote_items()
+    qdecisions = {d.item.id: d for d in adjudicate(ep, "uk", quotes, Cache(None),
+                                                    args.batch_size, args.parallel)}
     right = 0
     for it in items[:len(CASES)]:
         gold = CASES[it.id - 1][3]
@@ -128,6 +162,15 @@ def main() -> int:
     print(f"{ep.name}:{ep.model} think={args.think} parallel={args.parallel} "
           f"batch={args.batch_size}: {right}/{n} correct ({100*right/n:.0f}%), "
           f"{len(items)} items in {elapsed:.1f}s ({elapsed/len(items)*1000:.0f} ms/item)")
+    qright = 0
+    for it in quotes:
+        _guide, text, gold = QUOTE_CASES[it.id - 1]
+        d = qdecisions[it.id]
+        got = d.choice and ("KEEP" if d.choice == "KEEP" else "move")    # None: undecided
+        qright += got == gold
+        if got != gold:
+            print(f"  MISS {text!r}: got {d.choice!r} ({d.confidence:.2f}, {d.reason}), want {gold}")
+    print(f"quote punctuation: {qright}/{len(quotes)} correct ({100*qright/len(quotes):.0f}%)")
     return 0
 
 

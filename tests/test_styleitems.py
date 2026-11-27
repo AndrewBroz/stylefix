@@ -117,3 +117,67 @@ def test_paired_question_words_are_not_a_series():
     found = find_series(text, get("chicago"))
     assert [f.candidate[-20:] for f in found] == ["ham, eggs, and chips".title()[-20:]] or \
         [f.text for f in found] == ["Ham, eggs and chips"]
+
+
+# --- logical punctuation at closing quotes ------------------------------------
+
+def _quotes(text, guide="oxford", target="uk"):
+    from stylefix.styleitems import quote_items
+    return quote_items(text, get(guide), target)
+
+
+def test_quote_items_only_for_logical_guides():
+    text = 'He called it "rubbish," and left.\n'
+    for guide in ("chicago", "ap", "none"):
+        assert _quotes(text, guide) == ([], {})
+    items, edits = _quotes(text, "guardian")
+    assert len(items) == 1
+
+
+def test_quote_item_is_one_swap_versus_keep_at_the_raw_position():
+    from adjudicate import apply_edits
+    text = 'He called it "**rubbish**," and left.\n'
+    [it], edits = _quotes(text)
+    assert it.word == "‘**rubbish**,’" and it.options == ("‘**rubbish**’,", "KEEP")
+    assert it.source == "style" and "logical punctuation" in it.rule
+    assert "[[‘**rubbish**,’]]" in it.context
+    new, skipped = apply_edits(text, [edits[it.id]])
+    assert not skipped and new == 'He called it "**rubbish**", and left.\n'
+
+
+def test_full_stop_and_single_quotes_and_nesting():
+    text = "She said they were 'so-called \"experts.\"' Nobody agreed.\n"
+    items, _ = _quotes(text)
+    words = [i.word for i in items]
+    assert "“experts.”" in words
+
+
+def test_clear_cases_ask_nothing():
+    for text in [
+        "He said, 'I am leaving.'\n",                       # quoted sentence ends the sentence
+        "'I am leaving.' Then he left.\n",
+        "She wrote: 'The vote is final.'\n",
+        "'I am leaving,' she said.\n",                      # speech before a reporting clause
+        "'Come here,' said Jane.\n",
+        "He trailed off: 'and then...'\n",                  # ellipsis
+        "They moved to 'the U.S.'\n",                       # abbreviation
+        "Bring pens, paper, 'etc.'\n",
+        "Use `\"a,\"` in code.\n",                          # protected span
+        "The U.S.'s position.\n",                           # apostrophe, not a quote
+    ]:
+        assert _quotes(text)[0] == [], text
+
+
+def test_ambiguous_cases_are_asked():
+    for text in [
+        "He called it 'rubbish.'\n",                        # a word: not introduced as speech
+        "The so-called 'experts,' who were wrong, left.\n",
+        "He said 'I am leaving.' but stayed.\n" ,           # outer sentence goes on
+        "We sang 'Hey Jude,' then went home.\n",
+    ]:
+        assert len(_quotes(text)[0]) == 1, text
+
+
+def test_quote_items_with_a_us_target_use_double_primary():
+    [it], _ = _quotes("He called it 'rubbish,' and left.\n", target="us")
+    assert it.word == "“rubbish,”"
