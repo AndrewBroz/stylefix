@@ -72,6 +72,13 @@ def curl_straight_quotes(s: str, stats: Stats) -> str:
         return bool(nxt) and not nxt.isspace() and nxt not in _CLOSE_AFTER_BOUNDARY
 
     def opens(i: int) -> bool:
+        # Emphasis markup before a quote is looked through: **"word"** opens,
+        # but **word**" closes because a word comes before the markup.
+        j = i
+        while j > 0 and s[j - 1] in "*_":
+            j -= 1
+        if j < i:
+            return j == 0 or s[j - 1] in _OPEN_BEFORE
         if i == 0:
             return True
         prev = s[i - 1]

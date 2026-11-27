@@ -93,6 +93,21 @@ def test_quotes_next_to_protected_text_keep_their_direction():
         assert out == want + "\n", (text, out)
 
 
+@pytest.mark.parametrize("text, want", [
+    ('He called it **"rubbish,"** and left.', "He called it **“rubbish,”** and left."),
+    ('He called it *"rubbish"* and left.', "He called it *“rubbish”* and left."),
+    ('He called it __"rubbish"__ and left.', "He called it __“rubbish”__ and left."),
+    ('He called it _"rubbish"_ and left.', "He called it _“rubbish”_ and left."),
+    ('**"Rubbish,"** he said.', "**“Rubbish,”** he said."),
+    ('(***"rubbish"***)', "(***“rubbish”***)"),
+    # After a word and closing markup a quote still closes.
+    ('"He said **no**" and left.', "“He said **no**” and left."),
+    ('"It was _fine_" she said.', "“It was _fine_” she said."),
+])
+def test_quote_after_emphasis_markup(text, want):
+    assert normalize(text + "\n", "us")[0] == want + "\n"
+
+
 def test_single_quotes_around_a_tag():
     assert normalize("'#tag'\n", "uk")[0] == "‘#tag’\n"
     assert normalize("'#tag'\n", "us")[0] == "“#tag”\n"
