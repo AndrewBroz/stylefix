@@ -238,7 +238,10 @@ LOGICAL_RULE = (
     "surrounding sentence's. KEEP when the quotation is a complete sentence of speech or writing "
     "and the mark is its own: a full stop that ends the quoted sentence, a comma that stands in for "
     "the quoted sentence's full stop before 'she said' or similar, or a comma that is part of the "
-    "quoted text itself. Being inside a quotation is not by itself a reason to KEEP.")
+    "quoted text itself. A quotation introduced by 'that', or one that begins with a lower-case "
+    "letter, is worked into the sentence even when it is grammatically complete ('Orwell wrote "
+    "that ‘all animals are equal’.'): choose the version with the mark outside. Being inside a "
+    "quotation is not by itself a reason to KEEP.")
 
 # A comma or full stop, then a closing quote that is not an apostrophe ("the U.S.’s").
 _PUNCT_CLOSE = re.compile(r"[.,][”’](?![\w])")
