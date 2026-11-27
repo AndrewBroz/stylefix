@@ -145,6 +145,15 @@ def test_quote_item_is_one_swap_versus_keep_at_the_raw_position():
     assert not skipped and new == 'He called it "**rubbish**", and left.\n'
 
 
+def test_quote_inside_emphasis_is_asked():
+    from adjudicate import apply_edits
+    text = 'He called it **"rubbish,"** and left.\n'
+    [it], edits = _quotes(text)
+    assert it.word == "‘rubbish,’" and it.options == ("‘rubbish’,", "KEEP")
+    new, skipped = apply_edits(text, [edits[it.id]])
+    assert not skipped and new == 'He called it **"rubbish",** and left.\n'
+
+
 def test_full_stop_and_single_quotes_and_nesting():
     text = "She said they were 'so-called \"experts.\"' Nobody agreed.\n"
     items, _ = _quotes(text)
