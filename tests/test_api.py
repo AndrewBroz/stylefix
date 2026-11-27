@@ -4,6 +4,7 @@ from pathlib import Path
 import pytest
 
 from adjudicate import Cache, apply_changes
+from adjudicate.llm import Endpoint
 from stylefix import api
 
 SAMPLE = (Path(__file__).parent.parent / "examples" / "sample.md").read_text()
@@ -128,18 +129,21 @@ def test_undecided_items_are_questions():
     assert q.check == "style" and q.pass_ == "stylefix"
 
 
+class FakeEndpoint(Endpoint):
+    """Answers every batch with the given decisions."""
+
+    def __init__(self, decisions):
+        super().__init__(url="http://x/v1", model="fake", name="fake")
+        self.decisions = decisions
+
+    def chat(self, system, user, timeout=120.0, json_mode=True):
+        return json.dumps({"decisions": self.decisions})
+
+
 def test_low_confidence_pick_is_suggestion():
-    from adjudicate.llm import Endpoint
-
-    class FakeEndpoint(Endpoint):
-        def __init__(self):
-            super().__init__(url="http://x/v1", model="fake", name="fake")
-
-        def chat(self, system, user, timeout=120.0, json_mode=True):
-            return json.dumps({"decisions": [{"id": 1, "choice": "We bought apples, pears, and plums",
-                                              "confidence": 0.3, "reason": "a list"}]})
-
-    r = api.fix(SERIES, api.Options(**CHICAGO), FakeEndpoint(), Cache(None))
+    ep = FakeEndpoint([{"id": 1, "choice": "We bought apples, pears, and plums",
+                        "confidence": 0.3, "reason": "a list"}])
+    r = api.fix(SERIES, api.Options(**CHICAGO), ep, Cache(None))
     assert r.text == SERIES
     [q] = _undecided(r)
     assert q.suggestion == "We bought apples, pears, and plums" and q.confidence == 0.3
@@ -177,6 +181,25 @@ def test_user_answer_to_quote_item_replaces_its_span():
     cache = Cache(None)
     cache.put_user(q.key, "rubbish,")
     assert api.fix(text, opts, None, cache).text == "He called it rubbish, and left.\n"
+
+
+def test_user_answer_to_plain_item_replaces_its_word():
+    text = "The license was granted.\n"
+    opts = api.Options(target="uk", replay_cache=True)
+    [q] = _undecided(api.fix(text, opts, None, Cache(None)))
+    cache = Cache(None)
+    cache.put_user(q.key, "permit")
+    r = api.fix(text, opts, None, cache)
+    assert r.text == "The permit was granted.\n" and _undecided(r) == []
+    assert [(c.before, c.after, c.decided_by) for c in r.changes] == [("license", "permit", "cache")]
+
+
+def test_same_edit_twice_keeps_each_decisions_label():
+    text = "The license was granted. The license expired.\n"
+    ep = FakeEndpoint([{"id": 1, "choice": "licence", "confidence": 0.9, "reason": "first"},
+                       {"id": 2, "choice": "licence", "confidence": 0.8, "reason": "second"}])
+    r = api.fix(text, api.Options(target="uk"), ep, Cache(None))
+    assert [(c.reason, c.confidence) for c in r.changes] == [("first", 0.9), ("second", 0.8)]
 
 
 def test_replay_cache_gates_capitalised_fallback():

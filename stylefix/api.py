@@ -327,8 +327,8 @@ def fix(text: str, options: Options, endpoint: Endpoint | None, cache: Cache) ->
         elif d.item.id in style_edits:
             # A user's own text replaces the whole span. The original comes from the body,
             # since a quote item's word is curled and the body may not be.
-            s, e = _offsets(text, d.item)
-            edit = Edit(d.item.line, d.item.start, d.item.end, text[s:e], rep, "adjudicated")
+            s, t = _offsets(text, d.item)
+            edit = Edit(d.item.line, d.item.start, d.item.end, text[s:t], rep, "adjudicated")
         else:
             edit = Edit(d.item.line, d.item.start, d.item.end, d.item.word, rep, "adjudicated")
         edits.append(edit)
