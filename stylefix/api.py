@@ -7,7 +7,8 @@ import re
 from collections.abc import Iterable
 from dataclasses import dataclass
 
-from adjudicate import prose_regions, protected_spans, Annotation, Change, ReviewItem, Skipped, derive_changes
+from adjudicate import (prose_regions, protected_spans, question, Annotation, Change, ReviewItem, Skipped,
+                        derive_changes)
 from adjudicate.core import Decision
 from adjudicate.llm import Endpoint
 
@@ -227,17 +228,12 @@ class Result:
     unasked: int
 
 
-def _annotations(applied: list[Edit], decisions: list[Decision],
-                 model_used: bool, style_edits: dict | None = None) -> list[Annotation]:
-    by_edit = {}
-    for d in decisions:
-        if d.replacement:
-            e = (style_edits or {}).get(d.item.id)
-            key = (e.original, e.replacement) if e else (d.item.word, d.replacement)
-            by_edit.setdefault(key, d)
+def _annotations(applied: list[Edit], decided: dict[Edit, Decision],
+                 model_used: bool) -> list[Annotation]:
+    """Label each applied edit with the decision that made it, if any."""
     out = []
     for e in applied:
-        d = by_edit.get((e.original, e.replacement)) if e.source == "adjudicated" else None
+        d = decided.get(e)
         if d is not None:
             out.append(Annotation(e.original, e.replacement, d.item.source or "adjudicated",
                                   d.reason, "cache" if d.cached else ("model" if model_used else "rule"),
@@ -246,6 +242,11 @@ def _annotations(applied: list[Edit], decisions: list[Decision],
             out.append(Annotation(e.original, e.replacement, e.source,
                                   decided_by="model" if model_used and e.source == "adjudicated" else "rule"))
     return out
+
+
+def _offsets(text: str, item: Item) -> tuple[int, int]:
+    """The item's span in text. Item columns are 1-based and end-inclusive."""
+    return to_offsets(text, Edit(item.line, item.start, item.end, "", "", ""))
 
 
 def fix(text: str, options: Options, endpoint: Endpoint | None, cache: Cache) -> Result:
@@ -311,19 +312,27 @@ def fix(text: str, options: Options, endpoint: Endpoint | None, cache: Cache) ->
                             f"the abbreviation for adjectives. --abbreviation-nouns enforce applies it.",
                             "suggestion", "", []))
     decisions = adjudicate(ep, o.target, items, cache, o.batch_size, o.parallel, o.verbose)
+    decided: dict[Edit, Decision] = {}
     for d in decisions:
-        if d.choice is not None and d.confidence < o.min_confidence:
-            d.reason = f"low confidence ({d.confidence:.2f}): {d.reason}"
-            d.choice = None
+        d.withhold(o.min_confidence)
         # With no model, capitalised deterministic swaps are still applied.
         if d.choice is None and ep is None and not o.replay_cache and d.item.source == "capitalized":
             d.choice, d.reason = d.item.options[0], "applied without adjudication"
         rep = d.replacement
-        if rep and d.item.id in style_edits:
+        if not rep:
+            continue
+        if d.item.id in style_edits and rep == d.item.options[0]:
             e = style_edits[d.item.id]
-            edits.append(Edit(e.line, e.start, e.end, e.original, e.replacement, "adjudicated"))
-        elif rep:
-            edits.append(Edit(d.item.line, d.item.start, d.item.end, d.item.word, rep, "adjudicated"))
+            edit = Edit(e.line, e.start, e.end, e.original, e.replacement, "adjudicated")
+        elif d.item.id in style_edits:
+            # A user's own text replaces the whole span. The original comes from the body,
+            # since a quote item's word is curled and the body may not be.
+            s, e = _offsets(text, d.item)
+            edit = Edit(d.item.line, d.item.start, d.item.end, text[s:e], rep, "adjudicated")
+        else:
+            edit = Edit(d.item.line, d.item.start, d.item.end, d.item.word, rep, "adjudicated")
+        edits.append(edit)
+        decided[edit] = d
 
     new_text, rejected = apply_edits(text, edits)
     if "punctuation" in o.skip:
@@ -335,9 +344,12 @@ def fix(text: str, options: Options, endpoint: Endpoint | None, cache: Cache) ->
 
     unasked = len(items) if ep is None and not o.replay_cache else 0
     review_items = [ReviewItem(a.line, "alert", a.message, a.check, "stylefix") for a in review]
-    review_items += [ReviewItem(d.item.line, "undecided", f"'{d.item.word}': {d.reason}",
-                                d.item.source, "stylefix") for d in decisions if d.choice is None]
-    changes = derive_changes(text, new_text, _annotations(applied, decisions, ep is not None, style_edits), "punctuation")
+    for d in decisions:
+        if d.choice is None:
+            s, e = _offsets(text, d.item)
+            review_items.append(question(d, o.target, d.item.line, s, e,
+                                         f"'{d.item.word}': {d.reason}", "stylefix"))
+    changes = derive_changes(text, new_text, _annotations(applied, decided, ep is not None), "punctuation")
     for c in changes:
         c.pass_ = "stylefix"
     return Result(new_text, changes, review_items, skipped, guide, applied, rejected,

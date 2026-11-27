@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 import pytest
@@ -106,6 +107,76 @@ def test_replay_cache_gates_style_items():
     assert "pears, and plums" in r.text
     [c] = [c for c in r.changes if "," in c.after and c.after != c.before]
     assert c.decided_by == "cache"
+
+
+SERIES = "We bought apples, pears and plums.\n"
+CHICAGO = dict(target="us", style="chicago", skip=api.VALE_TIERS)
+
+
+def _undecided(r):
+    return [i for i in r.review if i.kind == "undecided"]
+
+
+def test_undecided_items_are_questions():
+    r = api.fix(SERIES, api.Options(**CHICAGO, replay_cache=True), None, Cache(None))
+    [d] = r.decisions
+    [q] = _undecided(r)
+    assert SERIES[q.start:q.end] == d.item.word
+    assert q.options == ("We bought apples, pears, and plums",)
+    assert q.suggestion is None and q.confidence is None
+    assert q.key == Cache.key("us", d.item)
+    assert q.check == "style" and q.pass_ == "stylefix"
+
+
+def test_low_confidence_pick_is_suggestion():
+    from adjudicate.llm import Endpoint
+
+    class FakeEndpoint(Endpoint):
+        def __init__(self):
+            super().__init__(url="http://x/v1", model="fake", name="fake")
+
+        def chat(self, system, user, timeout=120.0, json_mode=True):
+            return json.dumps({"decisions": [{"id": 1, "choice": "We bought apples, pears, and plums",
+                                              "confidence": 0.3, "reason": "a list"}]})
+
+    r = api.fix(SERIES, api.Options(**CHICAGO), FakeEndpoint(), Cache(None))
+    assert r.text == SERIES
+    [q] = _undecided(r)
+    assert q.suggestion == "We bought apples, pears, and plums" and q.confidence == 0.3
+    assert q.reason == "a list"
+    assert "low confidence (0.30)" in q.message
+
+
+def test_offsets_are_code_points():
+    text = "😀 é. We bought apples, pears and plums.\n"
+    r = api.fix(text, api.Options(**CHICAGO, replay_cache=True), None, Cache(None))
+    [q] = _undecided(r)
+    assert text[q.start:q.end] == "We bought apples, pears and plums"
+
+
+def test_user_answer_applied_on_replay():
+    opts = api.Options(**CHICAGO, replay_cache=True)
+    [q] = _undecided(api.fix(SERIES, opts, None, Cache(None)))
+    cache = Cache(None)
+    cache.put_user(q.key, "We bought apples and plums")
+    r = api.fix(SERIES, opts, None, cache)
+    assert r.text == "We bought apples and plums.\n"
+    assert _undecided(r) == []
+    assert [c.decided_by for c in r.changes] == ["cache"]
+
+    cache.put_user(q.key, "KEEP")
+    r = api.fix(SERIES, opts, None, cache)
+    assert r.text == SERIES and _undecided(r) == []
+
+
+def test_user_answer_to_quote_item_replaces_its_span():
+    # The item's word is curled; the body still has straight quotes.
+    text = 'He called it "rubbish," and left.\n'
+    opts = api.Options(target="uk", skip=api.VALE_TIERS, replay_cache=True)
+    [q] = _undecided(api.fix(text, opts, None, Cache(None)))
+    cache = Cache(None)
+    cache.put_user(q.key, "rubbish,")
+    assert api.fix(text, opts, None, cache).text == "He called it rubbish, and left.\n"
 
 
 def test_replay_cache_gates_capitalised_fallback():
