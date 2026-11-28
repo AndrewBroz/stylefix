@@ -304,13 +304,13 @@ def _introduced_as_speech(view: str, open_: int) -> bool:
 
 
 def quote_items(text: str, guide: StyleGuide, target: str,
-                next_id: int = 1) -> tuple[list[Item], dict[int, Edit]]:
+                next_id: int = 1, variety: bool = True) -> tuple[list[Item], dict[int, Edit]]:
     """Adjudication items for each comma or full stop inside a closing quote,
     under a guide with logical punctuation, and the edit each decision applies."""
     from .conventions import curled_quotes
     if guide.quote_punctuation != "logical":
         return [], {}
-    view = curled_quotes(text, target)
+    view = curled_quotes(text, target, variety)
     if len(view) != len(text):          # the view must keep every offset
         return [], {}
     protected = protected_spans(text)
