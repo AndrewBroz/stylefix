@@ -14,6 +14,8 @@ MONTHS = ("January|February|March|April|May|June|July|August|September|"
 
 from adjudicate.context import map_prose, prose_regions, protected_spans  # noqa: F401
 
+from .styleguides import StyleGuide, get as get_guide
+
 
 @dataclass
 class Stats:
@@ -234,15 +236,16 @@ def dates_uk(s: str, stats: Stats) -> str:
 
 # --- driver ----------------------------------------------------------------
 
-def normalize(text: str, target: str, guide: str = "none",
-              variety: bool = True) -> tuple[str, Stats]:
+def normalize(text: str, target: str, guide: str | StyleGuide = "none",
+              variety: bool = True, ask_inside: bool = False) -> tuple[str, Stats]:
     """variety=False: the text's variety is unclear, so the conventions that follow
-    it, the outer quote marks and the order of a date, are left as written."""
-    from .styleguides import get
-    g = get(guide)
+    it, the outer quote marks and the order of a date, are left as written.
+    ask_inside=True: an inside guide's moves into closing quotes are left to
+    questions (styleitems.quote_items) and not made here."""
+    g = get_guide(guide)
     stats = Stats()
     primary = "double" if target == "us" else "single"
-    move = g.quote_punctuation == "inside"
+    move = g.quote_punctuation == "inside" and not ask_inside
 
     def fn(seg: str) -> str:
         seg = straighten_apostrophes(seg, stats)
@@ -259,17 +262,18 @@ def normalize(text: str, target: str, guide: str = "none",
     return _on_prose(text, fn), stats
 
 
-def curled_quotes(text: str, target: str, variety: bool = True) -> str:
+def curled_quotes(text: str, target: str, variety: bool = True, move_punct: bool = False) -> str:
     """The text with apostrophes and quotes as normalize leaves them, and
     nothing else changed. Every step swaps one character for one, so an
-    offset here is the same offset in the text."""
+    offset here is the same offset in the text. move_punct=True also moves
+    a comma or full stop inside a closing quote, as an inside guide does."""
     stats = Stats()
     primary = "double" if target == "us" else "single"
 
     def fn(seg: str) -> str:
         seg = straighten_apostrophes(seg, stats)
         seg = curl_straight_quotes(seg, stats)
-        return set_primary_quotes(seg, primary, stats, move_punct=False) if variety else seg
+        return set_primary_quotes(seg, primary, stats, move_punct=move_punct) if variety else seg
 
     return _on_prose(text, fn)
 

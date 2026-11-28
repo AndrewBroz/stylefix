@@ -1,4 +1,4 @@
-.TH STYLEFIX 1 "November 2026" "stylefix 0.10.3" "User Commands"
+.TH STYLEFIX 1 "November 2026" "stylefix 0.11.0" "User Commands"
 .SH NAME
 stylefix \- regularize a Markdown file to US or UK English and a style guide
 .SH SYNOPSIS
@@ -354,6 +354,35 @@ A Word document, via pandoc:
     stylefix in.md \-\-target uk \-o out.md
     pandoc out.md \-o out.docx
 .fi
+.SH LIBRARY
+The Python function
+.B stylefix.api.fix
+takes its settings as
+.BR stylefix.api.Options ,
+which carries what the flags set and two settings of its own.
+.TP
+.B offer
+Tiers whose picks are asked instead of applied:
+.BR serial-comma ,
+.B numbers
+and
+.BR punctuation .
+The model still decides each item, and its pick becomes the question's
+suggestion at any confidence. A user's cached answer is still applied. Under
+.BR punctuation ,
+only a comma or full stop at a closing quote is asked; a guide that moves it
+inside the quote asks about each move instead of making it.
+.TP
+.B guide_overrides
+Changes the style guide's rule for one convention:
+.B serial_comma
+.RB ( require ", " omit ),
+.B quote_punctuation
+.RB ( inside ", " logical )
+or
+.B spell_out_below
+(a number). Any other key is an error. The changed guide applies everywhere
+in the run, Vale's rules included.
 .SH SEE ALSO
 .BR vale (1),
 .BR pandoc (1).

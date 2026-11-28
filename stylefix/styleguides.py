@@ -89,8 +89,9 @@ GUIDES: dict[str, StyleGuide] = {g.name: g for g in [
 DEFAULT_FOR = {"us": "chicago", "uk": "oxford"}
 
 
-def get(name: str) -> StyleGuide:
-    return GUIDES[name]
+def get(guide: str | StyleGuide) -> StyleGuide:
+    """The guide by name. A StyleGuide, such as one with overrides, is returned as it is."""
+    return guide if isinstance(guide, StyleGuide) else GUIDES[guide]
 
 
 def style_name(guide: StyleGuide) -> str:
