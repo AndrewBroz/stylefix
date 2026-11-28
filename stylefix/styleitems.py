@@ -196,8 +196,8 @@ def series_items(text: str, guide: StyleGuide, next_id: int = 1) -> tuple[list[I
 def candidate(check: str, match: str, guide: StyleGuide) -> tuple[str, str, str] | None:
     """(replacement, rule for the model, explain) for a style alert, or None if not adjudicable."""
     rule = check.rsplit(".", 1)[-1]
-    t = style_name(guide)
     if rule == "SerialComma":
+        t = style_name(guide, "serial_comma")
         if guide.serial_comma == "require":
             m = _SERIAL_MISSING.match(match)
             if not m:
@@ -213,7 +213,9 @@ def candidate(check: str, match: str, guide: StyleGuide) -> tuple[str, str, str]
             penultimate = m.group(1).rsplit(", ", 1)[-1]
             if re.search(r"\b(?:and|or)\b", penultimate):
                 return None
-            key = guide.name if guide.name in OMIT_RULES else "default"
+            # A guide's own wording only when the rule is the guide's
+            own = guide.name in OMIT_RULES and "serial_comma" not in guide.overridden
+            key = guide.name if own else "default"
             return m.group(1) + m.group(2), OMIT_RULES[key], OMIT_EXPLAINS[key].format(t=t)
         return None
     if rule == "Numbers":
@@ -223,6 +225,7 @@ def candidate(check: str, match: str, guide: StyleGuide) -> tuple[str, str, str]
         n = int(m.group(2))
         if not 0 < n < guide.spell_out_below:
             return None
+        t = style_name(guide, "spell_out_below")
         return (m.group(1) + number_words(n) + m.group(3),
                 "Choose the spelled-out form for an ordinary count in prose ('three options', "
                 "'ten years'). KEEP for percentages, measurements with units, money, dates, "
@@ -306,36 +309,84 @@ def _introduced_as_speech(view: str, open_: int) -> bool:
     return not head.strip() or head.endswith((",", ":")) or bool(_REPORTING_END.search(head))
 
 
-def quote_items(text: str, guide: StyleGuide, target: str,
-                next_id: int = 1, variety: bool = True) -> tuple[list[Item], dict[int, Edit]]:
-    """Adjudication items for each comma or full stop inside a closing quote,
-    under a guide with logical punctuation, and the edit each decision applies."""
-    from .conventions import curled_quotes
-    if guide.quote_punctuation != "logical":
-        return [], {}
-    view = curled_quotes(text, target, variety)
-    if len(view) != len(text):          # the view must keep every offset
-        return [], {}
+# Under an inside guide (Chicago, AP, APA, GPO) the comma or full stop goes inside
+# the closing quote every time. When that move is offered rather than made, each
+# one is a question too: move it inside, or KEEP.
+
+INSIDE_EXPLAIN = (
+    "{t} puts a comma or {stop} inside the closing quotation mark, whether or not it belongs to "
+    "the quoted words (he called it “rubbish,” then left).")
+INSIDE_RULE = (
+    "The other option moves the mark inside. Choose that for ordinary prose, whatever the quotation "
+    "is. KEEP when the quoted text is code, a command, a file name, a key or any literal string the "
+    "reader must type exactly, where a mark inside would change it.")
+
+
+def _open_quote(view: str, close: int) -> int:
+    """The opening quote that pairs with the closing quote at close, within its paragraph, or -1."""
+    para = view.rfind("\n\n", 0, close) + 1
+    opener = _OPENER[view[close]]
+    open_ = view.rfind(opener, para, close)
+    while open_ >= 0 and opener == "‘" and view[open_ + 1].isdigit():
+        open_ = view.rfind(opener, para, open_)          # ‘90s is an apostrophe
+    return open_
+
+
+def _logical_swaps(text: str, view: str) -> list[tuple[int, int]]:
+    """(opening quote, mark) for each comma or full stop inside a closing quote that is asked about."""
     protected = protected_spans(text)
-    explain = LOGICAL_EXPLAIN.format(t=style_name(guide))
-    items, edits = [], {}
+    out = []
     for m in _PUNCT_CLOSE.finditer(view):
         p, close = m.start(), m.start() + 1
         if any(s <= p < e or s <= close < e for s, e in protected):
             continue
-        para = view.rfind("\n\n", 0, p) + 1
-        opener = _OPENER[view[close]]
-        open_ = view.rfind(opener, para, p)
-        while open_ >= 0 and opener == "‘" and view[open_ + 1].isdigit():
-            open_ = view.rfind(opener, para, open_)          # ‘90s is an apostrophe
-        if open_ < 0 or _settled(view, open_, p, close):
-            continue
-        word = view[open_:close + 1]
+        open_ = _open_quote(view, close)
+        if open_ >= 0 and not _settled(view, open_, p, close):
+            out.append((open_, p))
+    return out
+
+
+def _inside_swaps(view: str, moved: str) -> list[tuple[int, int]]:
+    """(opening quote, closing quote) for each move into a closing quote that normalize would make.
+    moved is the view with those moves made; a move swaps two characters, so they differ there."""
+    out = []
+    for i, (a, b) in enumerate(zip(view, moved)):
+        if a != b and a in _OPENER:
+            open_ = _open_quote(view, i)
+            if open_ >= 0:
+                out.append((open_, i))
+    return out
+
+
+def quote_items(text: str, guide: StyleGuide, target: str, next_id: int = 1,
+                variety: bool = True, ask_inside: bool = False) -> tuple[list[Item], dict[int, Edit]]:
+    """Adjudication items for where a comma or full stop sits at a closing quote, and
+    the edit each decision applies. A logical guide asks about each one inside a
+    closing quote. An inside guide asks about each one just after a closing quote,
+    only when ask_inside is set; otherwise normalize moves it."""
+    from .conventions import curled_quotes
+    view = curled_quotes(text, target, variety)
+    if len(view) != len(text):          # the view must keep every offset
+        return [], {}
+    t = style_name(guide, "quote_punctuation")
+    if guide.quote_punctuation == "logical":
+        swaps, rule, explain = _logical_swaps(text, view), LOGICAL_RULE, LOGICAL_EXPLAIN.format(t=t)
+    elif guide.quote_punctuation == "inside" and ask_inside:
+        moved = curled_quotes(text, target, variety, move_punct=True)
+        stop = "full stop" if guide.variety == "uk" else "period"
+        swaps = _inside_swaps(view, moved)
+        rule, explain = INSIDE_RULE, INSIDE_EXPLAIN.format(t=t, stop=stop)
+    else:
+        return [], {}
+    items, edits = [], {}
+    # Each swap trades the two characters at p and p + 1: the mark and the closing quote.
+    for open_, p in swaps:
+        word = view[open_:p + 2]
         line, col = _line_col(text, p)
         sline, scol = _line_col(text, open_)
-        items.append(Item(next_id, word, (word[:-2] + word[-1] + word[-2], "KEEP"), LOGICAL_RULE,
-                          sentence_context(view, open_, close + 1), sline, scol,
+        items.append(Item(next_id, word, (word[:-2] + word[-1] + word[-2], "KEEP"), rule,
+                          sentence_context(view, open_, p + 2), sline, scol,
                           scol + len(word) - 1, source="style", explain=explain))
-        edits[next_id] = Edit(line, col, col + 1, text[p:close + 1], text[close] + text[p], "style")
+        edits[next_id] = Edit(line, col, col + 1, text[p:p + 2], text[p + 1] + text[p], "style")
         next_id += 1
     return items, edits

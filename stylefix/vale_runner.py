@@ -16,8 +16,7 @@ STYLE_SETS = {
     "us": ["ToUS"],
     "uk": ["ToUK"],
 }
-from .styleguides import GUIDES as _GUIDES
-GUIDES = {name: (g.title or None) for name, g in _GUIDES.items()}
+from .styleguides import GUIDES, StyleGuide, get as get_guide, vale_rules
 
 
 class ValeError(RuntimeError):
@@ -63,26 +62,39 @@ def find_vale() -> str:
     return exe
 
 
-def build_config(workdir: Path, target: str, guide: str, oxford_ize: bool,
+def build_config(workdir: Path, target: str, guide: str | StyleGuide, oxford_ize: bool,
                  accept_words: list[str] | None = None) -> Path:
-    """Write a .vale.ini (and vocab, if any) into workdir; return the ini path."""
+    """Write a .vale.ini (and vocab, if any) into workdir; return the ini path.
+
+    A guide that differs from its registered form, as overrides make it, gets its
+    rules generated into workdir. Its style is named by its title, or "Style"
+    for a guide without one."""
+    g = get_guide(guide)
+    custom = g != GUIDES[g.name]
+    title = g.title or "Style"
+    rules = vale_rules(g) if custom else {}
     styles = list(STYLE_SETS[target])
-    if GUIDES[guide]:
-        styles.append(GUIDES[guide])
+    if rules or (g.title and not custom):
+        styles.append(title)
     lines = [f"StylesPath = {STYLES_DIR}", "MinAlertLevel = suggestion"]
-    if accept_words:
-        # Vale requires vocabularies to live under StylesPath, so build a
+    if accept_words or rules:
+        # Vale requires vocabularies and styles to live under StylesPath, so build a
         # shadow StylesPath with symlinks to the packaged styles.
         shadow = workdir / "styles"
         shadow.mkdir()
         for d in STYLES_DIR.iterdir():
-            if d.is_dir():
+            if d.is_dir() and not (rules and d.name == title):
                 os.symlink(d, shadow / d.name)
-        vocab = shadow / "config" / "vocabularies" / "Project"
-        vocab.mkdir(parents=True)
-        (vocab / "accept.txt").write_text("\n".join(accept_words) + "\n")
+        if rules:
+            (shadow / title).mkdir()
+            for name, body in rules.items():
+                (shadow / title / name).write_text(body)
+        if accept_words:
+            vocab = shadow / "config" / "vocabularies" / "Project"
+            vocab.mkdir(parents=True)
+            (vocab / "accept.txt").write_text("\n".join(accept_words) + "\n")
+            lines.append("Vocab = Project")
         lines[0] = f"StylesPath = {shadow}"
-        lines.append("Vocab = Project")
     lines += ["", "[*]", f"BasedOnStyles = {', '.join(styles)}"]
     if target == "uk":
         # Non-Oxford UK converts -ize to -ise; Oxford does the reverse.
@@ -95,7 +107,7 @@ def build_config(workdir: Path, target: str, guide: str, oxford_ize: bool,
     return ini
 
 
-def run_vale(path: Path, target: str, guide: str = "none", oxford_ize: bool = False,
+def run_vale(path: Path, target: str, guide: str | StyleGuide = "none", oxford_ize: bool = False,
              accept_words: list[str] | None = None) -> list[Alert]:
     exe = find_vale()
     with tempfile.TemporaryDirectory(prefix="stylefix-") as tmp:
@@ -117,7 +129,7 @@ def run_vale(path: Path, target: str, guide: str = "none", oxford_ize: bool = Fa
     return alerts
 
 
-def run_vale_text(text: str, target: str, guide: str = "none", oxford_ize: bool = False,
+def run_vale_text(text: str, target: str, guide: str | StyleGuide = "none", oxford_ize: bool = False,
                   accept_words: list[str] | None = None) -> list[Alert]:
     """run_vale on a string (Vale reads files, so through a temporary one)."""
     with tempfile.TemporaryDirectory(prefix="stylefix-in-") as tmp:

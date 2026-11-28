@@ -251,6 +251,26 @@ only the `--accept` file.
   from `stylefix/styleguides.py`; any substitution rule with `action: replace` is
   applied automatically, anything else goes to the report.
 
+## Library
+
+`stylefix.api.fix(text, options, endpoint, cache)` regularizes a string and
+returns the new text, its changes and its questions. It reads and writes no
+files of the caller's. `api.Options` carries what the command-line flags set,
+and two settings of its own:
+
+- `offer` names tiers whose picks are asked instead of applied:
+  `serial-comma`, `numbers` and `punctuation`. The model still decides each
+  item. Its pick becomes the question's suggestion, at any confidence. A
+  user's cached answer is still applied. Under `punctuation`, only a comma or
+  full stop at a closing quote is asked; curly quotes, apostrophes and dashes
+  are still applied. A guide that moves the mark inside the quote (Chicago,
+  AP, APA, GPO) then asks about each move instead of making it.
+- `guide_overrides` changes the style guide's rule for one convention:
+  `serial_comma` (`require`, `omit`), `quote_punctuation` (`inside`,
+  `logical`) or `spell_out_below` (a number). Any other key is an error. The
+  changed guide applies everywhere in the run, Vale's rules included.
+  Questions and messages about a changed rule credit the note, not the guide.
+
 ## Limitations
 
 - Whether a comma or full stop belongs to a quotation is not knowable

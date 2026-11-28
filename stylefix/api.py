@@ -2,10 +2,11 @@
 
 from __future__ import annotations
 
+import dataclasses
 import functools
 import re
 from collections.abc import Iterable
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from adjudicate import (prose_regions, protected_spans, question, Annotation, Change, ReviewItem, Skipped,
                         derive_changes)
@@ -94,7 +95,7 @@ def _is_date_numeral(text: str, s: int, e: int) -> bool:
     return bool(_DATE_SHAPE.search(text[max(0, s - 6):e + 8]))
 
 
-def partition(text: str, alerts: list[Alert], target: str, guide: str,
+def partition(text: str, alerts: list[Alert], target: str, guide: str | styleguides.StyleGuide,
               oxford: bool = False, adjudicate_style: bool = False):
     """Split Vale alerts into deterministic edits, adjudication items, and review.
 
@@ -185,6 +186,8 @@ def partition(text: str, alerts: list[Alert], target: str, guide: str,
 
 TIERS = ("variety", "guide", "ambiguous", "numbers", "serial-comma", "abbreviations", "punctuation")
 VALE_TIERS = frozenset(TIERS[:4])
+# The guide's fields that Options.guide_overrides may set.
+OVERRIDABLE = frozenset({"serial_comma", "quote_punctuation", "spell_out_below"})
 
 
 def tier_of(check: str) -> str:
@@ -215,6 +218,12 @@ class Options:
     # False when the text's variety is unclear: the outer quote marks and the order
     # of a date are left as written, since each variety has its own
     variety_conventions: bool = True
+    # Tiers whose picks become questions, the pick as the suggestion, instead of
+    # being applied. "punctuation" here covers only a comma or full stop at a closing quote.
+    offer: frozenset[str] = frozenset()
+    # Guide fields to override, in the guide's own vocabulary: serial_comma,
+    # quote_punctuation, spell_out_below
+    guide_overrides: dict[str, object] = field(default_factory=dict)
 
 
 @dataclass
@@ -257,11 +266,18 @@ def fix(text: str, options: Options, endpoint: Endpoint | None, cache: Cache) ->
     """Regularise text to options.target and the style guide; no I/O on the caller's files."""
     o = options
     guide = o.style or styleguides.DEFAULT_FOR[o.target]
+    unknown = set(o.guide_overrides) - OVERRIDABLE
+    if unknown:
+        raise ValueError(f"unknown guide overrides: {', '.join(sorted(unknown))}")
+    g = dataclasses.replace(styleguides.get(guide), **o.guide_overrides,
+                            overridden=frozenset(o.guide_overrides))
+    title = g.title or "Style"          # names checks; the guide "none" has no title
+    ask_inside = "punctuation" in o.offer
     skipped: list[Skipped] = []
     alerts: list[Alert] = []
     if not VALE_TIERS <= o.skip:
         try:
-            alerts = run_vale_text(text, o.target, guide, o.oxford_ize, o.accept)
+            alerts = run_vale_text(text, o.target, g, o.oxford_ize, o.accept)
         except ValeNotFound:
             if o.require_vale:
                 raise
@@ -270,9 +286,10 @@ def fix(text: str, options: Options, endpoint: Endpoint | None, cache: Cache) ->
     alerts = [a for a in alerts if tier_of(a.check) not in o.skip]
     ep = endpoint
     asking = ep is not None or o.replay_cache
-    edits, items, review = partition(text, alerts, o.target, guide, o.oxford_ize,
+    edits, items, review = partition(text, alerts, o.target, g, o.oxford_ize,
                                      adjudicate_style=asking)
-    g = styleguides.get(guide)
+    # partition's only style items are numerals
+    tiers = {it.id: "numbers" for it in items if it.source == "style"}
     if "serial-comma" in o.skip:
         series, style_edits = [], {}
     else:
@@ -282,20 +299,27 @@ def fix(text: str, options: Options, endpoint: Endpoint | None, cache: Cache) ->
     else:
         quotes, quote_edits = styleitems.quote_items(text, g, o.target,
                                                      next_id=len(items) + len(series) + 1,
-                                                     variety=o.variety_conventions)
+                                                     variety=o.variety_conventions,
+                                                     ask_inside=ask_inside)
     style_edits |= quote_edits
+    tiers |= {it.id: "serial-comma" for it in series} | {it.id: "punctuation" for it in quotes}
     if asking:
         items += series + quotes
     else:
         for it in series:
-            review.append(Alert(it.line, it.start, it.end, f"{g.title}.SerialComma",
-                                it.word, f"{g.title}: check the comma before "
+            review.append(Alert(it.line, it.start, it.end, f"{title}.SerialComma",
+                                it.word, f"{styleguides.owner(g, 'serial_comma')}: check the comma before "
                                 f"'and'/'or' in '{it.word[:60]}'.", "suggestion", "", []))
         for it in quotes:
-            mark = "comma" if it.word[-2] == "," else "full stop"
-            review.append(Alert(it.line, it.start, it.end, f"{g.title}.QuotePunctuation", it.word,
-                                f"{g.title}: the {mark} in '{it.word[-60:]}' goes outside the "
-                                "quotation marks unless it belongs to the quotation.",
+            if g.quote_punctuation == "inside":
+                mark = "comma" if it.word[-1] == "," else "period"
+                where = f"after '{it.word[-60:]}' goes inside the quotation marks."
+            else:
+                mark = "comma" if it.word[-2] == "," else "full stop"
+                where = (f"in '{it.word[-60:]}' goes outside the quotation marks unless it "
+                         "belongs to the quotation.")
+            review.append(Alert(it.line, it.start, it.end, f"{title}.QuotePunctuation", it.word,
+                                f"{styleguides.owner(g, 'quote_punctuation')}: the {mark} {where}",
                                 "suggestion", "", []))
     if "abbreviations" in o.skip:
         ab_edits, ab_items, ab_warnings = [], [], []
@@ -303,7 +327,6 @@ def fix(text: str, options: Options, endpoint: Endpoint | None, cache: Cache) ->
         ab_edits, ab_items, ab_warnings = abbreviations.plan(text, guide, o.abbreviation_nouns,
                                                              next_id=len(items) + 1)
     edits += ab_edits
-    title = g.title or "Style"
     if asking:
         items += ab_items
     else:
@@ -320,6 +343,8 @@ def fix(text: str, options: Options, endpoint: Endpoint | None, cache: Cache) ->
     decided: dict[Edit, Decision] = {}
     for d in decisions:
         d.withhold(o.min_confidence)
+        if tiers.get(d.item.id) in o.offer:
+            d.offer()
         # With no model, capitalised deterministic swaps are still applied.
         if d.choice is None and ep is None and not o.replay_cache and d.item.source == "capitalized":
             d.choice, d.reason = d.item.options[0], "applied without adjudication"
@@ -343,7 +368,7 @@ def fix(text: str, options: Options, endpoint: Endpoint | None, cache: Cache) ->
     if "punctuation" in o.skip:
         stats = Stats()
     else:
-        new_text, stats = normalize(new_text, o.target, guide, o.variety_conventions)
+        new_text, stats = normalize(new_text, o.target, g, o.variety_conventions, ask_inside)
     applied = [e for e in edits if e not in rejected]
     review += spellcheck.review_spellings(new_text, o.target, set(o.accept or ()))
 

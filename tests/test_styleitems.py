@@ -201,3 +201,35 @@ def test_ambiguous_cases_are_asked():
 def test_quote_items_with_a_us_target_use_double_primary():
     [it], _ = _quotes("He called it 'rubbish,' and left.\n", target="us")
     assert it.word == "“rubbish,”"
+
+
+# --- an inside guide's moves, asked -------------------------------------------
+
+def test_inside_moves_are_items_only_when_asked():
+    from adjudicate import apply_edits
+    from stylefix.styleitems import quote_items
+    text = 'He called it "rubbish", and said "go".\n'
+    assert quote_items(text, get("chicago"), "us") == ([], {})
+    items, edits = quote_items(text, get("chicago"), "us", ask_inside=True)
+    assert [(i.word, i.options) for i in items] == [("“rubbish”,", ("“rubbish,”", "KEEP")),
+                                                   ("“go”.", ("“go.”", "KEEP"))]
+    assert items[0].source == "style" and "inside the closing quotation mark" in items[0].explain
+    new, skipped = apply_edits(text, [edits[i.id] for i in items])
+    assert not skipped and new == 'He called it "rubbish," and said "go."\n'
+
+
+def test_inside_items_match_what_normalize_would_move():
+    from stylefix.conventions import normalize
+    from stylefix.styleitems import quote_items
+    text = "The Joneses' house, 'one', and \"two!\", then `\"x\",` done.\n"
+    moved = normalize(text, "us", "chicago")[1].punctuation_moved
+    items, _ = quote_items(text, get("chicago"), "us", ask_inside=True)
+    assert len(items) == moved == 1
+
+
+def test_normalize_leaves_inside_moves_when_asked():
+    from stylefix.conventions import normalize
+    text = 'He said "hi", then left.\n'
+    assert normalize(text, "us", "chicago")[0] == "He said “hi,” then left.\n"
+    assert normalize(text, "us", "chicago", ask_inside=True)[0] == "He said “hi”, then left.\n"
+    assert normalize(text, "us", get("chicago"))[0] == "He said “hi,” then left.\n"   # a guide object

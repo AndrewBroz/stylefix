@@ -25,6 +25,7 @@ class StyleGuide:
     variety: str                    # "us" or "uk": the variety the guide assumes
     url: str = ""
     abbreviations: str = ""         # one-line summary of the abbreviation forms
+    overridden: frozenset[str] = frozenset()   # fields set by the note, not the guide
 
 
 GUIDES: dict[str, StyleGuide] = {g.name: g for g in [
@@ -89,12 +90,25 @@ GUIDES: dict[str, StyleGuide] = {g.name: g for g in [
 DEFAULT_FOR = {"us": "chicago", "uk": "oxford"}
 
 
-def get(name: str) -> StyleGuide:
-    return GUIDES[name]
+def get(guide: str | StyleGuide) -> StyleGuide:
+    """The guide by name. A StyleGuide, such as one with overrides, is returned as it is."""
+    return guide if isinstance(guide, StyleGuide) else GUIDES[guide]
 
 
-def style_name(guide: StyleGuide) -> str:
-    """The guide as the subject of a sentence: "Chicago style", "Guardian style"."""
+# Who a message credits for a rule that the note set through an override.
+NOTE = "This note"
+
+
+def owner(guide: StyleGuide, rule: str) -> str:
+    """Who sets a rule, for a message: the guide's title, or the note for an overridden field."""
+    return NOTE if rule in guide.overridden else guide.title
+
+
+def style_name(guide: StyleGuide, rule: str | None = None) -> str:
+    """The guide as the subject of a sentence: "Chicago style", "Guardian style".
+    For a field the note overrode, the note: "This note"."""
+    if rule in guide.overridden:
+        return NOTE
     return f"{guide.title} style" if guide.title else "The style guide"
 
 
@@ -137,10 +151,11 @@ def vale_rules(g: StyleGuide) -> dict[str, str]:
     if g.spell_out_below:
         hi = g.spell_out_below - 1
         rx = r"[1-9]|[1-9]\d" if hi >= 99 else r"[1-9]"
-        rules["Numbers.yml"] = (head + f"# {g.title} spells out whole numbers below {g.spell_out_below} in running text.\n"
+        who = owner(g, "spell_out_below")
+        rules["Numbers.yml"] = (head + f"# {who} spells out whole numbers below {g.spell_out_below} in running text.\n"
                                 "# Heuristic: a bare number between spaces. Flag only.\n"
                                 "extends: existence\n"
-                                f"message: \"{g.title} spells out numbers below {g.spell_out_below} in running text: '%s'.\"\n"
+                                f"message: \"{who} spells out numbers below {g.spell_out_below} in running text: '%s'.\"\n"
                                 "level: suggestion\nnonword: true\ntokens:\n"
                                 f"  - '\\s(?:{rx})\\s'\n")
     return rules

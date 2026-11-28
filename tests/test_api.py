@@ -338,3 +338,156 @@ def test_us_direction_still_moves_punctuation_inside():
     r = api.fix("He called it 'rubbish', and left.\n",
                 api.Options(target="us", require_vale=False, skip=api.VALE_TIERS), None, Cache(None))
     assert r.text == "He called it “rubbish,” and left.\n"
+
+
+# --- offer and guide overrides ------------------------------------------------
+
+import dataclasses  # noqa: E402
+
+from stylefix import styleguides, styleitems  # noqa: E402
+
+
+def test_offered_serial_comma_is_a_question_with_the_models_pick(tmp_path):
+    # a cached confident pick, as a plain run would have made it
+    text = "Red, white and blue.\n"
+    [it], _ = styleitems.series_items(text, styleguides.get("chicago"))
+    cache = Cache(tmp_path / "c.json")
+    cache.data[Cache.key("us", it)] = {"word": it.word, "choice": it.options[0], "confidence": 1.0,
+                                       "reason": "series", "context": it.context}   # stylefix's scope is the target
+    r = api.fix(text, api.Options(target="us", require_vale=False, replay_cache=True,
+                                  offer=frozenset({"serial-comma"})), None, cache)
+    assert r.text == text
+    [q] = [i for i in r.review if i.options]
+    assert q.suggestion == "Red, white, and blue"
+
+
+def test_inside_guide_moves_are_questions_when_punctuation_is_offered():
+    r = api.fix('He said "hi", then left.\n', api.Options(target="us", require_vale=False,
+                replay_cache=True, offer=frozenset({"punctuation"})), None, Cache(None))
+    assert "“hi”," in r.text                                   # not moved inside
+    assert any(i.options == ("“hi,”",) for i in r.review)
+
+
+def test_guide_overrides_switch_the_serial_comma_rule():
+    o = api.Options(target="uk", style="guardian", require_vale=False, replay_cache=True,
+                    guide_overrides={"serial_comma": "require"})
+    r = api.fix("Ham, eggs and chips.\n", o, None, Cache(None))
+    assert any(i.options == ("Ham, eggs, and chips",) for i in r.review)
+
+
+def test_an_unknown_guide_override_is_an_error():
+    with pytest.raises(ValueError):
+        api.fix("Text.\n", api.Options(target="us", require_vale=False, skip=api.VALE_TIERS,
+                                       guide_overrides={"dash": "em"}), None, Cache(None))
+
+
+def test_offered_logical_punctuation_keeps_the_mark_and_suggests_the_pick():
+    from adjudicate import Decision
+    text = 'He called it "rubbish," and left.\n'
+    opts = api.Options(target="uk", require_vale=False, skip=api.VALE_TIERS, replay_cache=True,
+                       offer=frozenset({"punctuation"}))
+    [it] = [d.item for d in api.fix(text, opts, None, Cache(None)).decisions]
+    cache = Cache(None)
+    cache.put(Cache.key("uk", it), Decision(it, it.options[0], 0.95, "a quoted word"))
+    r = api.fix(text, opts, None, cache)
+    assert r.text == "He called it ‘rubbish,’ and left.\n"
+    [q] = [i for i in r.review if i.options]
+    assert q.suggestion == "‘rubbish’,"
+
+
+def test_a_users_answer_still_applies_when_offered():
+    text = "Red, white and blue.\n"
+    opts = api.Options(target="us", require_vale=False, skip=api.VALE_TIERS, replay_cache=True,
+                       offer=frozenset({"serial-comma"}))
+    [it] = [d.item for d in api.fix(text, opts, None, Cache(None)).decisions]
+    cache = Cache(None)
+    cache.put_user(Cache.key("us", it), it.options[0], it.word, it.context)
+    assert api.fix(text, opts, None, cache).text == "Red, white, and blue.\n"
+
+
+def test_an_accepted_inside_move_puts_the_comma_inside():
+    text = 'He said "hi", then left.\n'
+    opts = api.Options(target="us", require_vale=False, skip=api.VALE_TIERS, replay_cache=True,
+                       offer=frozenset({"punctuation"}))
+    [it] = [d.item for d in api.fix(text, opts, None, Cache(None)).decisions]
+    cache = Cache(None)
+    cache.put_user(Cache.key("us", it), it.options[0], it.word, it.context)
+    r = api.fix(text, opts, None, cache)
+    assert r.text == "He said “hi,” then left.\n"
+    assert apply_changes(text, r.changes) == r.text
+
+
+def test_inside_moves_offered_without_a_model_are_review_alerts():
+    r = api.fix('He said "hi", then left.\n', api.Options(target="us", require_vale=False,
+                skip=api.VALE_TIERS, offer=frozenset({"punctuation"})), None, Cache(None))
+    assert r.text == "He said “hi”, then left.\n"
+    [a] = [i for i in r.review if i.check == "Chicago.QuotePunctuation"]
+    assert "inside" in a.message
+
+
+def test_offered_numbers_are_questions(monkeypatch):
+    from adjudicate import Decision
+    from stylefix.vale_runner import Alert
+    text = "We saw 3 birds.\n"
+    alert = Alert(1, 7, 9, "Chicago.Numbers", " 3 ", "", "suggestion", "", [])
+    monkeypatch.setattr(api, "run_vale_text", lambda *a, **k: [alert])
+    opts = api.Options(target="us", replay_cache=True, offer=frozenset({"numbers"}))
+    [it] = [d.item for d in api.fix(text, opts, None, Cache(None)).decisions]
+    cache = Cache(None)
+    cache.put(Cache.key("us", it), Decision(it, it.options[0], 1.0, "a count"))
+    r = api.fix(text, opts, None, cache)
+    assert r.text == text
+    [q] = [i for i in r.review if i.options]
+    assert q.suggestion == " three "
+
+
+def test_vale_runs_with_the_effective_guide(monkeypatch):
+    seen = []
+    monkeypatch.setattr(api, "run_vale_text", lambda text, target, guide, *a: seen.append(guide) or [])
+    api.fix("Text.\n", api.Options(target="us", guide_overrides={"spell_out_below": 10}),
+            None, Cache(None))
+    assert seen == [dataclasses.replace(styleguides.get("chicago"), spell_out_below=10,
+                                        overridden=frozenset({"spell_out_below"}))]
+
+
+def test_build_config_writes_rules_for_an_overridden_guide(tmp_path):
+    from stylefix.vale_runner import build_config
+    g = dataclasses.replace(styleguides.get("none"), spell_out_below=10)
+    ini = build_config(tmp_path, "us", g, False).read_text()
+    assert "BasedOnStyles = ToUS, Style" in ini
+    numbers = (tmp_path / "styles" / "Style" / "Numbers.yml").read_text()
+    assert "below 10" in numbers
+    assert (tmp_path / "styles" / "ToUS").is_symlink()
+
+
+def test_build_config_uses_the_packaged_rules_for_an_unchanged_guide(tmp_path):
+    from stylefix.vale_runner import STYLES_DIR, build_config
+    ini = build_config(tmp_path, "us", styleguides.get("chicago"), False).read_text()
+    assert f"StylesPath = {STYLES_DIR}" in ini and "BasedOnStyles = ToUS, Chicago" in ini
+
+
+def test_an_overridden_serial_comma_is_the_notes_rule_not_the_guides():
+    o = api.Options(target="uk", style="guardian", require_vale=False, skip=api.VALE_TIERS,
+                    replay_cache=True, guide_overrides={"serial_comma": "require"})
+    [d] = api.fix("Ham, eggs and chips.\n", o, None, Cache(None)).decisions
+    assert d.item.explain.startswith("This note puts a comma before the last")
+    assert "Guardian" not in d.item.explain + d.item.rule
+    plain = dataclasses.replace(o, guide_overrides={}, style="oxford")
+    [d] = api.fix("Ham, eggs and chips.\n", plain, None, Cache(None)).decisions
+    assert d.item.explain.startswith("Oxford style puts a comma")         # unchanged
+
+
+def test_an_overridden_none_guide_names_the_note():
+    g = dataclasses.replace(styleguides.get("none"), spell_out_below=10,
+                            overridden=frozenset({"spell_out_below"}))
+    numbers = styleguides.vale_rules(g)["Numbers.yml"]
+    assert 'message: "This note spells out numbers below 10' in numbers
+    [it] = api.partition("We saw 3 birds.\n",
+                         [api.Alert(1, 7, 9, "Style.Numbers", " 3 ", "", "suggestion", "", [])],
+                         "us", g, adjudicate_style=True)[1]
+    assert it.explain.startswith("This note spells out whole numbers from one to nine")
+    o = api.Options(target="us", style="none", require_vale=False, skip=api.VALE_TIERS,
+                    guide_overrides={"serial_comma": "require"})
+    [a] = [i for i in api.fix("Ham, eggs and chips.\n", o, None, Cache(None)).review
+           if i.check.endswith("SerialComma")]
+    assert a.message.startswith("This note: check the comma")
