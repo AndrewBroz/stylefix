@@ -212,6 +212,9 @@ class Options:
     skip: frozenset[str] = frozenset()
     require_vale: bool = True
     replay_cache: bool = False
+    # False when the text's variety is unclear: the outer quote marks and the order
+    # of a date are left as written, since each variety has its own
+    variety_conventions: bool = True
 
 
 @dataclass
@@ -278,7 +281,8 @@ def fix(text: str, options: Options, endpoint: Endpoint | None, cache: Cache) ->
         quotes, quote_edits = [], {}
     else:
         quotes, quote_edits = styleitems.quote_items(text, g, o.target,
-                                                     next_id=len(items) + len(series) + 1)
+                                                     next_id=len(items) + len(series) + 1,
+                                                     variety=o.variety_conventions)
     style_edits |= quote_edits
     if asking:
         items += series + quotes
@@ -339,7 +343,7 @@ def fix(text: str, options: Options, endpoint: Endpoint | None, cache: Cache) ->
     if "punctuation" in o.skip:
         stats = Stats()
     else:
-        new_text, stats = normalize(new_text, o.target, guide)
+        new_text, stats = normalize(new_text, o.target, guide, o.variety_conventions)
     applied = [e for e in edits if e not in rejected]
     review += spellcheck.review_spellings(new_text, o.target, set(o.accept or ()))
 

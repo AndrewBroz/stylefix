@@ -70,6 +70,17 @@ def test_skip_punctuation_leaves_quotes():
     assert '"hi"' in r.text
 
 
+
+@pytest.mark.parametrize("target", ["us", "uk"])
+def test_without_variety_conventions_quote_style_and_dates_stay(target):
+    # a text whose variety is unclear keeps its quotes and date order as written
+    text = "She called it \u2018the best weekend\u2019, then \u201cthe worst\u201d, on 5 December 2026 and December 6, 2026.\n"
+    opts = api.Options(target=target, require_vale=False, variety_conventions=False,
+                       skip=frozenset(api.VALE_TIERS))
+    assert api.fix(text, opts, None, Cache(None)).text == text
+    straight = api.fix('He said "hi".\n', opts, None, Cache(None)).text
+    assert straight == "He said \u201chi\u201d.\n"                   # still curled, in its own form
+
 def test_skip_all_vale_tiers_does_not_need_vale(monkeypatch):
     monkeypatch.setenv("PATH", "/nonexistent")
     r = api.fix("Text.\n", api.Options(target="us", skip=api.VALE_TIERS), None, Cache(None))

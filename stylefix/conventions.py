@@ -234,7 +234,10 @@ def dates_uk(s: str, stats: Stats) -> str:
 
 # --- driver ----------------------------------------------------------------
 
-def normalize(text: str, target: str, guide: str = "none") -> tuple[str, Stats]:
+def normalize(text: str, target: str, guide: str = "none",
+              variety: bool = True) -> tuple[str, Stats]:
+    """variety=False: the text's variety is unclear, so the conventions that follow
+    it, the outer quote marks and the order of a date, are left as written."""
     from .styleguides import get
     g = get(guide)
     stats = Stats()
@@ -244,17 +247,19 @@ def normalize(text: str, target: str, guide: str = "none") -> tuple[str, Stats]:
     def fn(seg: str) -> str:
         seg = straighten_apostrophes(seg, stats)
         seg = curl_straight_quotes(seg, stats)
-        seg = set_primary_quotes(seg, primary, stats, move_punct=move)
+        if variety:
+            seg = set_primary_quotes(seg, primary, stats, move_punct=move)
         if g.dash:
             seg = parenthetical_dashes(seg, g.dash, stats)
         seg = number_ranges(seg, stats)
-        seg = dates_us(seg, stats) if target == "us" else dates_uk(seg, stats)
+        if variety:
+            seg = dates_us(seg, stats) if target == "us" else dates_uk(seg, stats)
         return seg
 
     return _on_prose(text, fn), stats
 
 
-def curled_quotes(text: str, target: str) -> str:
+def curled_quotes(text: str, target: str, variety: bool = True) -> str:
     """The text with apostrophes and quotes as normalize leaves them, and
     nothing else changed. Every step swaps one character for one, so an
     offset here is the same offset in the text."""
@@ -264,7 +269,7 @@ def curled_quotes(text: str, target: str) -> str:
     def fn(seg: str) -> str:
         seg = straighten_apostrophes(seg, stats)
         seg = curl_straight_quotes(seg, stats)
-        return set_primary_quotes(seg, primary, stats, move_punct=False)
+        return set_primary_quotes(seg, primary, stats, move_punct=False) if variety else seg
 
     return _on_prose(text, fn)
 
