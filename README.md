@@ -269,6 +269,7 @@ and two settings of its own:
   `serial_comma` (`require`, `omit`), `quote_punctuation` (`inside`,
   `logical`) or `spell_out_below` (a number). Any other key is an error. The
   changed guide applies everywhere in the run, Vale's rules included.
+  Questions and messages about a changed rule credit the note, not the guide.
 
 ## Limitations
 

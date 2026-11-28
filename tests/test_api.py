@@ -342,6 +342,8 @@ def test_us_direction_still_moves_punctuation_inside():
 
 # --- offer and guide overrides ------------------------------------------------
 
+import dataclasses  # noqa: E402
+
 from stylefix import styleguides, styleitems  # noqa: E402
 
 
@@ -444,12 +446,11 @@ def test_vale_runs_with_the_effective_guide(monkeypatch):
     monkeypatch.setattr(api, "run_vale_text", lambda text, target, guide, *a: seen.append(guide) or [])
     api.fix("Text.\n", api.Options(target="us", guide_overrides={"spell_out_below": 10}),
             None, Cache(None))
-    import dataclasses
-    assert seen == [dataclasses.replace(styleguides.get("chicago"), spell_out_below=10)]
+    assert seen == [dataclasses.replace(styleguides.get("chicago"), spell_out_below=10,
+                                        overridden=frozenset({"spell_out_below"}))]
 
 
 def test_build_config_writes_rules_for_an_overridden_guide(tmp_path):
-    import dataclasses
     from stylefix.vale_runner import build_config
     g = dataclasses.replace(styleguides.get("none"), spell_out_below=10)
     ini = build_config(tmp_path, "us", g, False).read_text()
@@ -463,3 +464,30 @@ def test_build_config_uses_the_packaged_rules_for_an_unchanged_guide(tmp_path):
     from stylefix.vale_runner import STYLES_DIR, build_config
     ini = build_config(tmp_path, "us", styleguides.get("chicago"), False).read_text()
     assert f"StylesPath = {STYLES_DIR}" in ini and "BasedOnStyles = ToUS, Chicago" in ini
+
+
+def test_an_overridden_serial_comma_is_the_notes_rule_not_the_guides():
+    o = api.Options(target="uk", style="guardian", require_vale=False, skip=api.VALE_TIERS,
+                    replay_cache=True, guide_overrides={"serial_comma": "require"})
+    [d] = api.fix("Ham, eggs and chips.\n", o, None, Cache(None)).decisions
+    assert d.item.explain.startswith("This note puts a comma before the last")
+    assert "Guardian" not in d.item.explain + d.item.rule
+    plain = dataclasses.replace(o, guide_overrides={}, style="oxford")
+    [d] = api.fix("Ham, eggs and chips.\n", plain, None, Cache(None)).decisions
+    assert d.item.explain.startswith("Oxford style puts a comma")         # unchanged
+
+
+def test_an_overridden_none_guide_names_the_note():
+    g = dataclasses.replace(styleguides.get("none"), spell_out_below=10,
+                            overridden=frozenset({"spell_out_below"}))
+    numbers = styleguides.vale_rules(g)["Numbers.yml"]
+    assert 'message: "This note spells out numbers below 10' in numbers
+    [it] = api.partition("We saw 3 birds.\n",
+                         [api.Alert(1, 7, 9, "Style.Numbers", " 3 ", "", "suggestion", "", [])],
+                         "us", g, adjudicate_style=True)[1]
+    assert it.explain.startswith("This note spells out whole numbers from one to nine")
+    o = api.Options(target="us", style="none", require_vale=False, skip=api.VALE_TIERS,
+                    guide_overrides={"serial_comma": "require"})
+    [a] = [i for i in api.fix("Ham, eggs and chips.\n", o, None, Cache(None)).review
+           if i.check.endswith("SerialComma")]
+    assert a.message.startswith("This note: check the comma")

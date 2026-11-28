@@ -269,7 +269,9 @@ def fix(text: str, options: Options, endpoint: Endpoint | None, cache: Cache) ->
     unknown = set(o.guide_overrides) - OVERRIDABLE
     if unknown:
         raise ValueError(f"unknown guide overrides: {', '.join(sorted(unknown))}")
-    g = dataclasses.replace(styleguides.get(guide), **o.guide_overrides)
+    g = dataclasses.replace(styleguides.get(guide), **o.guide_overrides,
+                            overridden=frozenset(o.guide_overrides))
+    title = g.title or "Style"          # names checks; the guide "none" has no title
     ask_inside = "punctuation" in o.offer
     skipped: list[Skipped] = []
     alerts: list[Alert] = []
@@ -305,8 +307,8 @@ def fix(text: str, options: Options, endpoint: Endpoint | None, cache: Cache) ->
         items += series + quotes
     else:
         for it in series:
-            review.append(Alert(it.line, it.start, it.end, f"{g.title}.SerialComma",
-                                it.word, f"{g.title}: check the comma before "
+            review.append(Alert(it.line, it.start, it.end, f"{title}.SerialComma",
+                                it.word, f"{styleguides.owner(g, 'serial_comma')}: check the comma before "
                                 f"'and'/'or' in '{it.word[:60]}'.", "suggestion", "", []))
         for it in quotes:
             if g.quote_punctuation == "inside":
@@ -316,15 +318,15 @@ def fix(text: str, options: Options, endpoint: Endpoint | None, cache: Cache) ->
                 mark = "comma" if it.word[-2] == "," else "full stop"
                 where = (f"in '{it.word[-60:]}' goes outside the quotation marks unless it "
                          "belongs to the quotation.")
-            review.append(Alert(it.line, it.start, it.end, f"{g.title}.QuotePunctuation", it.word,
-                                f"{g.title}: the {mark} {where}", "suggestion", "", []))
+            review.append(Alert(it.line, it.start, it.end, f"{title}.QuotePunctuation", it.word,
+                                f"{styleguides.owner(g, 'quote_punctuation')}: the {mark} {where}",
+                                "suggestion", "", []))
     if "abbreviations" in o.skip:
         ab_edits, ab_items, ab_warnings = [], [], []
     else:
         ab_edits, ab_items, ab_warnings = abbreviations.plan(text, guide, o.abbreviation_nouns,
                                                              next_id=len(items) + 1)
     edits += ab_edits
-    title = g.title or "Style"
     if asking:
         items += ab_items
     else:

@@ -196,8 +196,8 @@ def series_items(text: str, guide: StyleGuide, next_id: int = 1) -> tuple[list[I
 def candidate(check: str, match: str, guide: StyleGuide) -> tuple[str, str, str] | None:
     """(replacement, rule for the model, explain) for a style alert, or None if not adjudicable."""
     rule = check.rsplit(".", 1)[-1]
-    t = style_name(guide)
     if rule == "SerialComma":
+        t = style_name(guide, "serial_comma")
         if guide.serial_comma == "require":
             m = _SERIAL_MISSING.match(match)
             if not m:
@@ -213,7 +213,9 @@ def candidate(check: str, match: str, guide: StyleGuide) -> tuple[str, str, str]
             penultimate = m.group(1).rsplit(", ", 1)[-1]
             if re.search(r"\b(?:and|or)\b", penultimate):
                 return None
-            key = guide.name if guide.name in OMIT_RULES else "default"
+            # A guide's own wording only when the rule is the guide's
+            own = guide.name in OMIT_RULES and "serial_comma" not in guide.overridden
+            key = guide.name if own else "default"
             return m.group(1) + m.group(2), OMIT_RULES[key], OMIT_EXPLAINS[key].format(t=t)
         return None
     if rule == "Numbers":
@@ -223,6 +225,7 @@ def candidate(check: str, match: str, guide: StyleGuide) -> tuple[str, str, str]
         n = int(m.group(2))
         if not 0 < n < guide.spell_out_below:
             return None
+        t = style_name(guide, "spell_out_below")
         return (m.group(1) + number_words(n) + m.group(3),
                 "Choose the spelled-out form for an ordinary count in prose ('three options', "
                 "'ten years'). KEEP for percentages, measurements with units, money, dates, "
@@ -365,7 +368,7 @@ def quote_items(text: str, guide: StyleGuide, target: str, next_id: int = 1,
     view = curled_quotes(text, target, variety)
     if len(view) != len(text):          # the view must keep every offset
         return [], {}
-    t = style_name(guide)
+    t = style_name(guide, "quote_punctuation")
     if guide.quote_punctuation == "logical":
         swaps, rule, explain = _logical_swaps(text, view), LOGICAL_RULE, LOGICAL_EXPLAIN.format(t=t)
     elif guide.quote_punctuation == "inside" and ask_inside:
