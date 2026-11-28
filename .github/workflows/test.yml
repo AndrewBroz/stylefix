@@ -27,6 +27,26 @@ jobs:
       - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
         with:
           python-version: ${{ matrix.python }}
+      # The tests run Vale. 3.24.0 is the version they last passed with
+      # locally. The download is checked against the release's checksum file.
+      - name: Install Vale
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VALE: "3.24.0"
+        run: |
+          case "$RUNNER_OS-$RUNNER_ARCH" in
+            Linux-X64) asset=Linux_64-bit ;;
+            macOS-ARM64) asset=macOS_arm64 ;;
+            macOS-X64) asset=macOS_64-bit ;;
+            *) echo "::error::no Vale build for $RUNNER_OS-$RUNNER_ARCH"; exit 1 ;;
+          esac
+          dir="$RUNNER_TEMP/vale"
+          mkdir -p "$dir" && cd "$dir"
+          gh release download "v$VALE" --repo errata-ai/vale \
+            -p "vale_${VALE}_${asset}.tar.gz" -p "vale_${VALE}_checksums.txt"
+          grep " vale_${VALE}_${asset}.tar.gz\$" "vale_${VALE}_checksums.txt" | shasum -a 256 -c -
+          tar -xzf "vale_${VALE}_${asset}.tar.gz" vale
+          echo "$dir" >> "$GITHUB_PATH"
       # --no-sources takes sibling packages from PyPI instead of ../, as users get them.
       - run: uv sync --no-sources
       - run: uv run --no-sources pytest -q
