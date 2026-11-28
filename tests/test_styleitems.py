@@ -119,6 +119,17 @@ def test_paired_question_words_are_not_a_series():
         [f.text for f in found] == ["Ham, eggs and chips"]
 
 
+
+def test_items_joined_by_their_own_conjunctions_are_not_a_series():
+    # "walk, or dance": the comma already stands before a conjunction, and the list repeats
+    # "or" between items. Neither guide has a serial comma to add or take away.
+    from stylefix.styleitems import find_series
+    text = ("When people speak or walk, or dance or sing or play an instrument, they move. "
+            "Tea, or coffee, or juice and cake. Ham, eggs and chips.\n")
+    assert [f.text for f in find_series(text, get("chicago"))] == ["Ham, eggs and chips"]
+    assert find_series(text.replace("eggs and", "eggs, and"), get("guardian"))[-1].text == "Ham, eggs, and chips"
+    assert len(find_series(text, get("guardian"))) == 0
+
 # --- logical punctuation at closing quotes ------------------------------------
 
 def _quotes(text, guide="oxford", target="uk"):

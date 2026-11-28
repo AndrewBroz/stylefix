@@ -49,6 +49,9 @@ _CONJ_COMMA = re.compile(r", (?:and|or) ")
 _PRECEDING_ITEMS = re.compile(rf"{_ITEM}, {_ITEM}$")
 _LAST_ITEM = re.compile(rf"^{_W}(?:[ \t]+{_W}){{0,2}}")     # context only; the edit is at the comma
 _SENTENCE_BREAK = re.compile(r"[.;:!?]\s|\n")
+# An item after a comma that starts with its own conjunction ("walk, or dance or sing"):
+# the comma already stands before "or", and the list repeats the conjunction.
+_CONJUNCTION_ITEM = re.compile(r", (?:and|or) ")
 # "how and under what conditions", "when and where": the conjunction pairs
 # question words inside one item; it is not a series.
 _PAIRED_QUESTION = re.compile(r"\b(?:how|when|where|why|whether|if|what|which|who|whom)$", re.I)
@@ -146,7 +149,7 @@ def find_series(text: str, guide: StyleGuide) -> list[Series]:
             head = head[cut:]
             last_end = m.end()
             items = _PRECEDING_ITEMS.search(head)
-            if not items:
+            if not items or _CONJUNCTION_ITEM.search(head):
                 continue
             if _PAIRED_QUESTION.search(head.rstrip()):
                 continue
