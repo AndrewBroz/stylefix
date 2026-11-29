@@ -122,11 +122,18 @@ def test_accept_list_protects_words(tmp_path, stub_url):
     assert "aluminium trailer" in text
 
 
-def test_oxford_ize(tmp_path, stub_url):
+@pytest.mark.parametrize("flags, expected", [
+    ([], "We organize and analyse colour.\n"),                   # the Oxford guide's Oxford spelling
+    (["--style", "guardian"], "We organise and analyse colour.\n"),
+    (["--uk-spelling", "ise"], "We organise and analyse colour.\n"),
+    (["--style", "guardian", "--uk-spelling", "oxford"], "We organize and analyse colour.\n"),
+    (["--style", "guardian", "--oxford-ize"], "We organize and analyse colour.\n"),
+])
+def test_uk_spelling_is_the_guides_unless_overridden(tmp_path, stub_url, flags, expected):
     src = tmp_path / "d.md"; src.write_text("We organize and analyze color.\n")
     out = tmp_path / "o.md"
-    main([str(src), "-o", str(out), "--target", "uk", "--oxford-ize", "--llm", "none", "--no-cache"])
-    assert out.read_text() == "We organize and analyse colour.\n"
+    main([str(src), "-o", str(out), "--target", "uk", *flags, "--llm", "none", "--no-cache"])
+    assert out.read_text() == expected
 
 
 def test_builtin_accept_list_silences_technical_terms(tmp_path):

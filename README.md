@@ -5,7 +5,7 @@ Regularize a Markdown file to **US or UK English** and a **style guide**
 
 ```
 stylefix draft.md --target us              # -> draft.us.md + draft.us.md.report.md
-stylefix draft.md --target uk --oxford-ize # UK with Oxford -ize spellings
+stylefix draft.md --target uk --uk-spelling ise # UK with -ise spellings
 stylefix draft.md --target us --dry-run    # print a diff, write nothing
 stylefix draft.md --target us --changes    # list every change as it is made
 ```
@@ -63,24 +63,27 @@ Patterns take what they can prove; the table carries everything else
 and inflections the patterns don't cover). On the same word the table
 wins.
 
-**UK variants.** The default UK target writes -ise. `--oxford-ize` uses
-VarCon's Oxford column and flips the -ise/-ize pattern, keeping -yse and
-every other British form.
+**UK variants.** UK spelling is -ise or Oxford spelling. Oxford spelling
+uses VarCon's Oxford column and flips the -ise/-ize pattern: realize, but
+analyse, advertise and every other British form. The style guide picks one:
+`oxford`, the UK default, uses Oxford spelling, and every other guide -ise.
+`--uk-spelling ise` or `--uk-spelling oxford` overrides the guide;
+`--oxford-ize` is short for `--uk-spelling oxford`.
 
 ## Style guides
 
-`--style` chooses the mechanical conventions; spelling always follows
-`--target`. `stylefix --list-styles` prints this table.
+`--style` chooses the mechanical conventions. Spelling follows `--target`,
+except that a UK guide picks -ise or Oxford spelling. `stylefix --list-styles` prints this table.
 
-| guide | for | dash | serial comma | numerals from | toward | punctuation in quotes | abbreviations |
-|---|---|---|---|---|---|---|---|
-| `chicago` (US default) | Chicago Manual of Style | unspaced em | required | 101 | toward | inside | US, UK; PhD; 10 a.m.; vs.; e.g. |
-| `gpo` | US Government Publishing Office Style Manual, the federal standard | unspaced em | required | 10 | toward | inside | U.S., U.K.; Ph.D.; 10 a.m.; vs.; e.g. |
-| `ap` | Associated Press, journalism | spaced em | omitted in a simple series | 10 | toward | inside | U.S., U.K.; Ph.D.; 10 a.m.; vs.; e.g. |
-| `apa` | APA 7th, academic and policy research | unspaced em | required | 10 | no rule | inside | U.S.; PhD; 10 a.m.; vs.; e.g. |
-| `oxford` (UK default) | New Hart's Rules | spaced en | required | 101 | towards | logical (adjudicated) | US, UK; PhD; 10 a.m.; vs; e.g. |
-| `guardian` | Guardian/Observer, UK journalism | spaced en | omitted unless needed | 10 | towards | logical (adjudicated) | US, UK; PhD; 10am; v; eg, ie, etc |
-| `none` | no guide | unchanged | no rule | no rule | no rule | unchanged | unchanged |
+| guide | for | dash | serial comma | numerals from | toward | punctuation in quotes | abbreviations | UK spelling |
+|---|---|---|---|---|---|---|---|---|
+| `chicago` (US default) | Chicago Manual of Style | unspaced em | required | 101 | toward | inside | US, UK; PhD; 10 a.m.; vs.; e.g. | -ise |
+| `gpo` | US Government Publishing Office Style Manual, the federal standard | unspaced em | required | 10 | toward | inside | U.S., U.K.; Ph.D.; 10 a.m.; vs.; e.g. | -ise |
+| `ap` | Associated Press, journalism | spaced em | omitted in a simple series | 10 | toward | inside | U.S., U.K.; Ph.D.; 10 a.m.; vs.; e.g. | -ise |
+| `apa` | APA 7th, academic and policy research | unspaced em | required | 10 | no rule | inside | U.S.; PhD; 10 a.m.; vs.; e.g. | -ise |
+| `oxford` (UK default) | New Hart's Rules | spaced en | required | 101 | towards | logical (adjudicated) | US, UK; PhD; 10 a.m.; vs; e.g. | Oxford |
+| `guardian` | Guardian/Observer, UK journalism | spaced en | omitted unless needed | 10 | towards | logical (adjudicated) | US, UK; PhD; 10am; v; eg, ie, etc | -ise |
+| `none` | no guide | unchanged | no rule | no rule | no rule | unchanged | unchanged | -ise |
 
 **Abbreviations** follow the guides' general rules, not a word list.
 Chicago's rule (10.4), shared by Oxford and the Guardian, is that an
@@ -267,8 +270,8 @@ and two settings of its own:
   AP, APA, GPO) then asks about each move instead of making it.
 - `guide_overrides` changes the style guide's rule for one convention:
   `serial_comma` (`require`, `omit`), `quote_punctuation` (`inside`,
-  `logical`), `characters` (`typographic`, `keyboard`) or `spell_out_below` (a
-  number). Any other key is an error. Every guide writes curly quotes and
+  `logical`), `characters` (`typographic`, `keyboard`), `uk_spelling` (`ise`,
+  `oxford`) or `spell_out_below` (a number). Any other key is an error. Every guide writes curly quotes and
   apostrophes, and en and em dashes. `keyboard` writes each as typed instead,
   for a note whose presentation layer converts them (Pandoc, kramdown, Hugo):
   straight `'` and `"`, `--` for an en dash and `---` for an em dash. The

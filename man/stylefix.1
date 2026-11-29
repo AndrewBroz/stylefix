@@ -1,4 +1,4 @@
-.TH STYLEFIX 1 "November 2026" "stylefix 0.13.0" "User Commands"
+.TH STYLEFIX 1 "November 2026" "stylefix 0.14.0" "User Commands"
 .SH NAME
 stylefix \- regularize a Markdown file to US or UK English and a style guide
 .SH SYNOPSIS
@@ -127,7 +127,9 @@ Mechanical conventions: dashes, serial commas, numerals, toward/towards,
 punctuation placement. One of chicago (Chicago Manual of Style; US
 default), gpo (US Government Publishing Office Style Manual), ap
 (Associated Press), apa (APA 7th), oxford (New Hart's Rules; UK default),
-guardian (Guardian/Observer), none. Spelling always follows \-\-target.
+guardian (Guardian/Observer), none. Spelling follows \-\-target, except
+that a UK guide picks \-ise or Oxford spelling: oxford uses Oxford spelling,
+every other guide \-ise.
 .TP
 .BR \-\-abbreviation\-nouns " {default|warn|enforce|off}"
 The GPO/APA rule that U.S. is an adjective only. default: warn when the
@@ -136,10 +138,21 @@ guide has the rule.
 .B \-\-list\-styles
 Describe every style guide and exit.
 .TP
-.B \-\-oxford\-ize
+.BR \-\-uk\-spelling " {ise|oxford}"
 With
-.BR "\-\-target uk" ,
-keep \-ize spellings (Oxford) instead of converting them to \-ise.
+.BR "\-\-target uk" :
+.B ise
+writes realise and analyse;
+.B oxford
+writes Oxford spelling, which uses \-ize where the ending is a Greek suffix
+(realize) but keeps analyse and advertise. The default is the style guide's:
+.B oxford
+for the oxford guide, otherwise
+.BR ise .
+.TP
+.B \-\-oxford\-ize
+The same as
+.BR "\-\-uk\-spelling oxford" .
 .TP
 .BI \-\-accept " FILE"
 Extra words or phrases to leave alone, one per line, # comments allowed.
@@ -330,10 +343,10 @@ Write draft.us.md and draft.us.md.report.md using Chicago conventions:
     stylefix draft.md \-\-target us
 .fi
 .PP
-British spelling with Oxford \-ize, to a named file:
+British spelling with \-ise instead of the Oxford guide's Oxford spelling, to a named file:
 .PP
 .nf
-    stylefix draft.md \-\-target uk \-\-oxford\-ize \-o final.md
+    stylefix draft.md \-\-target uk \-\-uk\-spelling ise \-o final.md
 .fi
 .PP
 See what would change without writing anything:
@@ -382,7 +395,9 @@ Changes the style guide's rule for one convention:
 .B quote_punctuation
 .RB ( inside ", " logical ),
 .B characters
-.RB ( typographic ", " keyboard )
+.RB ( typographic ", " keyboard ),
+.B uk_spelling
+.RB ( ise ", " oxford )
 or
 .B spell_out_below
 (a number). Any other key is an error.

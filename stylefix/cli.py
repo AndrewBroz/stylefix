@@ -49,7 +49,7 @@ examples:
       write draft.us.md and draft.us.md.report.md, Chicago conventions,
       ambiguous words decided by the configured model, or local Ollama
 
-  stylefix draft.md --target uk --oxford-ize -o final.md
+  stylefix draft.md --target uk --uk-spelling ise -o final.md
       British spelling with Oxford -ize, Oxford dash and quote style
 
   stylefix draft.md --target us --style gpo
@@ -123,8 +123,12 @@ def build_parser() -> argparse.ArgumentParser:
                         "decide each 'the U.S.' with the model; off")
     t.add_argument("--list-styles", action="store_true",
                    help="describe every style guide and exit")
-    t.add_argument("--oxford-ize", action="store_true",
-                   help="with --target uk, keep -ize spellings (Oxford) instead of -ise")
+    t.add_argument("--uk-spelling", choices=["ise", "oxford"],
+                   help="with --target uk: ise (realise, analyse) or oxford, Oxford spelling "
+                        "(realize, but analyse) (default: the style guide's, oxford for the "
+                        "oxford guide, otherwise ise)")
+    t.add_argument("--oxford-ize", action="store_const", dest="uk_spelling", const="oxford",
+                   help="the same as --uk-spelling oxford")
     t.add_argument("--accept", type=Path, metavar="FILE",
                    help="extra words or phrases to leave alone, one per line, on top of the "
                         "built-in list, ~/.config/stylefix/accept.txt and .stylefix/accept.txt")
@@ -253,7 +257,8 @@ def main(argv: list[str] | None = None) -> int:
     cache = Cache(None if args.no_cache else args.cache)
     try:
         r = api.fix(text, api.Options(target=args.target, style=args.style,
-                                      oxford_ize=args.oxford_ize, accept=accept,
+                                      accept=accept,
+                                      guide_overrides={"uk_spelling": args.uk_spelling} if args.uk_spelling else {},
                                       abbreviation_nouns=args.abbreviation_nouns,
                                       min_confidence=args.min_confidence,
                                       batch_size=args.batch_size, parallel=args.parallel,

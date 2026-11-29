@@ -384,6 +384,7 @@ def test_an_unknown_guide_override_is_an_error():
 @pytest.mark.parametrize("key, value, allowed", [
     ("serial_comma", "always", '"require" or "omit"'),
     ("quote_punctuation", None, '"inside" or "logical"'),
+    ("uk_spelling", "ize", '"ise" or "oxford"'),
     ("spell_out_below", 0, "a positive whole number or None"),
     ("spell_out_below", "10", "a positive whole number or None"),
     ("spell_out_below", True, "a positive whole number or None"),
@@ -395,7 +396,7 @@ def test_a_guide_override_with_a_bad_value_is_an_error(key, value, allowed):
 
 
 def test_good_guide_override_values_are_accepted():
-    for overrides in ({"serial_comma": "omit"}, {"quote_punctuation": "logical"},
+    for overrides in ({"serial_comma": "omit"}, {"quote_punctuation": "logical"}, {"uk_spelling": "ise"},
                       {"spell_out_below": 10}, {"spell_out_below": None}):
         api.fix("Text.\n", api.Options(target="us", require_vale=False, skip=api.VALE_TIERS,
                                        guide_overrides=overrides), None, Cache(None))
