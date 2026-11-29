@@ -381,6 +381,39 @@ def test_an_unknown_guide_override_is_an_error():
                                        guide_overrides={"dash": "em"}), None, Cache(None))
 
 
+@pytest.mark.parametrize("key, value, allowed", [
+    ("serial_comma", "always", '"require" or "omit"'),
+    ("quote_punctuation", None, '"inside" or "logical"'),
+    ("spell_out_below", 0, "a positive whole number or None"),
+    ("spell_out_below", "10", "a positive whole number or None"),
+    ("spell_out_below", True, "a positive whole number or None"),
+])
+def test_a_guide_override_with_a_bad_value_is_an_error(key, value, allowed):
+    with pytest.raises(ValueError, match=f"{key} is .*; it takes {allowed}"):
+        api.fix("Text.\n", api.Options(target="us", require_vale=False, skip=api.VALE_TIERS,
+                                       guide_overrides={key: value}), None, Cache(None))
+
+
+def test_good_guide_override_values_are_accepted():
+    for overrides in ({"serial_comma": "omit"}, {"quote_punctuation": "logical"},
+                      {"spell_out_below": 10}, {"spell_out_below": None}):
+        api.fix("Text.\n", api.Options(target="us", require_vale=False, skip=api.VALE_TIERS,
+                                       guide_overrides=overrides), None, Cache(None))
+
+
+def test_an_offered_confident_keep_is_left_alone(tmp_path):
+    # a cached confident KEEP: offer has no change to ask about
+    text = "Red, white and blue.\n"
+    [it], _ = styleitems.series_items(text, styleguides.get("chicago"))
+    cache = Cache(tmp_path / "c.json")
+    cache.data[Cache.key("us", it)] = {"word": it.word, "choice": "KEEP", "confidence": 0.97,
+                                       "reason": "a title", "context": it.context}
+    r = api.fix(text, api.Options(target="us", require_vale=False, replay_cache=True,
+                                  offer=frozenset({"serial-comma"})), None, cache)
+    assert r.text == text and not r.changes
+    assert not [i for i in r.review if i.options]
+
+
 def test_offered_logical_punctuation_keeps_the_mark_and_suggests_the_pick():
     from adjudicate import Decision
     text = 'He called it "rubbish," and left.\n'
