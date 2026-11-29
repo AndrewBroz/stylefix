@@ -186,8 +186,29 @@ def partition(text: str, alerts: list[Alert], target: str, guide: str | stylegui
 
 TIERS = ("variety", "guide", "ambiguous", "numbers", "serial-comma", "abbreviations", "punctuation")
 VALE_TIERS = frozenset(TIERS[:4])
-# The guide's fields that Options.guide_overrides may set.
-OVERRIDABLE = frozenset({"serial_comma", "quote_punctuation", "spell_out_below"})
+# The guide's fields that Options.guide_overrides may set, with the values each takes.
+OVERRIDABLE = {
+    "serial_comma": ("require", "omit"),
+    "quote_punctuation": ("inside", "logical"),
+    "spell_out_below": "a positive whole number or None",
+}
+
+
+def _check_overrides(overrides: dict[str, object]) -> None:
+    """Raise ValueError for an unknown key or a value the guide field doesn't take."""
+    unknown = set(overrides) - set(OVERRIDABLE)
+    if unknown:
+        raise ValueError(f"unknown guide overrides: {', '.join(sorted(unknown))}")
+    for key, value in overrides.items():
+        allowed = OVERRIDABLE[key]
+        if key == "spell_out_below":
+            # bool is an int in Python, so True would pass as 1 without this check
+            ok = value is None or (type(value) is int and value > 0)
+        else:
+            ok = value in allowed
+            allowed = " or ".join(f'"{a}"' for a in allowed)
+        if not ok:
+            raise ValueError(f"guide override {key} is {value!r}; it takes {allowed}")
 
 
 def tier_of(check: str) -> str:
@@ -266,9 +287,7 @@ def fix(text: str, options: Options, endpoint: Endpoint | None, cache: Cache) ->
     """Regularise text to options.target and the style guide; no I/O on the caller's files."""
     o = options
     guide = o.style or styleguides.DEFAULT_FOR[o.target]
-    unknown = set(o.guide_overrides) - OVERRIDABLE
-    if unknown:
-        raise ValueError(f"unknown guide overrides: {', '.join(sorted(unknown))}")
+    _check_overrides(o.guide_overrides)
     g = dataclasses.replace(styleguides.get(guide), **o.guide_overrides,
                             overridden=frozenset(o.guide_overrides))
     title = g.title or "Style"          # names checks; the guide "none" has no title
