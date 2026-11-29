@@ -195,6 +195,7 @@ OVERRIDABLE = {
     "serial_comma": ("require", "omit"),
     "quote_punctuation": ("inside", "logical"),
     "characters": ("typographic", "keyboard"),
+    "uk_spelling": ("ise", "oxford"),
     "spell_out_below": "a positive whole number or None",
 }
 
@@ -231,7 +232,7 @@ def tier_of(check: str) -> str:
 class Options:
     target: str
     style: str | None = None
-    oxford_ize: bool = False
+    oxford_ize: bool = False          # the same as guide_overrides={"uk_spelling": "oxford"}
     accept: list[str] | None = None
     abbreviation_nouns: str = "default"
     min_confidence: float = 0.7
@@ -248,7 +249,7 @@ class Options:
     # being applied. "punctuation" here covers only a comma or full stop at a closing quote.
     offer: frozenset[str] = frozenset()
     # Guide fields to override, in the guide's own vocabulary: serial_comma,
-    # quote_punctuation, characters, spell_out_below
+    # quote_punctuation, characters, uk_spelling, spell_out_below
     guide_overrides: dict[str, object] = field(default_factory=dict)
 
 
@@ -292,16 +293,17 @@ def fix(text: str, options: Options, endpoint: Endpoint | None, cache: Cache) ->
     """Regularise text to options.target and the style guide; no I/O on the caller's files."""
     o = options
     guide = o.style or styleguides.DEFAULT_FOR[o.target]
-    _check_overrides(o.guide_overrides)
-    g = dataclasses.replace(styleguides.get(guide), **o.guide_overrides,
-                            overridden=frozenset(o.guide_overrides))
+    overrides = ({"uk_spelling": "oxford"} if o.oxford_ize else {}) | o.guide_overrides
+    _check_overrides(overrides)
+    g = dataclasses.replace(styleguides.get(guide), **overrides, overridden=frozenset(overrides))
+    oxford = g.uk_spelling == "oxford"
     title = g.title or "Style"          # names checks; the guide "none" has no title
     ask_inside = "punctuation" in o.offer
     skipped: list[Skipped] = []
     alerts: list[Alert] = []
     if not VALE_TIERS <= o.skip:
         try:
-            alerts = run_vale_text(text, o.target, g, o.oxford_ize, o.accept)
+            alerts = run_vale_text(text, o.target, g, oxford, o.accept)
         except ValeNotFound:
             if o.require_vale:
                 raise
@@ -310,7 +312,7 @@ def fix(text: str, options: Options, endpoint: Endpoint | None, cache: Cache) ->
     alerts = [a for a in alerts if tier_of(a.check) not in o.skip]
     ep = endpoint
     asking = ep is not None or o.replay_cache
-    edits, items, review = partition(text, alerts, o.target, g, o.oxford_ize,
+    edits, items, review = partition(text, alerts, o.target, g, oxford,
                                      adjudicate_style=asking)
     # partition's only style items are numerals
     tiers = {it.id: "numbers" for it in items if it.source == "style"}
