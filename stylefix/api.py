@@ -8,7 +8,7 @@ import re
 from collections.abc import Iterable
 from dataclasses import dataclass, field
 
-from adjudicate import (prose_regions, protected_spans, question, Annotation, Change, ReviewItem, Skipped,
+from adjudicate import (emphasis_spans, prose_regions, protected_spans, question, Annotation, Change, ReviewItem, Skipped,
                         derive_changes)
 from adjudicate.core import Decision
 from adjudicate.llm import Endpoint
@@ -115,6 +115,7 @@ def partition(text: str, alerts: list[Alert], target: str, guide: str | stylegui
         if a.replacement:
             table_lines.setdefault(a.line, []).append((a.start, a.end))
     protected = protected_spans(text)
+    emphasised = emphasis_spans(text)
     for a in alerts:
         if a.line <= fm_lines:
             continue  # never touch front matter
@@ -150,8 +151,9 @@ def partition(text: str, alerts: list[Alert], target: str, guide: str | stylegui
             capitalized = a.match[:1].isupper() and not a.match.isupper() \
                 and not at_sentence_start(text, s)
             quoted = inside_quotes(text, s)
-            if capitalized or quoted:
-                source = "capitalized" if capitalized else "quoted"
+            emphasis = any(ps < s and e < pe for ps, pe in emphasised)
+            if capitalized or quoted or emphasis:
+                source = "capitalized" if capitalized else "quoted" if quoted else "emphasised"
                 spelling = match_case(a.match, a.replacement)
                 explain, rule = candidates.spelling_question(target, oxford, spelling, source)
                 items.append(Item(next_id, a.match, (spelling, "KEEP"), rule,
@@ -159,7 +161,9 @@ def partition(text: str, alerts: list[Alert], target: str, guide: str | stylegui
                                   source=source, explain=explain))
                 next_id += 1
             else:
-                edits.append(Edit(a.line, a.start, a.end, a.match, a.replacement, a.check))
+                # Cased as written, so the edit's annotation matches the change it makes.
+                edits.append(Edit(a.line, a.start, a.end, a.match,
+                                  match_case(a.match, a.replacement), a.check))
         elif adjudicate_style and a.check.rsplit(".", 1)[-1] == "Numbers":
             built = styleitems.candidate(a.check, a.match, style)
             if built is None:
@@ -190,6 +194,7 @@ VALE_TIERS = frozenset(TIERS[:4])
 OVERRIDABLE = {
     "serial_comma": ("require", "omit"),
     "quote_punctuation": ("inside", "logical"),
+    "quote_marks": ("curly", "straight"),
     "spell_out_below": "a positive whole number or None",
 }
 
@@ -243,7 +248,7 @@ class Options:
     # being applied. "punctuation" here covers only a comma or full stop at a closing quote.
     offer: frozenset[str] = frozenset()
     # Guide fields to override, in the guide's own vocabulary: serial_comma,
-    # quote_punctuation, spell_out_below
+    # quote_punctuation, quote_marks, spell_out_below
     guide_overrides: dict[str, object] = field(default_factory=dict)
 
 
@@ -389,7 +394,10 @@ def fix(text: str, options: Options, endpoint: Endpoint | None, cache: Cache) ->
     else:
         new_text, stats = normalize(new_text, o.target, g, o.variety_conventions, ask_inside)
     applied = [e for e in edits if e not in rejected]
-    review += spellcheck.review_spellings(new_text, o.target, set(o.accept or ()))
+    # A word the model chose to keep was seen already; every other occurrence of it
+    # that the tables know was its own edit or question.
+    kept = {d.item.word for d in decisions if d.choice == "KEEP"}
+    review += spellcheck.review_spellings(new_text, o.target, set(o.accept or ()) | kept)
 
     unasked = len(items) if ep is None and not o.replay_cache else 0
     review_items = [ReviewItem(a.line, "alert", a.message, a.check, "stylefix") for a in review]

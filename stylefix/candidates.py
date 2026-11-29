@@ -133,15 +133,26 @@ _WHY = {
     "capitalized": "It is {capitalised} mid-sentence here, so it may be a name or a title, which "
                    "keeps its own spelling.",
     "quoted": "It is inside a quotation here, and a quotation keeps its original spelling.",
+    "emphasised": "It is emphasised here, and emphasis often marks the title of a work, which "
+                  "keeps its own spelling.",
 }
+
+# What the model is told for each of these questions. A name keeps its spelling however
+# the sentence treats it: "the Center for AI Safety" is a name though "the" comes first.
+NAME_RULE = ("KEEP if the word is part of a name or a title: an organisation, institute, "
+             "company, publication, journal (abbreviated too, as in 'Ann. Math. Stat.'), product "
+             "or work, such as 'Center for AI Safety', 'World Health Organization' or 'Journal of "
+             "Applied Behavior Analysis'. A name keeps its own spelling in every variety, even "
+             "after 'the'. KEEP if it is quoted from a source. Otherwise use the target spelling.")
 
 
 def spelling_question(target: str, oxford: bool, spelling: str, source: str) -> tuple[str, str]:
     """(explain, rule) for a variety spelling asked about because the word is
-    capitalised mid-sentence ("capitalized") or inside a quotation ("quoted").
+    capitalised mid-sentence ("capitalized"), inside a quotation ("quoted") or
+    emphasised ("emphasised").
     The explain is spelt in the target variety."""
     us = target == "us"
     why = _WHY[source].format(capitalised="capitalized" if us else "capitalised")
     explain = (f"In {VARIETY[variety_key(target, oxford)]} this is {'spelled' if us else 'spelt'} "
                f"'{spelling}'. {why}")
-    return explain, "Otherwise use the target spelling."
+    return explain, NAME_RULE
