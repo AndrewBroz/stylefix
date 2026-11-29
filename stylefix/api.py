@@ -194,7 +194,7 @@ VALE_TIERS = frozenset(TIERS[:4])
 OVERRIDABLE = {
     "serial_comma": ("require", "omit"),
     "quote_punctuation": ("inside", "logical"),
-    "quote_marks": ("curly", "straight"),
+    "characters": ("typographic", "keyboard"),
     "spell_out_below": "a positive whole number or None",
 }
 
@@ -248,7 +248,7 @@ class Options:
     # being applied. "punctuation" here covers only a comma or full stop at a closing quote.
     offer: frozenset[str] = frozenset()
     # Guide fields to override, in the guide's own vocabulary: serial_comma,
-    # quote_punctuation, quote_marks, spell_out_below
+    # quote_punctuation, characters, spell_out_below
     guide_overrides: dict[str, object] = field(default_factory=dict)
 
 

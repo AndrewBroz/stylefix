@@ -528,25 +528,25 @@ def test_an_overridden_none_guide_names_the_note():
 
 # --- references: straight marks, emphasised titles, names after abbreviations -----
 
-def test_straight_quote_marks_are_kept_and_curly_ones_straightened():
+def test_keyboard_quote_marks_are_kept_and_curly_ones_straightened():
     text = 'He said "it works" and it’s “fine”. Don\'t.\n'
     opts = api.Options(target="us", require_vale=False, skip=api.VALE_TIERS,
-                       guide_overrides={"quote_marks": "straight"})
+                       guide_overrides={"characters": "keyboard"})
     r = api.fix(text, opts, None, Cache(None))
     assert r.text == 'He said "it works" and it\'s "fine." Don\'t.\n'
     assert apply_changes(text, r.changes) == r.text
 
 
-def test_straight_marks_follow_the_varietys_primary_quotes():
+def test_keyboard_marks_follow_the_varietys_primary_quotes():
     opts = api.Options(target="uk", require_vale=False, skip=api.VALE_TIERS,
-                       guide_overrides={"quote_marks": "straight"})
+                       guide_overrides={"characters": "keyboard"})
     r = api.fix('He said "it works".\n', opts, None, Cache(None))
     assert r.text == "He said 'it works'.\n"
 
 
-def test_an_unknown_quote_marks_value_is_refused():
-    with pytest.raises(ValueError, match="quote_marks"):
-        api.fix("x\n", api.Options(target="us", guide_overrides={"quote_marks": "smart"}),
+def test_an_unknown_characters_value_is_refused():
+    with pytest.raises(ValueError, match="characters"):
+        api.fix("x\n", api.Options(target="us", guide_overrides={"characters": "smart"}),
                 None, Cache(None))
 
 
@@ -576,3 +576,17 @@ def test_a_kept_word_is_not_listed_again_as_a_variant_spelling():
     cache.put(Cache.key("uk", it), Decision(it, "KEEP", 0.95, "a name"))
     r = api.fix(text, opts, None, cache)
     assert r.text == text and not any("Center" in i.message for i in r.review)
+
+
+@pytest.mark.parametrize("target, text, want", [
+    ("us", "It works - mostly, pages 5-6. It’s—fine.\n", "It works---mostly, pages 5--6. It's---fine.\n"),
+    ("uk", "It works -- mostly, pages 5–6.\n", "It works -- mostly, pages 5--6.\n"),
+])
+def test_keyboard_characters_write_dashes_as_typed(target, text, want):
+    opts = api.Options(target=target, require_vale=False, skip=api.VALE_TIERS,
+                       guide_overrides={"characters": "keyboard"})
+    r = api.fix(text, opts, None, Cache(None))
+    assert r.text == want
+    assert apply_changes(text, r.changes) == r.text
+    again = api.fix(r.text, opts, None, Cache(None))
+    assert again.text == r.text and again.changes == []

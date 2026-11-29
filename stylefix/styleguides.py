@@ -24,9 +24,11 @@ class StyleGuide:
                                     # "logical": each one adjudicated; None = leave
     variety: str                    # "us" or "uk": the variety the guide assumes
     url: str = ""
-    # "curly": quotes and apostrophes curled; "straight": all written straight, for
-    # notes whose presentation layer curls them. No guide asks for straight marks.
-    quote_marks: str = "curly"
+    # "typographic": curly quotes and apostrophes, en and em dashes. "keyboard": each
+    # written as typed, for a note whose presentation layer converts them (Pandoc,
+    # kramdown, Hugo): straight ' and ", "--" for an en dash, "---" for an em dash.
+    # No guide asks for keyboard characters.
+    characters: str = "typographic"
     abbreviations: str = ""         # one-line summary of the abbreviation forms
     overridden: frozenset[str] = frozenset()   # fields set by the note, not the guide
 
