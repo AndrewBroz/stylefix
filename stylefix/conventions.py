@@ -104,6 +104,9 @@ def curl_straight_quotes(s: str, stats: Stats) -> str:
     return "".join(out)
 
 
+_STRAIGHT = str.maketrans("“”‘’", "\"\"''")
+
+
 def set_primary_quotes(s: str, primary: str, stats: Stats, move_punct: bool) -> str:
     """Rewrite nesting so level 1 uses `primary` ("double" or "single")."""
     if primary == "double":
@@ -247,11 +250,16 @@ def normalize(text: str, target: str, guide: str | StyleGuide = "none",
     primary = "double" if target == "us" else "single"
     move = g.quote_punctuation == "inside" and not ask_inside
 
+    straight = g.quote_marks == "straight"
+
     def fn(seg: str) -> str:
+        before = seg
         seg = straighten_apostrophes(seg, stats)
         seg = curl_straight_quotes(seg, stats)
         if variety:
             seg = set_primary_quotes(seg, primary, stats, move_punct=move)
+        if straight:
+            seg = _straight(before, seg, stats)
         if g.dash:
             seg = parenthetical_dashes(seg, g.dash, stats)
         seg = number_ranges(seg, stats)
@@ -262,7 +270,21 @@ def normalize(text: str, target: str, guide: str | StyleGuide = "none",
     return _on_prose(text, fn), stats
 
 
-def curled_quotes(text: str, target: str, variety: bool = True, move_punct: bool = False) -> str:
+def _straight(before: str, after: str, stats: Stats) -> str:
+    """`after` (curled, nesting set) with its marks straight. The marks are curled
+    first so the nesting can be set; the counts become the marks that differ from
+    `before`. Curling and nesting swap one character for one, so the offsets agree;
+    a moved full stop or comma can shift them, and then the counts are left."""
+    out = after.translate(_STRAIGHT)
+    if len(out) == len(before):
+        marks = "\"'“”‘’"
+        stats.apostrophes = 0
+        stats.quotes = sum(a != b and a in marks for a, b in zip(before, out))
+    return out
+
+
+def curled_quotes(text: str, target: str, variety: bool = True, move_punct: bool = False,
+                  straight: bool = False) -> str:
     """The text with apostrophes and quotes as normalize leaves them, and
     nothing else changed. Every step swaps one character for one, so an
     offset here is the same offset in the text. move_punct=True also moves
@@ -273,7 +295,8 @@ def curled_quotes(text: str, target: str, variety: bool = True, move_punct: bool
     def fn(seg: str) -> str:
         seg = straighten_apostrophes(seg, stats)
         seg = curl_straight_quotes(seg, stats)
-        return set_primary_quotes(seg, primary, stats, move_punct=move_punct) if variety else seg
+        seg = set_primary_quotes(seg, primary, stats, move_punct=move_punct) if variety else seg
+        return seg.translate(_STRAIGHT) if straight else seg
 
     return _on_prose(text, fn)
 

@@ -524,3 +524,55 @@ def test_an_overridden_none_guide_names_the_note():
     [a] = [i for i in api.fix("Ham, eggs and chips.\n", o, None, Cache(None)).review
            if i.check.endswith("SerialComma")]
     assert a.message.startswith("This note: check the comma")
+
+
+# --- references: straight marks, emphasised titles, names after abbreviations -----
+
+def test_straight_quote_marks_are_kept_and_curly_ones_straightened():
+    text = 'He said "it works" and it’s “fine”. Don\'t.\n'
+    opts = api.Options(target="us", require_vale=False, skip=api.VALE_TIERS,
+                       guide_overrides={"quote_marks": "straight"})
+    r = api.fix(text, opts, None, Cache(None))
+    assert r.text == 'He said "it works" and it\'s "fine." Don\'t.\n'
+    assert apply_changes(text, r.changes) == r.text
+
+
+def test_straight_marks_follow_the_varietys_primary_quotes():
+    opts = api.Options(target="uk", require_vale=False, skip=api.VALE_TIERS,
+                       guide_overrides={"quote_marks": "straight"})
+    r = api.fix('He said "it works".\n', opts, None, Cache(None))
+    assert r.text == "He said 'it works'.\n"
+
+
+def test_an_unknown_quote_marks_value_is_refused():
+    with pytest.raises(ValueError, match="quote_marks"):
+        api.fix("x\n", api.Options(target="us", guide_overrides={"quote_marks": "smart"}),
+                None, Cache(None))
+
+
+@pytest.mark.parametrize("text, word", [
+    ("Parzen, *Ann. Math. Stat.* 33, 1962.\n", "Math"),        # emphasised title
+    ("See *the color purple* again.\n", "color"),                # emphasised, lower case
+    ("Parzen, Ann. Math. Stat. 33, 1962.\n", "Math"),          # after an abbreviation
+])
+def test_a_variety_spelling_in_a_title_is_asked_not_applied(text, word):
+    r = api.fix(text, api.Options(target="uk", replay_cache=True), None, Cache(None))
+    assert r.text == text
+    assert [d.item.word for d in r.decisions] == [word]
+    assert "name or a title" in r.decisions[0].item.rule
+
+
+def test_a_table_edit_is_labelled_with_its_check():
+    r = api.fix("I agree. Math is fun.\n", api.Options(target="uk"), None, Cache(None))
+    assert [(c.before, c.after, c.check) for c in r.changes] == [("Math", "Maths", "ToUK.Variants2")]
+
+
+def test_a_kept_word_is_not_listed_again_as_a_variant_spelling():
+    from adjudicate import Decision
+    text = "The Center for AI Safety met.\n"
+    opts = api.Options(target="uk", replay_cache=True)
+    [it] = [d.item for d in api.fix(text, opts, None, Cache(None)).decisions]
+    cache = Cache(None)
+    cache.put(Cache.key("uk", it), Decision(it, "KEEP", 0.95, "a name"))
+    r = api.fix(text, opts, None, cache)
+    assert r.text == text and not any("Center" in i.message for i in r.review)

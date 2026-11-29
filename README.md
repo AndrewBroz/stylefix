@@ -36,7 +36,7 @@ Every candidate word lands in one of three tiers:
 | tier | mechanism | what happens |
 |---|---|---|
 | deterministic | **suffix patterns** confirmed against dictionaries, plus a curated table for the irregular families | applied, case preserved |
-| adjudicated | words with a sense split (licence/license, programme/program), pattern hits whose rewrite is in no dictionary (coinages, names), any hit that is capitalised mid-sentence or inside a quotation, and the style guide's serial-comma and numeral rules | a language model chooses between the candidates and KEEP |
+| adjudicated | words with a sense split (licence/license, programme/program), pattern hits whose rewrite is in no dictionary (coinages, names), any hit that is capitalised mid-sentence (a full stop after an abbreviation such as "Ann." ends no sentence), inside a quotation or emphasised, and the style guide's serial-comma and numeral rules | a language model chooses between the candidates and KEEP |
 | review | spellings that look like the other variety but could not be converted; serial-comma and numeral hits when no model is configured | listed in the report and the `--changes` log |
 
 **Two data sources, both from the SCOWL project: VarCon, shipped in
@@ -267,7 +267,10 @@ and two settings of its own:
   AP, APA, GPO) then asks about each move instead of making it.
 - `guide_overrides` changes the style guide's rule for one convention:
   `serial_comma` (`require`, `omit`), `quote_punctuation` (`inside`,
-  `logical`) or `spell_out_below` (a number). Any other key is an error. The
+  `logical`), `quote_marks` (`curly`, `straight`) or `spell_out_below` (a
+  number). Any other key is an error. Every guide curls quotes and
+  apostrophes; `straight` writes them all straight instead, for a note whose
+  presentation layer curls them. The variety's primary quotes still apply. The
   changed guide applies everywhere in the run, Vale's rules included.
   Questions and messages about a changed rule credit the note, not the guide.
 
