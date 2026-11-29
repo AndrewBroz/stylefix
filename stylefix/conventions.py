@@ -278,9 +278,10 @@ def normalize(text: str, target: str, guide: str | StyleGuide = "none",
             seg = set_primary_quotes(seg, primary, stats, move_punct=move)
         if keyboard:
             seg = _straight(before, seg, stats)
+        # Ranges first: a keyboard dash after a number ("6---and") would hide its range.
+        seg = number_ranges(seg, stats, keyboard)
         if g.dash:
             seg = parenthetical_dashes(seg, g.dash, stats, keyboard)
-        seg = number_ranges(seg, stats, keyboard)
         if keyboard:
             seg = seg.translate(_KEYBOARD_DASHES)
         if variety:
