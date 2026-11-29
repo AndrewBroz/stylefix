@@ -147,12 +147,18 @@ def set_primary_quotes(s: str, primary: str, stats: Stats, move_punct: bool) -> 
 
 # --- dashes, ranges, dates --------------------------------------------------
 
-# A parenthetical dash: "--", an em dash, or a spaced en dash, with the
-# blanks around it on its own line. A newline is never consumed: a dash at a
+# A parenthetical dash: "--", an em dash, a spaced en dash, or a hyphen with a
+# blank on each side between words ("word - word"), with the blanks around it
+# on its own line. A spaced hyphen at a line start or end is left alone: it
+# may be a list marker, a bullet or a minus. A newline is never consumed: a dash at a
 # line end or start is normalised in place and both lines stay, because the
-# next line may be a callout, a fence, a heading or a table row. Digit-hugged
-# en dashes are ranges and are left alone; "---" is a rule or front-matter fence.
-_DASH = re.compile(r"(?<![-\d–])([ \t]*)(?:(?<!-)--(?!-)|—|(?<=\s)–(?=\s))([ \t]*)(?![-\d–])")
+# next line may be a callout, a fence, a heading or a table row. A dash between
+# digits is a range or a minus, and one touching another dash is part of a
+# longer run, so _parenthetical_dashes leaves both alone; "---" is a rule or
+# front-matter fence. The blanks are taken whole, so the dash's neighbours are
+# the words around it.
+_DASH = re.compile(r"(?<![ \t])([ \t]*)(?:(?<!-)--(?!-)|—|(?<=\s)–(?=\s)|(?<=\S[ \t])-(?=[ \t]+[^\s\d–-]))"
+                   r"([ \t]*)(?![ \t])")
 
 
 # A GFM table delimiter row, and the list or quote marker (with its space) at a line start.
@@ -160,7 +166,11 @@ _DELIMITER_ROW = re.compile(r"^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)+\|?\s*$")
 _LINE_MARKER = re.compile(r"^[ \t]*(?:>[ \t]?)*(?:(?:[-*+]|\d+[.)])[ \t]+)?")
 
 
-def parenthetical_dashes(s: str, style: str, stats: Stats) -> str:
+# Keyboard dashes, as Pandoc, kramdown and Hugo read them.
+_KEYBOARD_DASHES = str.maketrans({"–": "--", "—": "---"})
+
+
+def parenthetical_dashes(s: str, style: str, stats: Stats, keyboard: bool = False) -> str:
     """Per line: a table delimiter row is left alone, and a list or quote
     marker with its space is kept, the rule seeing only what follows it."""
     out = []
@@ -169,17 +179,17 @@ def parenthetical_dashes(s: str, style: str, stats: Stats) -> str:
             out.append(line)
             continue
         if "|" in line:
-            out.append(_table_row_dashes(line, style, stats))
+            out.append(_table_row_dashes(line, style, stats, keyboard))
             continue
         cut = _LINE_MARKER.match(line).end()
-        out.append(line[:cut] + _parenthetical_dashes(line[cut:], style, stats))
+        out.append(line[:cut] + _parenthetical_dashes(line[cut:], style, stats, keyboard))
     return "".join(out)
 
 
 _CELL_PLACEHOLDER = re.compile(r"^\s*(?:--|—|–)\s*$")
 
 
-def _table_row_dashes(line: str, style: str, stats: Stats) -> str:
+def _table_row_dashes(line: str, style: str, stats: Stats, keyboard: bool) -> str:
     """A row is split at its pipes so a pipe is never mistaken for a word:
     a cell holding only a dash is a placeholder and stays as written; the
     text of any other cell gets the guide's dashes, with the spacing against
@@ -191,18 +201,24 @@ def _table_row_dashes(line: str, style: str, stats: Stats) -> str:
             continue
         lead = cell[:len(cell) - len(cell.lstrip())]
         trail = cell[len(cell.rstrip()):]
-        cells[i] = lead + _parenthetical_dashes(cell.strip(), style, stats) + trail
+        cells[i] = lead + _parenthetical_dashes(cell.strip(), style, stats, keyboard) + trail
     return "|".join(cells) + line[len(body):]
 
 
-def _parenthetical_dashes(s: str, style: str, stats: Stats) -> str:
+def _parenthetical_dashes(s: str, style: str, stats: Stats, keyboard: bool) -> str:
     """style: 'em' unspaced em dash; 'em-spaced' spaced em dash; 'en-spaced'.
     The guide's spacing applies within the line: at a line start the
     indentation is kept and no space is added before the dash; at a line end
-    no space is left after it."""
+    no space is left after it. keyboard=True writes the dash as typed."""
     want = {"em": "—", "em-spaced": " — ", "en-spaced": " – "}[style]
+    if keyboard:
+        want = want.translate(_KEYBOARD_DASHES)
 
     def rep(m):
+        prev = s[m.start() - 1] if m.start() else ""
+        nxt = s[m.end()] if m.end() < len(s) else ""
+        if (prev.isdigit() and nxt.isdigit()) or prev in ("-", "–") or nxt in ("-", "–"):
+            return m.group(0)
         out = want
         lead = ""
         if m.start() == 0 or s[m.start() - 1] == "\n":
@@ -216,10 +232,12 @@ def _parenthetical_dashes(s: str, style: str, stats: Stats) -> str:
     return _DASH.sub(rep, s)
 
 
-def number_ranges(s: str, stats: Stats) -> str:
+def number_ranges(s: str, stats: Stats, keyboard: bool = False) -> str:
+    dash = "--" if keyboard else "–"
+
     def rep(m):
         stats.ranges += 1
-        return f"{m.group(1)}–{m.group(2)}"
+        return f"{m.group(1)}{dash}{m.group(2)}"
     return re.sub(r"(?<![\w\-–])(\d+)-(\d+)(?![\w\-–])", rep, s)
 
 
@@ -250,7 +268,7 @@ def normalize(text: str, target: str, guide: str | StyleGuide = "none",
     primary = "double" if target == "us" else "single"
     move = g.quote_punctuation == "inside" and not ask_inside
 
-    straight = g.quote_marks == "straight"
+    keyboard = g.characters == "keyboard"
 
     def fn(seg: str) -> str:
         before = seg
@@ -258,11 +276,14 @@ def normalize(text: str, target: str, guide: str | StyleGuide = "none",
         seg = curl_straight_quotes(seg, stats)
         if variety:
             seg = set_primary_quotes(seg, primary, stats, move_punct=move)
-        if straight:
+        if keyboard:
             seg = _straight(before, seg, stats)
+        # Ranges first: a keyboard dash after a number ("6---and") would hide its range.
+        seg = number_ranges(seg, stats, keyboard)
         if g.dash:
-            seg = parenthetical_dashes(seg, g.dash, stats)
-        seg = number_ranges(seg, stats)
+            seg = parenthetical_dashes(seg, g.dash, stats, keyboard)
+        if keyboard:
+            seg = seg.translate(_KEYBOARD_DASHES)
         if variety:
             seg = dates_us(seg, stats) if target == "us" else dates_uk(seg, stats)
         return seg

@@ -1,4 +1,4 @@
-.TH STYLEFIX 1 "November 2026" "stylefix 0.12.0" "User Commands"
+.TH STYLEFIX 1 "November 2026" "stylefix 0.13.0" "User Commands"
 .SH NAME
 stylefix \- regularize a Markdown file to US or UK English and a style guide
 .SH SYNOPSIS
@@ -49,7 +49,9 @@ and numeral hits.
 After the word-level edits a punctuation pass converts straight quotes to
 curly, sets the primary quotation style (double for US, single for UK) with
 correct nesting, fixes apostrophes, normalizes parenthetical dashes
-(unspaced em dash for Chicago, spaced en dash for Oxford), puts en dashes in
+(unspaced em dash for Chicago, spaced en dash for Oxford, from
+.BR \-\- ,
+a spaced hyphen between words or another dash), puts en dashes in
 number ranges, and reorders dates (September 4, 2026 for US, 4 September
 2026 for UK). Chicago also moves commas and periods inside closing quotes.
 Oxford and the Guardian use logical punctuation: a comma or full stop
@@ -379,14 +381,18 @@ Changes the style guide's rule for one convention:
 .RB ( require ", " omit ),
 .B quote_punctuation
 .RB ( inside ", " logical ),
-.B quote_marks
-.RB ( curly ", " straight )
+.B characters
+.RB ( typographic ", " keyboard )
 or
 .B spell_out_below
 (a number). Any other key is an error.
-.B straight
-writes every quote and apostrophe straight, for a note whose presentation
-layer curls them. The changed guide applies everywhere
+.B keyboard
+writes quotes, apostrophes and dashes as typed, for a note whose presentation
+layer converts them (Pandoc, kramdown, Hugo): straight quotes,
+.B \-\-
+for an en dash and
+.B \-\-\-
+for an em dash. The changed guide applies everywhere
 in the run, Vale's rules included. Questions and messages about a changed
 rule credit the note, not the guide.
 .SH SEE ALSO

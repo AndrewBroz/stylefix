@@ -264,3 +264,30 @@ def test_dash_next_to_a_table_pipe_keeps_its_spacing(row, want, target):
     out, _ = normalize(text, target, "chicago" if target == "us" else "oxford")
     spaced = "—" if target == "us" else " – "
     assert out.splitlines()[2] + "\n" == want.format(s=spaced)
+
+
+@pytest.mark.parametrize("src, us, uk", [
+    ("It works - mostly.\n", "It works—mostly.\n", "It works – mostly.\n"),
+    ("- item - with a dash\n", "- item—with a dash\n", "- item – with a dash\n"),
+    ("| a - b | c |\n|---|---|\n", "| a—b | c |\n|---|---|\n", "| a – b | c |\n|---|---|\n"),
+])
+def test_a_spaced_hyphen_between_words_is_a_dash(src, us, uk):
+    assert normalize(src, "us", "chicago")[0] == us
+    assert normalize(src, "uk", "oxford")[0] == uk
+
+
+@pytest.mark.parametrize("src", [
+    "5 - 3 = 2\n", "the years 1990 - 2000\n", "well-known\n", "a list -\nnext\n", "- - -\n", "* - item\n",
+    "Use `a - b` here\n", "$x - y$\n", "-v flag\n",
+])
+def test_a_hyphen_that_is_not_a_dash_is_left_alone(src):
+    assert normalize(src, "us", "chicago")[0] == src
+
+
+@pytest.mark.parametrize("src, us", [
+    ("pages 5-6 – and more\n", "pages 5–6—and more\n"),       # a spaced dash after a digit is a dash
+    ("in 2020 -- the year\n", "in 2020—the year\n"),
+    ("pages 5--6 and 5 -- 6\n", "pages 5--6 and 5 -- 6\n"),    # between digits: left alone
+])
+def test_a_spaced_dash_beside_a_digit(src, us):
+    assert normalize(src, "us", "chicago")[0] == us

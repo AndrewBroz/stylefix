@@ -120,7 +120,7 @@ rules are generated from them.
 After the word-level edits, a punctuation pass handles what a regex rule
 cannot: curly quotes, primary double (US) or single (UK) quotes with correct
 nesting, apostrophes, parenthetical dashes (Chicago em dash / Oxford spaced en
-dash), en dashes in number ranges, and date order (September 4, 2026 /
+dash, from `--`, a spaced hyphen between words or another dash), en dashes in number ranges, and date order (September 4, 2026 /
 4 September 2026). Chicago also moves commas and periods inside closing
 quotes. Oxford and the Guardian use logical punctuation: a comma or full stop
 inside a closing quote stays only if it belongs to the quotation. Each one is
@@ -267,10 +267,12 @@ and two settings of its own:
   AP, APA, GPO) then asks about each move instead of making it.
 - `guide_overrides` changes the style guide's rule for one convention:
   `serial_comma` (`require`, `omit`), `quote_punctuation` (`inside`,
-  `logical`), `quote_marks` (`curly`, `straight`) or `spell_out_below` (a
-  number). Any other key is an error. Every guide curls quotes and
-  apostrophes; `straight` writes them all straight instead, for a note whose
-  presentation layer curls them. The variety's primary quotes still apply. The
+  `logical`), `characters` (`typographic`, `keyboard`) or `spell_out_below` (a
+  number). Any other key is an error. Every guide writes curly quotes and
+  apostrophes, and en and em dashes. `keyboard` writes each as typed instead,
+  for a note whose presentation layer converts them (Pandoc, kramdown, Hugo):
+  straight `'` and `"`, `--` for an en dash and `---` for an em dash. The
+  variety's primary quotes and the guide's dash still apply. The
   changed guide applies everywhere in the run, Vale's rules included.
   Questions and messages about a changed rule credit the note, not the guide.
 
