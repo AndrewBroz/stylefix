@@ -282,3 +282,12 @@ def test_a_spaced_hyphen_between_words_is_a_dash(src, us, uk):
 ])
 def test_a_hyphen_that_is_not_a_dash_is_left_alone(src):
     assert normalize(src, "us", "chicago")[0] == src
+
+
+@pytest.mark.parametrize("src, us", [
+    ("pages 5-6 – and more\n", "pages 5–6—and more\n"),       # a spaced dash after a digit is a dash
+    ("in 2020 -- the year\n", "in 2020—the year\n"),
+    ("pages 5--6 and 5 -- 6\n", "pages 5--6 and 5 -- 6\n"),    # between digits: left alone
+])
+def test_a_spaced_dash_beside_a_digit(src, us):
+    assert normalize(src, "us", "chicago")[0] == us

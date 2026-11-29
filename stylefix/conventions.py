@@ -152,10 +152,13 @@ def set_primary_quotes(s: str, primary: str, stats: Stats, move_punct: bool) -> 
 # on its own line. A spaced hyphen at a line start or end is left alone: it
 # may be a list marker, a bullet or a minus. A newline is never consumed: a dash at a
 # line end or start is normalised in place and both lines stay, because the
-# next line may be a callout, a fence, a heading or a table row. Digit-hugged
-# en dashes are ranges and are left alone; "---" is a rule or front-matter fence.
-_DASH = re.compile(r"(?<![-\d–])([ \t]*)(?:(?<!-)--(?!-)|—|(?<=\s)–(?=\s)|(?<=\S[ \t])-(?=[ \t]+[^\s\d–-]))"
-                   r"([ \t]*)(?![-\d–])")
+# next line may be a callout, a fence, a heading or a table row. A dash between
+# digits is a range or a minus, and one touching another dash is part of a
+# longer run, so _parenthetical_dashes leaves both alone; "---" is a rule or
+# front-matter fence. The blanks are taken whole, so the dash's neighbours are
+# the words around it.
+_DASH = re.compile(r"(?<![ \t])([ \t]*)(?:(?<!-)--(?!-)|—|(?<=\s)–(?=\s)|(?<=\S[ \t])-(?=[ \t]+[^\s\d–-]))"
+                   r"([ \t]*)(?![ \t])")
 
 
 # A GFM table delimiter row, and the list or quote marker (with its space) at a line start.
@@ -212,6 +215,10 @@ def _parenthetical_dashes(s: str, style: str, stats: Stats, keyboard: bool) -> s
         want = want.translate(_KEYBOARD_DASHES)
 
     def rep(m):
+        prev = s[m.start() - 1] if m.start() else ""
+        nxt = s[m.end()] if m.end() < len(s) else ""
+        if (prev.isdigit() and nxt.isdigit()) or prev in ("-", "–") or nxt in ("-", "–"):
+            return m.group(0)
         out = want
         lead = ""
         if m.start() == 0 or s[m.start() - 1] == "\n":
