@@ -7,28 +7,6 @@ ignorecase: true
 action:
   name: replace
 swap:
-  overemotionalizes: overemotionalises
-  overfertilization: overfertilisation
-  overhumanize: overhumanise
-  overhumanizes: overhumanises
-  overindustrialization: overindustrialisation
-  overindustrializations: overindustrialisations
-  overindustrialize: overindustrialise
-  overindustrializes: overindustrialises
-  overnationalization: overnationalisation
-  overnationalizations: overnationalisations
-  overrapturize: overrapturise
-  overrapturizes: overrapturises
-  overrationalize: overrationalise
-  overrationalizes: overrationalises
-  oversentimentalize: oversentimentalise
-  oversentimentalizes: oversentimentalises
-  oversystematize: oversystematise
-  oversystematizes: oversystematises
-  overunionized: overunionised
-  overunionizeds: overunioniseds
-  overurbanization: overurbanisation
-  overurbanizations: overurbanisations
   overutilization: overutilisation
   overwomanize: overwomanise
   overwomanizes: overwomanises
@@ -88,7 +66,6 @@ swap:
   panegyrized: panegyrised
   panegyrizes: panegyrises
   panegyrizing: panegyrising
-  panelization: panellisation
   panelized: panelised
   pantheonization: pantheonisation
   pantheonizations: pantheonisations
@@ -870,8 +847,6 @@ swap:
   reutilized: reutilised
   reutilizes: reutilises
   reutilizing: reutilising
-  revaporization: revapourisation
-  revaporizations: revapourisations
   revaporize: revaporise
   revaporizes: revaporises
   revelationize: revelationise
@@ -1507,3 +1482,28 @@ swap:
   temporalizing: temporalising
   temporizinglier: temporisinglier
   temporizingliest: temporisingliest
+  temporizingly: temporisingly
+  temporizings: temporisings
+  tenementization: tenementisation
+  tenementizations: tenementisations
+  tenementize: tenementise
+  tenementizes: tenementises
+  terminalization: terminalisation
+  terminalizations: terminalisations
+  terminalized: terminalised
+  terminalizeds: terminaliseds
+  ternize: ternise
+  ternizes: ternises
+  terrestrialize: terrestrialise
+  terrestrializes: terrestrialises
+  territorialization: territorialisation
+  territorializations: territorialisations
+  territorialize: territorialise
+  territorialized: territorialised
+  territorializes: territorialises
+  territorializing: territorialising
+  testimonialization: testimonialisation
+  testimonializations: testimonialisations
+  testimonialize: testimonialise
+  testimonialized: testimonialised
+  testimonializer: testimonialiser

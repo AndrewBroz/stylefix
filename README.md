@@ -50,6 +50,12 @@ Every candidate word lands in one of three tiers:
   "check / cheque | bank"; licence as noun, license as verb), the word is
   not converted but adjudicated, and VarCon's glosses become the rule of
   thumb the model reads: "British: 'check' for verify; 'cheque' for bank."
+  VarCon checked its entries only up to SCOWL level 80 ("can likely be
+  found in an unabridged dictionary"). Above that, an entry is used only
+  when it is lower case and its spellings differ regularly: s and z, -or and
+  -our, e and ae or oe, l and ll, -og and -ogue. That keeps abnormalise and
+  countercoloured, and leaves out entries that pair two different words
+  (performant and preformant) or names.
 - **Hunspell dictionaries** (en_US, en_GB, read with the pure-Python
   `spylls`) confirm the pattern tier. English keeps coining -ize verbs, so
   the -ise/-ize, -yse/-yze, -our/-or, -re/-er and -ll-/-l- endings are

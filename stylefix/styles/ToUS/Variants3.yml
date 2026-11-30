@@ -7,58 +7,6 @@ ignorecase: true
 action:
   name: replace
 swap:
-  fractionises: fractionizes
-  fractionising: fractionizing
-  fraena: frena
-  fraenula: frenula
-  fraenular: frenular
-  fraenulum: frenulum
-  fraenum: frenum
-  fraenums: frenums
-  fragmentisation: fragmentization
-  fragmentise: fragmentize
-  fragmentised: fragmentized
-  fragmentiser: fragmentizer
-  fragmentises: fragmentizes
-  fragmentising: fragmentizing
-  framboesia: frambesia
-  framboesias: frambesias
-  fred: ferd
-  freity: ferity
-  fribourg: friborg
-  frictionise: frictionize
-  frictionises: frictionizes
-  frisado: frizado
-  frise: frize
-  frisette: frizette
-  frisettes: frizettes
-  frivolled: frivoled
-  frivoller: frivoler
-  frivollers: frivolers
-  frivolling: frivoling
-  frowsier: frowzier
-  frowsiest: frowziest
-  frowsy: frowzy
-  fueliser: fuelizer
-  fuelisers: fuelizers
-  fuelled: fueled
-  fueller: fueler
-  fuellers: fuelers
-  fuelling: fueling
-  fulfil: fulfill
-  fulfilment: fulfillment
-  fulfilments: fulfillments
-  fulfils: fulfills
-  fulgour: fulgor
-  fulgourous: fulgorous
-  fulgours: fulgors
-  functionalise: functionalize
-  functionalises: functionalizes
-  functionise: functionize
-  functionises: functionizes
-  funeralise: funeralize
-  funeralises: funeralizes
-  furculae: furcule
   furore: furor
   furores: furors
   fustianise: fustianize
@@ -128,7 +76,6 @@ swap:
   gelatines: gelatins
   gelatinisabilities: gelatinizabilities
   gelatinisables: gelatinizables
-  gelofre: gelofer
   gemmologies: gemologies
   gemmology: gemology
   genealogise: genealogize
@@ -314,7 +261,6 @@ swap:
   greisenised: greisenized
   greisenises: greisenizes
   greisenising: greisenizing
-  grene: gerne
   gres: gers
   grey: gray
   greyed: grayed
@@ -848,7 +794,6 @@ swap:
   hypercalcaemia: hypercalcemia
   hypercalcaemias: hypercalcemias
   hypercalcinaemia: hypercalcinemia
-  hypercatharses: hypercatharsises
   hyperchloraemia: hyperchloremia
   hypercholesterolaemia: hypercholesterolemia
   hypercholesterolaemias: hypercholesterolemias
@@ -962,7 +907,6 @@ swap:
   idiotised: idiotized
   idiotises: idiotizes
   idiotising: idiotizing
-  idolastre: idolaster
   idolatrise: idolatrize
   idolatrised: idolatrized
   idolatriser: idolatrizer
@@ -1021,10 +965,6 @@ swap:
   imposter: impostor
   imposters: impostors
   imprescriptible: imperscriptible
-  improvisatorise: improvizatorize
-  improvisatorises: improvizatorizes
-  improvisatorize: improvizatorize
-  improvisatorizes: improvizatorizes
   inaesthetic: inesthetic
   incarnalise: incarnalize
   incarnalised: incarnalized
@@ -1070,7 +1010,6 @@ swap:
   inflexions: inflections
   informalise: informalize
   informalises: informalizes
-  infree: infere
   inhumanise: inhumanize
   inhumanises: inhumanizes
   initialled: initialed
@@ -1125,8 +1064,6 @@ swap:
   interjectionalising: interjectionalizing
   interjectionise: interjectionize
   interjectionises: interjectionizes
-  interjudgement: interjudgment
-  interjudgements: interjudgments
   interorganisational: interorganizational
   inthrall: enthrall
   inthralled: enthralled
@@ -1396,8 +1333,6 @@ swap:
   libellously: libelously
   licence: license
   licenced: licensed
-  licenceless: licenseless
-  licencelesses: licenselesses
   licences: licenses
   licencing: licensing
   lichenisation: lichenization
@@ -1475,7 +1410,6 @@ swap:
   lourdy: lordy
   lourings: lorings
   loury: lory
-  loutre: louter
   lovaebility: lovability
   loveable: lovable
   loveableness: lovableness
@@ -1507,3 +1441,69 @@ swap:
   lymphoedema: lymphedema
   lyricisation: lyricization
   lyricise: lyricize
+  lyricised: lyricized
+  lyricises: lyricizes
+  lyricising: lyricizing
+  lysogenisation: lysogenization
+  lysogenise: lysogenize
+  lysogenised: lysogenized
+  lysogenises: lysogenizes
+  lysogenising: lysogenizing
+  maaed: maed
+  macarise: macarize
+  macarised: macarized
+  macarises: macarizes
+  macarising: macarizing
+  machinisation: machinization
+  machinisations: machinizations
+  machinise: machinize
+  machinises: machinizes
+  macintosh: mackintosh
+  macintoshes: mackintoshes
+  maculae: macule
+  maderisation: maderization
+  maderisations: maderizations
+  maderise: maderize
+  maderised: maderized
+  maderises: maderizes
+  maderising: maderizing
+  maeandrine: meandrine
+  maeandriniform: meandriniform
+  maegbote: megbote
+  magicalise: magicalize
+  magicalises: magicalizes
+  magnetisabilities: magnetizabilities
+  magnetisables: magnetizables
+  mahoganise: mahoganize
+  mahoganised: mahoganized
+  mahoganises: mahoganizes
+  mahoganising: mahoganizing
+  maigre: maiger
+  mainour: mainor
+  mainours: mainors
+  mainprise: mainprize
+  maistres: maisters
+  majorise: majorize
+  majorises: majorizes
+  majusculae: majuscule
+  malleablise: malleablize
+  malleablises: malleablizes
+  malodour: malodor
+  malodourousness: malodorousness
+  malodours: malodors
+  mandarinise: mandarinize
+  mandarinises: mandarinizes
+  manilla: manila
+  mannerise: mannerize
+  mannerises: mannerizes
+  manoeuver: maneuver
+  manoeuvered: maneuvered
+  manoeuvering: maneuvering
+  manoeuverings: maneuverings
+  manoeuvers: maneuvers
+  manoeuvrabilities: maneuverabilities
+  manoeuvrability: maneuverability
+  manoeuvrable: maneuverable
+  manoeuvrabler: maneuverabler
+  manoeuvrablest: maneuverablest
+  manoeuvre: maneuver

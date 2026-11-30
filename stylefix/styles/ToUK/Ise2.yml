@@ -7,18 +7,6 @@ ignorecase: true
 action:
   name: replace
 swap:
-  fabulizes: fabulises
-  fabulizing: fabulising
-  facsimilize: facsimilise
-  facsimilizes: facsimilises
-  familiarizingly: familiarisingly
-  fanaticize: fanaticise
-  fanaticized: fanaticised
-  fanaticizes: fanaticises
-  fanaticizing: fanaticising
-  faradization: faradisation
-  faradizations: faradisations
-  faradize: faradise
   faradized: faradised
   faradizer: faradiser
   faradizers: faradisers
@@ -66,15 +54,11 @@ swap:
   fiberization: fibrisation
   fiberize: fibrise
   fiberized: fibrised
-  fiberizer: fibriser
-  fiberizers: fibrisers
   fiberizes: fibrises
   fiberizing: fibrising
   fibrization: fibrisation
   fibrize: fibrise
   fibrized: fibrised
-  fibrizer: fibriser
-  fibrizers: fibrisers
   fibrizes: fibrises
   fibrizing: fibrising
   fictionization: fictionisation
@@ -613,10 +597,6 @@ swap:
   imperialized: imperialised
   imperializes: imperialises
   imperializing: imperialising
-  improvisatorize: improvisatorise
-  improvisatorizes: improvisatorises
-  improvizatorize: improvisatorise
-  improvizatorizes: improvisatorises
   incarnalize: incarnalise
   incarnalized: incarnalised
   incarnalizing: incarnalising
@@ -1304,8 +1284,6 @@ swap:
   nomadized: nomadised
   nomadizes: nomadises
   nomadizing: nomadising
-  nonanaesthetized: nonanaesthetised
-  nonanesthetized: nonanaesthetised
   nonapostatizing: nonapostatising
   nonapostatizings: nonapostatisings
   noncanonization: noncanonisation
@@ -1507,3 +1485,25 @@ swap:
   overdoctrinize: overdoctrinise
   overdoctrinizes: overdoctrinises
   overemotionalize: overemotionalise
+  overemotionalizes: overemotionalises
+  overfertilization: overfertilisation
+  overhumanize: overhumanise
+  overhumanizes: overhumanises
+  overindustrialization: overindustrialisation
+  overindustrializations: overindustrialisations
+  overindustrialize: overindustrialise
+  overindustrializes: overindustrialises
+  overnationalization: overnationalisation
+  overnationalizations: overnationalisations
+  overrapturize: overrapturise
+  overrapturizes: overrapturises
+  overrationalize: overrationalise
+  overrationalizes: overrationalises
+  oversentimentalize: oversentimentalise
+  oversentimentalizes: oversentimentalises
+  oversystematize: oversystematise
+  oversystematizes: oversystematises
+  overunionized: overunionised
+  overunionizeds: overunioniseds
+  overurbanization: overurbanisation
+  overurbanizations: overurbanisations
