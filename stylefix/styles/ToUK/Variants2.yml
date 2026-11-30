@@ -7,45 +7,6 @@ ignorecase: true
 action:
   name: replace
 swap:
-  gambades: gambadoes
-  gamboled: gambolled
-  gamboling: gambolling
-  gaol: jail
-  gaolbird: jailbird
-  gaolbirds: jailbirds
-  gaolbreak: jailbreak
-  gaolbreaks: jailbreaks
-  gaoled: jailed
-  gaoler: jailer
-  gaolers: jailers
-  gaoling: jailing
-  gaols: jails
-  garruline: garrulinae
-  gasolene: gasoline
-  gasolenes: gasolines
-  gasses: gases
-  gastrea: gastraea
-  gastreas: gastraeas
-  gastrocele: gastrocoele
-  gaufer: gaufre
-  gaufers: gaufres
-  gauffer: gauffre
-  gaveled: gavelled
-  gaveler: gaveller
-  gaveling: gavelling
-  ged: gaed
-  gelatine: gelatin
-  gelatines: gelatins
-  gelofer: gelofre
-  gemologies: gemmologies
-  gemology: gemmology
-  geodesia: geodaesia
-  ger: gre
-  gerenuk: greenuk
-  gerne: grene
-  gers: gres
-  gessed: gessoed
-  gesses: gessoes
   geste: gestae
   gey: goey
   gibe: jibe
@@ -457,7 +418,6 @@ swap:
   hypercalcemia: hypercalcaemia
   hypercalcemias: hypercalcaemias
   hypercalcinemia: hypercalcinaemia
-  hypercatharsises: hypercatharses
   hyperchloremia: hyperchloraemia
   hypercholesterolemia: hypercholesterolaemia
   hypercholesterolemias: hypercholesterolaemias
@@ -499,7 +459,6 @@ swap:
   hypoxemic: hypoxaemic
   ichorrhea: ichorrhoea
   ichorrhemia: ichorrhaemia
-  idolaster: idolastre
   ikon: icon
   ikons: icons
   ileocecal: ileocaecal
@@ -528,7 +487,6 @@ swap:
   indraft: indraught
   indrafts: indraughts
   inesthetic: inaesthetic
-  infere: infree
   initialed: initialled
   initialer: initialler
   initialers: initiallers
@@ -540,8 +498,6 @@ swap:
   instill: instil
   instills: instils
   interhemal: interhaemal
-  interjudgment: interjudgement
-  interjudgments: interjudgements
   inthrall: enthral
   inthralled: enthralled
   inthralling: enthralling
@@ -711,8 +667,6 @@ swap:
   libelously: libellously
   licenced: licensed
   licencing: licensing
-  licenseless: licenceless
-  licenselesses: licencelesses
   licorice: liquorice
   lignose: lignosae
   ligule: ligulae
@@ -754,7 +708,6 @@ swap:
   lordy: lourdy
   lorings: lourings
   lory: loury
-  louter: loutre
   lovaebility: lovability
   loveable: lovable
   loveableness: lovableness
@@ -773,7 +726,6 @@ swap:
   lymphemia: lymphaemia
   macintosh: mackintosh
   macintoshes: mackintoshes
-  macrander: macrandre
   macule: maculae
   maed: maaed
   maiger: maigre
@@ -782,7 +734,6 @@ swap:
   maisters: maistres
   majuscule: majusculae
   malodorousness: malodourousness
-  mandoer: mandore
   maneuver: manoeuvre
   maneuverabilities: manoeuvrabilities
   maneuverability: manoeuvrability
@@ -834,8 +785,6 @@ swap:
   medievally: mediaevally
   megagramme: megagram
   megagrammes: megagrams
-  megameter: megametre
-  megameters: megametres
   megbote: maegbote
   megerg: megaerg
   melanemia: melanaemia
@@ -865,9 +814,6 @@ swap:
   mesogleas: mesogloeas
   metaled: metalled
   metaling: metalling
-  metergram: metregram
-  meterless: metreless
-  metership: metreship
   metestrus: metoestrus
   methemoglobin: methaemoglobin
   metope: metopae
@@ -906,7 +852,6 @@ swap:
   misopedist: misopaedist
   misrouting: misrouteing
   miterer: mitrer
-  miterflower: mitreflower
   miterwort: mitrewort
   miterworts: mitreworts
   modeled: modelled
@@ -958,8 +903,6 @@ swap:
   multicoloredder: multicolouredder
   multicoloreddest: multicoloureddest
   multicolorous: multicolourous
-  multifibered: multifibred
-  multifibereds: multifibreds
   multileveled: multilevelled
   multiplexor: multiplexer
   multiplexors: multiplexers
@@ -975,7 +918,6 @@ swap:
   mynas: mynahes
   myocele: myocoele
   myohematin: myohaematin
-  myrialiter: myrialitre
   myriameter: myriametre
   mythopeic: mythopoeic
   mythopeist: mythopoeist
@@ -990,7 +932,6 @@ swap:
   necremia: necraemia
   neebor: neebour
   neencephalon: neoencephalon
-  neer: nere
   neglig: negligee
   negligs: negligees
   neighborer: neighbourer
@@ -1021,13 +962,10 @@ swap:
   nickeled: nickelled
   nickeling: nickelling
   nielled: nielloed
-  niger: nigre
   nite: night
   nites: nights
   nitroglycerin: nitroglycerine
   nitroglycerins: nitroglycerines
-  nonacknowledgment: nonacknowledgement
-  nonacknowledgments: nonacknowledgements
   nonanemic: nonanaemic
   noncolor: noncolour
   noncolorabilities: noncolourabilities
@@ -1070,7 +1008,6 @@ swap:
   numskull: numbskull
   numskulls: numbskulls
   nympheum: nymphaeum
-  ocherish: ochreish
   ocherous: ochreous
   ocherouser: ochreouser
   ocherousest: ochreousest
@@ -1090,9 +1027,7 @@ swap:
   offense: offence
   offenseless: offenceless
   offenselesser: offencelesser
-  offenselesses: offencelesses
   offenselessest: offencelessest
-  offenselessly: offencelessly
   offenses: offences
   oligemia: oligaemia
   oligocythemia: oligocythaemia
@@ -1105,9 +1040,6 @@ swap:
   oneyers: oneyres
   ooglea: oogloea
   opaled: opalled
-  opiniaster: opiniastre
-  opiniater: opiniatre
-  orchester: orchestre
   organdy: organdie
   orologies: ourologies
   orology: ourology
@@ -1138,14 +1070,12 @@ swap:
   outcaviling: outcavilling
   outclamor: outclamour
   outclamors: outclamours
-  outerness: outreness
   outhumor: outhumour
   outhumored: outhumoured
   outhumoring: outhumouring
   outhumors: outhumours
   outlabor: outlabour
   outlabors: outlabours
-  outluster: outlustre
   outmaneuver: outmanoeuvre
   outmaneuvered: outmanoeuvred
   outmaneuvering: outmanoeuvring
@@ -1171,16 +1101,12 @@ swap:
   overfavors: overfavours
   overhonor: overhonour
   overhonors: overhonours
-  overjudgment: overjudgement
-  overjudgments: overjudgements
   overlabor: overlabour
   overlabored: overlaboured
   overlaboring: overlabouring
   overlabors: overlabours
   oversize: oversized
   ower: owre
-  owercome: owrecome
-  owerword: owreword
   oxalemia: oxalaemia
   oxyhematin: oxyhaematin
   oxyhemoglobin: oxyhaemoglobin
@@ -1463,19 +1389,14 @@ swap:
   pense: pensae
   peptonemia: peptonaemia
   peracid: preacid
-  peracidity: preacidity
   peract: preact
   peracute: preacute
   perambulatory: preambulatory
-  perces: preces
   perchlorethane: perchloroethane
   perchlorethylene: perchloroethylene
   perchloric: prechloric
-  perclose: preclose
-  percompound: precompound
   percurrent: precurrent
   perdicine: perdicinae
-  perdiligent: prediligent
   perdy: predy
   perea: peraea
   pereon: peraeon
@@ -1483,15 +1404,11 @@ swap:
   pereopods: peraeopods
   perfervor: perfervour
   perfervors: perfervours
-  perfet: prefet
   perfoliation: prefoliation
   perfoliations: prefoliations
-  performant: preformant
   performative: preformative
-  perhazard: prehazard
   pericecal: pericaecal
   pericecitis: pericaecitis
-  pericenter: pericentre
   perichete: perichaete
   pericope: pericopae
   periesophageal: perioesophageal
@@ -1500,10 +1417,93 @@ swap:
   perjink: prejink
   perlection: prelection
   perlingual: prelingual
-  perlingually: prelingually
-  permissable: premissable
-  permixture: premixture
   pernasal: prenasal
   peroral: preoral
   perorally: preorally
-  perotic: preotic
+  perse: prese
+  persolve: presolve
+  perst: prest
+  perv: prev
+  perve: preve
+  perved: preved
+  perves: preves
+  perviable: previable
+  perving: preving
+  perviousness: previousness
+  perviousnesses: previousnesses
+  petaled: petalled
+  petling: poetling
+  phacochere: phacochoere
+  phacocherine: phacochoerine
+  phagedena: phagedaena
+  phagedenas: phagedaenas
+  phagedenic: phagedaenic
+  phagedenical: phagedaenical
+  phagedenous: phagedaenous
+  phantasied: fantasied
+  phantasies: fantasies
+  phantasy: fantasy
+  phantasying: fantasying
+  pharmacopeial: pharmacopoeial
+  pharmacopeian: pharmacopoeian
+  phelonion: phaelonion
+  phelonions: phaelonions
+  phenicia: phoenicia
+  phenicopter: phoenicopter
+  phenogam: phaenogam
+  phenogams: phaenogams
+  phenogenesis: phaenogenesis
+  phenogenetic: phaenogenetic
+  phenological: phaenological
+  phenologies: phaenologies
+  phenology: phaenology
+  phenomenism: phaenomenism
+  phenozygous: phaenozygous
+  pheophyl: phaeophyl
+  pheophyll: phaeophyll
+  pheophytin: phaeophytin
+  phiale: phialae
+  philopena: philopoena
+  philopenas: philopoenas
+  phleum: phloeum
+  phlyctena: phlyctaena
+  phlyctenae: phlyctaenae
+  phlyctenula: phlyctaenula
+  phoneyed: phonied
+  phoneying: phonying
+  phonies: phoneys
+  phony: phoney
+  phorrhea: phorrhoea
+  photocatalyzer: photocatalyser
+  photocatalyzers: photocatalysers
+  photoesthetic: photoaesthetic
+  photolabeled: photolabelled
+  photolabeler: photolabeller
+  photolabeling: photolabelling
+  photolyzable: photolysable
+  photolyze: photolyse
+  photolyzed: photolysed
+  photolyzes: photolyses
+  photolyzing: photolysing
+  phytoecology: phytooecology
+  phytohemagglutinin: phytohaemagglutinin
+  piarhemic: piarhaemic
+  picogramme: picogram
+  picogrammes: picograms
+  pigmean: pigmaean
+  pinnule: pinnulae
+  piscine: piscinae
+  pistoled: pistolled
+  pistoling: pistolling
+  plage: plagae
+  plantule: plantulae
+  plasmapheresis: plasmaphaeresis
+  plasmolyze: plasmolyse
+  plasmolyzed: plasmolysed
+  plasmolyzes: plasmolyses
+  plasmolyzing: plasmolysing
+  platea: plataea
+  platycelian: platycoelian
+  platycelous: platycoelous
+  pleuroperitoneal: pleuroperitonaeal
+  plow: plough

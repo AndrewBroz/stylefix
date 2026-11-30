@@ -7,143 +7,6 @@ ignorecase: true
 action:
   name: replace
 swap:
-  servilise: servilize
-  servilises: servilizes
-  setulae: setule
-  severalise: severalize
-  severalises: severalizes
-  severisation: severization
-  severisations: severizations
-  severise: severize
-  severises: severizes
-  shaikh: sheikh
-  shaikhs: sheikhs
-  shaykh: sheikh
-  shaykhs: sheikhs
-  shepherdise: shepherdize
-  shepherdises: shepherdizes
-  shoer: sher
-  shree: shere
-  sialorrhoea: sialorrhea
-  siderealise: siderealize
-  siderealises: siderealizes
-  silicatisation: silicatization
-  silicatisations: silicatizations
-  silicidise: silicidize
-  silicidises: silicidizes
-  siliconise: siliconize
-  siliconises: siliconizes
-  siliculae: silicule
-  siliquae: silique
-  siloed: siled
-  similarise: similarize
-  similarises: similarizes
-  similise: similize
-  similised: similized
-  similises: similizes
-  similising: similizing
-  sinicise: sinicize
-  sinicised: sinicized
-  sinicises: sinicizes
-  sinicising: sinicizing
-  sirenise: sirenize
-  sirenised: sirenized
-  sirenises: sirenizes
-  sirenising: sirenizing
-  sirup: syrup
-  sirups: syrups
-  sisel: sizel
-  sisterise: sisterize
-  sisterises: sisterizes
-  sistren: sistern
-  sizeable: sizable
-  sizeably: sizably
-  skeletonisation: skeletonization
-  skeletonisations: skeletonizations
-  skeletonise: skeletonize
-  skeletonised: skeletonized
-  skeletoniser: skeletonizer
-  skeletonisers: skeletonizers
-  skeletonises: skeletonizes
-  skeletonising: skeletonizing
-  skepticise: skepticize
-  skepticises: skepticizes
-  skere: skeer
-  skilful: skillful
-  skilfully: skillfully
-  skilfulness: skillfulness
-  skyre: skyer
-  skyres: skyers
-  slae: sle
-  slily: slyly
-  sloganise: sloganize
-  sloganised: sloganized
-  sloganises: sloganizes
-  sloganising: sloganizing
-  sloganisings: sloganizings
-  sluggardise: sluggardize
-  sluggardised: sluggardized
-  sluggardises: sluggardizes
-  sluggardising: sluggardizing
-  slyer: slier
-  slyest: sliest
-  smidge: smidgen
-  smidgeon: smidgen
-  smidgeons: smidgens
-  smidges: smidgens
-  smidgin: smidgen
-  smidgins: smidgens
-  smoulder: smolder
-  smouldered: smoldered
-  smouldering: smoldering
-  smoulders: smolders
-  snivellings: snivelings
-  snobsnivelling: snobsniveling
-  snowplough: snowplow
-  snowploughs: snowplows
-  snowshoed: snowshed
-  snuffcoloured: snuffcolored
-  soberise: soberize
-  soberised: soberized
-  soberises: soberizes
-  soberising: soberizing
-  sockdologising: sockdologizing
-  soe: se
-  soldierise: soldierize
-  soldierises: soldierizes
-  solecise: solecize
-  solecised: solecized
-  solecises: solecizes
-  solecising: solecizing
-  soliloquisingly: soliloquizingly
-  soliloquisings: soliloquizings
-  solmisation: solmization
-  solmisations: solmizations
-  solonisation: solonization
-  solonisations: solonizations
-  solutise: solutize
-  solutiser: solutizer
-  solutisers: solutizers
-  solutises: solutizes
-  somaesthesia: somesthesia
-  somaesthesis: somesthesis
-  sombreish: somberish
-  sombrely: somberly
-  sombreness: somberness
-  sombrenesses: sombernesses
-  sombrer: somberer
-  sombrest: somberest
-  somniloquise: somniloquize
-  somniloquised: somniloquized
-  somniloquises: somniloquizes
-  somniloquising: somniloquizing
-  sonantised: sonantized
-  sonantiseds: sonantizeds
-  sonnetisation: sonnetization
-  sonnetise: sonnetize
-  sonnetised: sonnetized
-  sonnetises: sonnetizes
-  sonnetising: sonnetizing
   sorbitisation: sorbitization
   sorbitisations: sorbitizations
   sorbitise: sorbitize
@@ -155,7 +18,6 @@ swap:
   sororises: sororizes
   sororising: sororizing
   soufflaed: souffled
-  soultre: soulter
   sourd: sord
   sourdine: sordine
   sourdines: sordines
@@ -188,8 +50,6 @@ swap:
   specificises: specificizes
   specimenise: specimenize
   specimenises: specimenizes
-  spectrelike: specterlike
-  spectrelikes: specterlikes
   spectrocolourimetry: spectrocolorimetry
   spelaean: spelean
   spelaeological: speleological
@@ -231,7 +91,6 @@ swap:
   splenisation: splenization
   splenisations: splenizations
   spoilt: spoiled
-  spyre: spyer
   squamae: squame
   squamulae: squamule
   stabilisator: stabilizator
@@ -280,7 +139,6 @@ swap:
   straightjacketing: straitjacketing
   straightjackets: straitjackets
   stree: stere
-  stret: stert
   strobilae: strobile
   strobilisation: strobilization
   strobilisations: strobilizations
@@ -396,8 +254,6 @@ swap:
   sultanises: sultanizes
   summerise: summerize
   summerises: summerizes
-  superacknowledgement: superacknowledgment
-  superacknowledgements: superacknowledgments
   supercanonisation: supercanonization
   supercanonisations: supercanonizations
   supercarbonisation: supercarbonization
@@ -529,14 +385,9 @@ swap:
   syphon: siphon
   syphoned: siphoned
   syphoning: siphoning
-  syphonless: siphonless
-  syphonlesses: siphonlesses
-  syphonlike: siphonlike
-  syphonlikes: siphonlikes
   syphonophore: siphonophore
   syphonostele: siphonostele
   syphonostelic: siphonostelic
-  syphonostely: siphonostely
   syphons: siphons
   syringocoele: syringocele
   systemisable: systemizable
@@ -654,7 +505,6 @@ swap:
   tenementisations: tenementizations
   tenementise: tenementize
   tenementises: tenementizes
-  tenthmetre: tenthmeter
   teres: teers
   terminalisation: terminalization
   terminalisations: terminalizations
@@ -701,10 +551,6 @@ swap:
   theatregoers: theatergoers
   theatregoing: theatergoing
   theatregoings: theatergoings
-  theatreless: theaterless
-  theatrelesses: theaterlesses
-  theatrelike: theaterlike
-  theatrelikes: theaterlikes
   theatricalisation: theatricalization
   theatricalisations: theatricalizations
   theatricalise: theatricalize
@@ -833,8 +679,6 @@ swap:
   transcolour: transcolor
   transcolouration: transcoloration
   transcolourations: transcolorations
-  transcolourer: transcolorrer
-  transcolourest: transcolorrest
   transparentise: transparentize
   transparentises: transparentizes
   travellings: travelings
@@ -1040,7 +884,6 @@ swap:
   uncelestialised: uncelestialized
   uncelestialiseds: uncelestializeds
   uncentralised: uncentralized
-  uncentre: uncenter
   uncharacterised: uncharacterized
   uncharacterisedder: uncharacterizedder
   uncharacteriseddest: uncharacterizeddest
@@ -1109,8 +952,6 @@ swap:
   uncrystallised: uncrystallized
   uncurricularised: uncurricularized
   uncurriculariseds: uncurricularizeds
-  undefence: undefense
-  undefences: undefenses
   undemagnetisable: undemagnetizable
   undemagnetisables: undemagnetizables
   undemocratisation: undemocratization
@@ -1129,7 +970,6 @@ swap:
   underemphasised: underemphasized
   underemphasises: underemphasizes
   underemphasising: underemphasizing
-  undergore: undergoer
   underlabourer: underlaborer
   underlabourers: underlaborers
   underorganisation: underorganization
@@ -1401,10 +1241,6 @@ swap:
   unmesmerisedder: unmesmerizedder
   unmesmeriseddest: unmesmerizeddest
   unmesmerises: unmesmerizes
-  unmetallised: unmetalized
-  unmetalliseds: unmetalizeds
-  unmetallized: unmetalized
-  unmetallizeds: unmetalizeds
   unmethodised: unmethodized
   unmethodisedder: unmethodizedder
   unmethodiseddest: unmethodizeddest
@@ -1507,3 +1343,167 @@ swap:
   unoptimising: unoptimizing
   unorganisable: unorganizable
   unorganisabler: unorganizabler
+  unorganisables: unorganizables
+  unorganisablest: unorganizablest
+  unorganise: unorganize
+  unorganised: unorganized
+  unorganisedly: unorganizedly
+  unorganisedness: unorganizedness
+  unoxidisable: unoxidizable
+  unoxidisabler: unoxidizabler
+  unoxidisables: unoxidizables
+  unoxidisablest: unoxidizablest
+  unoxidised: unoxidized
+  unoxidisedder: unoxidizedder
+  unoxidiseddest: unoxidizeddest
+  unoxygenised: unoxygenized
+  unoxygeniseds: unoxygenizeds
+  unpaganise: unpaganize
+  unpaganises: unpaganizes
+  unpalisadoed: unpalisaded
+  unpanegyrised: unpanegyrized
+  unparagonised: unparagonized
+  unparagoniseds: unparagonizeds
+  unparalysed: unparalyzed
+  unparalysedder: unparalyzedder
+  unparalyseddest: unparalyzeddest
+  unparalyseds: unparalyzeds
+  unparameterised: unparameterized
+  unparametrised: unparametrized
+  unparcelled: unparceled
+  unparcelledder: unparceledder
+  unparcelleddest: unparceleddest
+  unparenthesised: unparenthesized
+  unparticularised: unparticularized
+  unparticularisedder: unparticularizedder
+  unparticulariseddest: unparticularizeddest
+  unparticulariseds: unparticularizeds
+  unparticularising: unparticularizing
+  unparticularisinger: unparticularizinger
+  unparticularisingest: unparticularizingest
+  unparticularisings: unparticularizings
+  unpartisan: unpartizan
+  unpasteurised: unpasteurized
+  unpatronisable: unpatronizable
+  unpatronisabler: unpatronizabler
+  unpatronisables: unpatronizables
+  unpatronisablest: unpatronizablest
+  unpatronised: unpatronized
+  unpatronising: unpatronizing
+  unpauperised: unpauperized
+  unpauperiseds: unpauperizeds
+  unpenalised: unpenalized
+  unpenalisedder: unpenalizedder
+  unpenaliseddest: unpenalizeddest
+  unpersonalised: unpersonalized
+  unpersonalising: unpersonalizing
+  unphilosophise: unphilosophize
+  unphilosophised: unphilosophized
+  unphilosophises: unphilosophizes
+  unphosphatised: unphosphatized
+  unphosphatisedder: unphosphatizedder
+  unphosphatiseddest: unphosphatizeddest
+  unphosphatiseds: unphosphatizeds
+  unpictorialise: unpictorialize
+  unpictorialised: unpictorialized
+  unpictorialising: unpictorializing
+  unplagiarised: unplagiarized
+  unplagiarisedder: unplagiarizedder
+  unplagiariseddest: unplagiarizeddest
+  unplagiariseds: unplagiarizeds
+  unpluralised: unpluralized
+  unpoeticised: unpoeticized
+  unpoeticisedder: unpoeticizedder
+  unpoeticiseddest: unpoeticizeddest
+  unpoeticiseds: unpoeticizeds
+  unpoetise: unpoetize
+  unpoetised: unpoetized
+  unpoetises: unpoetizes
+  unpolarisable: unpolarizable
+  unpolarisables: unpolarizables
+  unpolarised: unpolarized
+  unpolarisedder: unpolarizedder
+  unpolariseddest: unpolarizeddest
+  unpolariseds: unpolarizeds
+  unpolymerised: unpolymerized
+  unpolymerisedder: unpolymerizedder
+  unpolymeriseddest: unpolymerizeddest
+  unpolymeriseds: unpolymerizeds
+  unpopularise: unpopularize
+  unpopularised: unpopularized
+  unpopularises: unpopularizes
+  unpractised: unpracticed
+  unpractisedder: unpracticedder
+  unpractiseddest: unpracticeddest
+  unpressurised: unpressurized
+  unprotestantise: unprotestantize
+  unprotestantised: unprotestantized
+  unprotestantises: unprotestantizes
+  unprotestantising: unprotestantizing
+  unpublicised: unpublicized
+  unpulverise: unpulverize
+  unpulverised: unpulverized
+  unpulverisedder: unpulverizedder
+  unpulveriseddest: unpulverizeddest
+  unpulverises: unpulverizes
+  unquantised: unquantized
+  unradicalise: unradicalize
+  unradicalises: unradicalizes
+  unrancoured: unrancored
+  unrancouredder: unrancoredder
+  unrancoureddest: unrancoreddest
+  unrancoureds: unrancoreds
+  unrancourous: unrancorous
+  unrationalised: unrationalized
+  unrationalising: unrationalizing
+  unrealisable: unrealizable
+  unrealisables: unrealizables
+  unrealise: unrealize
+  unrealised: unrealized
+  unrealises: unrealizes
+  unrealising: unrealizing
+  unrealisings: unrealizings
+  unrecognisable: unrecognizable
+  unrecognisabler: unrecognizabler
+  unrecognisablest: unrecognizablest
+  unrecognisably: unrecognizably
+  unrecognised: unrecognized
+  unrecognising: unrecognizing
+  unrecognisingly: unrecognizingly
+  unregularised: unregularized
+  unreorganised: unreorganized
+  unreorganisedder: unreorganizedder
+  unreorganiseddest: unreorganizeddest
+  unrevelationise: unrevelationize
+  unrevelationises: unrevelationizes
+  unrivalled: unrivaled
+  unrivalledder: unrivaledder
+  unrivalleddest: unrivaleddest
+  unromanised: unromanized
+  unromanticised: unromanticized
+  unromanticisedder: unromanticizedder
+  unromanticiseddest: unromanticizeddest
+  unromanticiseds: unromanticizeds
+  unroyalised: unroyalized
+  unroyaliseds: unroyalizeds
+  unrumoured: unrumored
+  unrumouredder: unrumoredder
+  unrumoureddest: unrumoreddest
+  unsatirisable: unsatirizable
+  unsatirise: unsatirize
+  unsatirised: unsatirized
+  unsatirisedder: unsatirizedder
+  unsatiriseddest: unsatirizeddest
+  unsatirises: unsatirizes
+  unsavoured: unsavored
+  unsavouredder: unsavoredder
+  unsavoureddest: unsavoreddest
+  unsavouredly: unsavoredly
+  unsavouredness: unsavoredness
+  unsavourier: unsavorier
+  unsavouries: unsavories
+  unsavouriest: unsavoriest
+  unsavourilier: unsavorilier
+  unsavourilies: unsavorilies
+  unsavouriliest: unsavoriliest
+  unsavourily: unsavorily

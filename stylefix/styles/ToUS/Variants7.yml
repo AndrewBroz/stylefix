@@ -7,178 +7,6 @@ ignorecase: true
 action:
   name: replace
 swap:
-  unorganisables: unorganizables
-  unorganisablest: unorganizablest
-  unorganise: unorganize
-  unorganised: unorganized
-  unorganisedly: unorganizedly
-  unorganisedness: unorganizedness
-  unoxidisable: unoxidizable
-  unoxidisabler: unoxidizabler
-  unoxidisables: unoxidizables
-  unoxidisablest: unoxidizablest
-  unoxidised: unoxidized
-  unoxidisedder: unoxidizedder
-  unoxidiseddest: unoxidizeddest
-  unoxygenised: unoxygenized
-  unoxygeniseds: unoxygenizeds
-  unpaganise: unpaganize
-  unpaganises: unpaganizes
-  unpalisadoed: unpalisaded
-  unpanegyrised: unpanegyrized
-  unparagonised: unparagonized
-  unparagoniseds: unparagonizeds
-  unparalysed: unparalyzed
-  unparalysedder: unparalyzedder
-  unparalyseddest: unparalyzeddest
-  unparalyseds: unparalyzeds
-  unparameterised: unparameterized
-  unparametrised: unparametrized
-  unparcelled: unparceled
-  unparcelledder: unparceledder
-  unparcelleddest: unparceleddest
-  unparenthesised: unparenthesized
-  unparticularised: unparticularized
-  unparticularisedder: unparticularizedder
-  unparticulariseddest: unparticularizeddest
-  unparticulariseds: unparticularizeds
-  unparticularising: unparticularizing
-  unparticularisinger: unparticularizinger
-  unparticularisingest: unparticularizingest
-  unparticularisings: unparticularizings
-  unpartisan: unpartizan
-  unpasteurised: unpasteurized
-  unpatronisable: unpatronizable
-  unpatronisabler: unpatronizabler
-  unpatronisables: unpatronizables
-  unpatronisablest: unpatronizablest
-  unpatronised: unpatronized
-  unpatronising: unpatronizing
-  unpauperised: unpauperized
-  unpauperiseds: unpauperizeds
-  unpenalised: unpenalized
-  unpenalisedder: unpenalizedder
-  unpenaliseddest: unpenalizeddest
-  unpersonalised: unpersonalized
-  unpersonalising: unpersonalizing
-  unphilosophise: unphilosophize
-  unphilosophised: unphilosophized
-  unphilosophises: unphilosophizes
-  unphosphatised: unphosphatized
-  unphosphatisedder: unphosphatizedder
-  unphosphatiseddest: unphosphatizeddest
-  unphosphatiseds: unphosphatizeds
-  unpictorialise: unpictorialize
-  unpictorialised: unpictorialized
-  unpictorialising: unpictorializing
-  unplagiarised: unplagiarized
-  unplagiarisedder: unplagiarizedder
-  unplagiariseddest: unplagiarizeddest
-  unplagiariseds: unplagiarizeds
-  unpluralised: unpluralized
-  unpoeticised: unpoeticized
-  unpoeticisedder: unpoeticizedder
-  unpoeticiseddest: unpoeticizeddest
-  unpoeticiseds: unpoeticizeds
-  unpoetise: unpoetize
-  unpoetised: unpoetized
-  unpoetises: unpoetizes
-  unpolarisable: unpolarizable
-  unpolarisables: unpolarizables
-  unpolarised: unpolarized
-  unpolarisedder: unpolarizedder
-  unpolariseddest: unpolarizeddest
-  unpolariseds: unpolarizeds
-  unpolymerised: unpolymerized
-  unpolymerisedder: unpolymerizedder
-  unpolymeriseddest: unpolymerizeddest
-  unpolymeriseds: unpolymerizeds
-  unpopularise: unpopularize
-  unpopularised: unpopularized
-  unpopularises: unpopularizes
-  unpractised: unpracticed
-  unpractisedder: unpracticedder
-  unpractiseddest: unpracticeddest
-  unpreceptively: unperceptively
-  unpressurised: unpressurized
-  unprotestantise: unprotestantize
-  unprotestantised: unprotestantized
-  unprotestantises: unprotestantizes
-  unprotestantising: unprotestantizing
-  unpublicised: unpublicized
-  unpulverise: unpulverize
-  unpulverised: unpulverized
-  unpulverisedder: unpulverizedder
-  unpulveriseddest: unpulverizeddest
-  unpulverises: unpulverizes
-  unquantised: unquantized
-  unradicalise: unradicalize
-  unradicalises: unradicalizes
-  unrancoured: unrancored
-  unrancouredder: unrancoredder
-  unrancoureddest: unrancoreddest
-  unrancoureds: unrancoreds
-  unrancourous: unrancorous
-  unrationalised: unrationalized
-  unrationalising: unrationalizing
-  unrealisable: unrealizable
-  unrealisables: unrealizables
-  unrealise: unrealize
-  unrealised: unrealized
-  unrealises: unrealizes
-  unrealising: unrealizing
-  unrealisings: unrealizings
-  unrecognisable: unrecognizable
-  unrecognisabler: unrecognizabler
-  unrecognisablest: unrecognizablest
-  unrecognisably: unrecognizably
-  unrecognised: unrecognized
-  unrecognising: unrecognizing
-  unrecognisingly: unrecognizingly
-  unreconnoitred: unreconnoitered
-  unreconnoitredder: unreconnoiteredder
-  unreconnoitreddest: unreconnoitereddest
-  unreconnoitreds: unreconnoitereds
-  unregularised: unregularized
-  unreorganised: unreorganized
-  unreorganisedder: unreorganizedder
-  unreorganiseddest: unreorganizeddest
-  unrevelationise: unrevelationize
-  unrevelationises: unrevelationizes
-  unrivalled: unrivaled
-  unrivalledder: unrivaledder
-  unrivalleddest: unrivaleddest
-  unromanised: unromanized
-  unromanticised: unromanticized
-  unromanticisedder: unromanticizedder
-  unromanticiseddest: unromanticizeddest
-  unromanticiseds: unromanticizeds
-  unroyalised: unroyalized
-  unroyaliseds: unroyalizeds
-  unrumoured: unrumored
-  unrumouredder: unrumoredder
-  unrumoureddest: unrumoreddest
-  unsabred: unsabered
-  unsabredder: unsaberedder
-  unsabreddest: unsabereddest
-  unsatirisable: unsatirizable
-  unsatirise: unsatirize
-  unsatirised: unsatirized
-  unsatirisedder: unsatirizedder
-  unsatiriseddest: unsatirizeddest
-  unsatirises: unsatirizes
-  unsavoured: unsavored
-  unsavouredder: unsavoredder
-  unsavoureddest: unsavoreddest
-  unsavouredly: unsavoredly
-  unsavouredness: unsavoredness
-  unsavourier: unsavorier
-  unsavouries: unsavories
-  unsavouriest: unsavoriest
-  unsavourilier: unsavorilier
-  unsavourilies: unsavorilies
-  unsavouriliest: unsavoriliest
-  unsavourily: unsavorily
   unsavouriness: unsavoriness
   unsavourinesses: unsavorinesses
   unsavoury: unsavory
@@ -187,11 +15,9 @@ swap:
   unscandalisedder: unscandalizedder
   unscandaliseddest: unscandalizeddest
   unscandalises: unscandalizes
-  unsceptre: unscepter
   unsceptred: unsceptered
   unsceptredder: unscepteredder
   unsceptreddest: unsceptereddest
-  unsceptres: unscepters
   unschematised: unschematized
   unschematisedder: unschematizedder
   unschematiseddest: unschematizeddest
@@ -226,9 +52,7 @@ swap:
   unsentimentalise: unsentimentalize
   unsentimentalised: unsentimentalized
   unsentimentalises: unsentimentalizes
-  unsepulchre: unsepulcher
   unsepulchred: unsepulchered
-  unsepulchres: unsepulchers
   unserialised: unserialized
   unshakeable: unshakable
   unshoed: unshed
@@ -245,17 +69,12 @@ swap:
   unsolemnisedder: unsolemnizedder
   unsolemniseddest: unsolemnizeddest
   unsolemnises: unsolemnizes
-  unsombre: unsomber
-  unsombrely: unsomberly
-  unsombreness: unsomberness
   unspecialised: unspecialized
   unspecialisedder: unspecializedder
   unspecialiseddest: unspecializeddest
   unspecialising: unspecializing
   unspecialisinger: unspecializinger
   unspecialisingest: unspecializingest
-  unspectrelike: unspecterlike
-  unspectrelikes: unspecterlikes
   unspiritualise: unspiritualize
   unspiritualised: unspiritualized
   unspiritualises: unspiritualizes
@@ -317,8 +136,6 @@ swap:
   unsynthesised: unsynthesized
   unsynthesisedder: unsynthesizedder
   unsynthesiseddest: unsynthesizeddest
-  unsyphon: unsiphon
-  unsyphons: unsiphons
   unsystematised: unsystematized
   unsystematisedder: unsystematizedder
   unsystematiseddest: unsystematizeddest
@@ -618,7 +435,6 @@ swap:
   waer: wer
   waggon: wagon
   waggoned: wagoned
-  waggoneer: wagoneer
   waggoner: wagoner
   waggoners: wagoners
   waggonette: wagonette
@@ -633,7 +449,6 @@ swap:
   wantonises: wantonizes
   wantonising: wantonizing
   warrantise: warrantize
-  warre: warer
   watercolourist: watercolorist
   watercolourists: watercolorists
   weftwise: weftwize
@@ -657,14 +472,6 @@ swap:
   woodcockise: woodcockize
   woodcockises: woodcockizes
   woollen: woolen
-  woollenisation: woolenization
-  woollenisations: woolenizations
-  woollenise: woolenize
-  woollenises: woolenizes
-  woollenization: woolenization
-  woollenizations: woolenizations
-  woollenize: woolenize
-  woollenizes: woolenizes
   woollenner: woolenner
   woollennest: woolennest
   woollens: woolens

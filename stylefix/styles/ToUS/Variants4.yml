@@ -7,74 +7,6 @@ ignorecase: true
 action:
   name: replace
 swap:
-  lyricised: lyricized
-  lyricises: lyricizes
-  lyricising: lyricizing
-  lysogenisation: lysogenization
-  lysogenise: lysogenize
-  lysogenised: lysogenized
-  lysogenises: lysogenizes
-  lysogenising: lysogenizing
-  maaed: maed
-  macarise: macarize
-  macarised: macarized
-  macarises: macarizes
-  macarising: macarizing
-  machinisation: machinization
-  machinisations: machinizations
-  machinise: machinize
-  machinises: machinizes
-  macintosh: mackintosh
-  macintoshes: mackintoshes
-  macrandre: macrander
-  maculae: macule
-  maderisation: maderization
-  maderisations: maderizations
-  maderise: maderize
-  maderised: maderized
-  maderises: maderizes
-  maderising: maderizing
-  maeandrine: meandrine
-  maeandriniform: meandriniform
-  maegbote: megbote
-  magicalise: magicalize
-  magicalises: magicalizes
-  magnetisabilities: magnetizabilities
-  magnetisables: magnetizables
-  mahoganise: mahoganize
-  mahoganised: mahoganized
-  mahoganises: mahoganizes
-  mahoganising: mahoganizing
-  maigre: maiger
-  mainour: mainor
-  mainours: mainors
-  mainprise: mainprize
-  maistres: maisters
-  majorise: majorize
-  majorises: majorizes
-  majusculae: majuscule
-  malleablise: malleablize
-  malleablises: malleablizes
-  malodour: malodor
-  malodourousness: malodorousness
-  malodours: malodors
-  mandarinise: mandarinize
-  mandarinises: mandarinizes
-  mandore: mandoer
-  manilla: manila
-  mannerise: mannerize
-  mannerises: mannerizes
-  manoeuver: maneuver
-  manoeuvered: maneuvered
-  manoeuvering: maneuvering
-  manoeuverings: maneuverings
-  manoeuvers: maneuvers
-  manoeuvrabilities: maneuverabilities
-  manoeuvrability: maneuverability
-  manoeuvrable: maneuverable
-  manoeuvrabler: maneuverabler
-  manoeuvrablest: maneuverablest
-  manoeuvre: maneuver
   manoeuvred: maneuvered
   manoeuvrer: maneuverer
   manoeuvrers: maneuverers
@@ -161,8 +93,6 @@ swap:
   megaerg: megerg
   megagramme: megagram
   megagrammes: megagrams
-  megametre: megameter
-  megametres: megameters
   melaena: melena
   melaenic: melenic
   melanaemia: melanemia
@@ -258,9 +188,6 @@ swap:
   methaemoglobin: methemoglobin
   metoestrus: metestrus
   metopae: metope
-  metregram: metergram
-  metreless: meterless
-  metreship: metership
   metrise: metrize
   metropolitanisation: metropolitanization
   metropolitanise: metropolitanize
@@ -373,7 +300,6 @@ swap:
   mithridatised: mithridatized
   mithridatises: mithridatizes
   mithridatising: mithridatizing
-  mitreflower: miterflower
   mitrer: miterer
   mitrewort: miterwort
   mitreworts: miterworts
@@ -486,8 +412,6 @@ swap:
   multicoloureddest: multicoloreddest
   multicolourous: multicolorous
   multicolours: multicolors
-  multifibred: multifibered
-  multifibreds: multifibereds
   multiplexor: multiplexer
   multiplexors: multiplexers
   mums: moms
@@ -536,7 +460,6 @@ swap:
   mynahes: mynas
   myocoele: myocele
   myohaematin: myohematin
-  myrialitre: myrialiter
   myriametre: myriameter
   mysticise: mysticize
   mysticises: mysticizes
@@ -629,7 +552,6 @@ swap:
   nephrectomising: nephrectomizing
   nephrocoele: nephrocele
   nephrotomise: nephrotomize
-  nere: neer
   nesslerise: nesslerize
   nesslerised: nesslerized
   nesslerising: nesslerizing
@@ -659,7 +581,6 @@ swap:
   niggardising: niggardizing
   nightingalise: nightingalize
   nightingalises: nightingalizes
-  nigre: niger
   nite: night
   nites: nights
   nitridisation: nitridization
@@ -686,14 +607,10 @@ swap:
   nomadised: nomadized
   nomadises: nomadizes
   nomadising: nomadizing
-  nonacknowledgement: nonacknowledgment
-  nonacknowledgements: nonacknowledgments
   nonaesthetic: nonesthetic
   nonaesthetical: nonesthetical
   nonaesthetically: nonesthetically
   nonanaemic: nonanemic
-  nonanaesthetised: nonanesthetized
-  nonanaesthetized: nonanesthetized
   nonapostatising: nonapostatizing
   nonapostatisings: nonapostatizings
   noncanonisation: noncanonization
@@ -847,7 +764,6 @@ swap:
   objectivising: objectivizing
   oblivionise: oblivionize
   oblivionises: oblivionizes
-  ochreish: ocherish
   ochreous: ocherous
   ochreouser: ocherouser
   ochreousest: ocherousest
@@ -912,9 +828,7 @@ swap:
   offence: offense
   offenceless: offenseless
   offencelesser: offenselesser
-  offencelesses: offenselesses
   offencelessest: offenselessest
-  offencelessly: offenselessly
   offences: offenses
   officialisation: officialization
   officialisations: officializations
@@ -942,8 +856,6 @@ swap:
   operatised: operatized
   operatises: operatizes
   operatising: operatizing
-  opiniastre: opiniaster
-  opiniatre: opiniater
   optimalisation: optimalization
   optimalisations: optimalizations
   optimalise: optimalize
@@ -960,7 +872,6 @@ swap:
   orangises: orangizes
   oratorise: oratorize
   oratorises: oratorizes
-  orchestre: orchester
   organdie: organdy
   organisabilities: organizabilities
   organisabler: organizabler
@@ -1022,12 +933,10 @@ swap:
   outhyperbolises: outhyperbolizes
   outlabour: outlabor
   outlabours: outlabors
-  outlustre: outluster
   outmanoeuvre: outmaneuver
   outmanoeuvred: outmaneuvered
   outmanoeuvres: outmaneuvers
   outmanoeuvring: outmaneuvering
-  outreness: outerness
   outrivalled: outrivaled
   outrivalling: outrivaling
   outsavour: outsavor
@@ -1083,8 +992,6 @@ swap:
   overindustrialisations: overindustrializations
   overindustrialise: overindustrialize
   overindustrialises: overindustrializes
-  overjudgement: overjudgment
-  overjudgements: overjudgments
   overlabour: overlabor
   overlaboured: overlabored
   overlabouring: overlaboring
@@ -1108,8 +1015,6 @@ swap:
   overwomanise: overwomanize
   overwomanises: overwomanizes
   owre: ower
-  owrecome: owercome
-  owreword: owerword
   oxalaemia: oxalemia
   oxidisabilities: oxidizabilities
   oxidisables: oxidizables
@@ -1387,10 +1292,8 @@ swap:
   panegyrising: panegyrizing
   panelised: panelized
   panellings: panelings
-  panellisation: panelization
   panellist: panelist
   panellists: panelists
-  panellization: panelization
   pangaea: pangea
   panomphaean: panomphean
   pantheonisation: pantheonization
@@ -1507,3 +1410,100 @@ swap:
   peasantises: peasantizes
   pectisation: pectization
   pectisations: pectizations
+  pectise: pectize
+  pectised: pectized
+  pectises: pectizes
+  pectising: pectizing
+  peculiarise: peculiarize
+  peculiarised: peculiarized
+  peculiarises: peculiarizes
+  peculiarising: peculiarizing
+  pedagog: pedagogue
+  pedagogs: pedagogues
+  pedanticise: pedanticize
+  pedanticised: pedanticized
+  pedanticises: pedanticizes
+  pedanticising: pedanticizing
+  pedantise: pedantize
+  pedantised: pedantized
+  pedantises: pedantizes
+  pedantising: pedantizing
+  pediatrist: pediatrician
+  pediatrists: pediatricians
+  pedlar: peddler
+  pedlars: peddlers
+  peise: peize
+  peised: peized
+  peises: peizes
+  peising: peizing
+  pelletisation: pelletization
+  pelletisations: pelletizations
+  pelletise: pelletize
+  pelletised: pelletized
+  pelletiser: pelletizer
+  pelletises: pelletizes
+  pelletising: pelletizing
+  pelorised: pelorized
+  pemmicanisation: pemmicanization
+  pemmicanisations: pemmicanizations
+  pemmicanise: pemmicanize
+  pemmicanises: pemmicanizes
+  penalisabler: penalizabler
+  penalisables: penalizables
+  penalisablest: penalizablest
+  pencillings: pencilings
+  penelopise: penelopize
+  penelopised: penelopized
+  penelopises: penelopizes
+  penelopising: penelopizing
+  pennae: penne
+  pensae: pense
+  peptisable: peptizable
+  peptisables: peptizables
+  peptisation: peptization
+  peptisations: peptizations
+  peptise: peptize
+  peptised: peptized
+  peptiser: peptizer
+  peptisers: peptizers
+  peptises: peptizes
+  peptising: peptizing
+  peptonaemia: peptonemia
+  peptonisation: peptonization
+  peptonisations: peptonizations
+  peptonise: peptonize
+  peptonised: peptonized
+  peptoniser: peptonizer
+  peptonises: peptonizes
+  peptonising: peptonizing
+  peraea: perea
+  peraeon: pereon
+  peraeopod: pereopod
+  peraeopods: pereopods
+  perchloroethane: perchlorethane
+  perchloroethylene: perchlorethylene
+  percussionise: percussionize
+  percussionises: percussionizes
+  perdicinae: perdicine
+  perennialise: perennialize
+  perennialises: perennializes
+  perfectivise: perfectivize
+  perfectivises: perfectivizes
+  perfervour: perfervor
+  perfervours: perfervors
+  pericaecal: pericecal
+  pericaecitis: pericecitis
+  perichaete: perichete
+  pericopae: pericope
+  periodicalise: periodicalize
+  periodicalises: periodicalizes
+  periodisation: periodization
+  periodisations: periodizations
+  periodise: periodize
+  periodised: periodized
+  periodises: periodizes
+  periodising: periodizing
+  perioesophageal: periesophageal
+  peroxidise: peroxidize
+  peroxidised: peroxidized
+  peroxidisement: peroxidizement

@@ -92,10 +92,60 @@ def parse_line(line: str) -> Cluster | None:
     return Cluster(forms, sense, gloss) if forms else None
 
 
+# A cluster's SCOWL level is on the comment line before it: "# performant (level 95)".
+# Above 80 a headword "may not even be a legal word", and VarCon never checked those
+# clusters. Many are right (colored / coloured), but some are junk: letters swapped
+# (performant / preformant, perfet / prefet) or names (Squier's / Squire's). So above
+# 80 a cluster is kept only when it is lower case and its spellings differ by one of
+# the regular US-UK differences.
+_LEVEL = re.compile(r"^#.*\(level (\d+)\)")
+CHECKED_LEVEL = 80
+
+
+def _one_more(longer: str, shorter: str) -> int | None:
+    """Where `longer` has one letter that `shorter` lacks, or None."""
+    if len(longer) != len(shorter) + 1:
+        return None
+    i = next((k for k, (a, b) in enumerate(zip(longer, shorter)) if a != b), len(shorter))
+    return i if longer[i + 1:] == shorter[i:] else None
+
+
+def regular_difference(a: str, b: str) -> bool:
+    """True when two spellings differ by a regular US-UK difference: s and z (organise),
+    an inserted u in -our (colour), a or o before e (palaeo, foetus), a doubled l
+    (travelled), or -ogue (catalogue)."""
+    if len(a) == len(b):
+        diff = [k for k, (x, y) in enumerate(zip(a, b)) if x != y]
+        return len(diff) == 1 and {a[diff[0]], b[diff[0]]} == {"s", "z"}
+    longer, shorter = (a, b) if len(a) > len(b) else (b, a)
+    if len(longer) == len(shorter) + 2:
+        i = longer.find("ogue")
+        return i >= 0 and longer[:i + 2] + longer[i + 4:] == shorter
+    i = _one_more(longer, shorter)
+    if i is None:
+        return False
+    extra, before, after = longer[i], longer[i - 1:i], longer[i + 1:i + 2]
+    return ((extra == "u" and before == "o" and after == "r") or (extra in "ao" and after == "e")
+            or (extra == "l" and "l" in (before, after)))
+
+
+def _trusted(c: Cluster) -> bool:
+    """A cluster above the checked levels that is lower case and differs only regularly."""
+    words = list(c.forms)
+    return all(w == w.lower() for w in words) and all(
+        regular_difference(a, b) for a in words for b in words if a < b)
+
+
 @lru_cache(maxsize=None)
 def clusters() -> list[Cluster]:
+    out, level = [], 0
     with gzip.open(VARCON, "rt", encoding="latin-1") as f:
-        out = [c for c in (parse_line(l) for l in f) if c]
+        for line in f:
+            m = _LEVEL.match(line)
+            if m:
+                level = int(m.group(1))
+            elif (c := parse_line(line)) and (level <= CHECKED_LEVEL or _trusted(c)):
+                out.append(c)
     return out
 
 

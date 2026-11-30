@@ -74,3 +74,20 @@ def test_no_swap_has_a_source_shorter_than_three_letters():
         assert not [k for k in m if len(k) < 3]
     for p in (wordlist.STYLES_DIR / "ToUK").glob("*.yml"):
         assert "  et: aet" not in p.read_text()
+
+
+def test_unchecked_varcon_clusters_are_kept_only_when_they_differ_regularly():
+    # VarCon never checked its rarest clusters. The regular ones stay (abnormalise,
+    # countercoloured); the junk goes: two words as one (performant / preformant) and names.
+    uk, us = wordlist.to_uk_map(), wordlist.to_us_map()
+    assert uk["countercolored"] == "countercoloured"
+    assert "performant" not in uk and "preformant" not in us
+    assert "Squier's" not in uk and "perfet" not in uk
+
+
+def test_regular_difference():
+    for a, b in [("organize", "organise"), ("color", "colour"), ("paleo", "palaeo"),
+                 ("fetus", "foetus"), ("traveled", "travelled"), ("catalog", "catalogue")]:
+        assert varcon.regular_difference(a, b) and varcon.regular_difference(b, a)
+    for a, b in [("performant", "preformant"), ("aerographical", "areographical"), ("gray", "grey")]:
+        assert not varcon.regular_difference(a, b)

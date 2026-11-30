@@ -7,97 +7,6 @@ ignorecase: true
 action:
   name: replace
 swap:
-  perperfect: preperfect
-  perse: prese
-  persolve: presolve
-  perst: prest
-  perv: prev
-  perve: preve
-  perved: preved
-  perves: preves
-  perviable: previable
-  perving: preving
-  perviousness: previousness
-  perviousnesses: previousnesses
-  petaled: petalled
-  petling: poetling
-  phacochere: phacochoere
-  phacocherine: phacochoerine
-  phagedena: phagedaena
-  phagedenas: phagedaenas
-  phagedenic: phagedaenic
-  phagedenical: phagedaenical
-  phagedenous: phagedaenous
-  phantasied: fantasied
-  phantasies: fantasies
-  phantasy: fantasy
-  phantasying: fantasying
-  pharmacopeial: pharmacopoeial
-  pharmacopeian: pharmacopoeian
-  phelonion: phaelonion
-  phelonions: phaelonions
-  phenicia: phoenicia
-  phenicopter: phoenicopter
-  phenogam: phaenogam
-  phenogams: phaenogams
-  phenogenesis: phaenogenesis
-  phenogenetic: phaenogenetic
-  phenological: phaenological
-  phenologies: phaenologies
-  phenology: phaenology
-  phenomenism: phaenomenism
-  phenozygous: phaenozygous
-  pheophyl: phaeophyl
-  pheophyll: phaeophyll
-  pheophytin: phaeophytin
-  phiale: phialae
-  philopena: philopoena
-  philopenas: philopoenas
-  phleum: phloeum
-  phlyctena: phlyctaena
-  phlyctenae: phlyctaenae
-  phlyctenula: phlyctaenula
-  phoneyed: phonied
-  phoneying: phonying
-  phonies: phoneys
-  phony: phoney
-  phorrhea: phorrhoea
-  photocatalyzer: photocatalyser
-  photocatalyzers: photocatalysers
-  photoesthetic: photoaesthetic
-  photolabeled: photolabelled
-  photolabeler: photolabeller
-  photolabeling: photolabelling
-  photolyzable: photolysable
-  photolyze: photolyse
-  photolyzed: photolysed
-  photolyzes: photolyses
-  photolyzing: photolysing
-  phytoecology: phytooecology
-  phytohemagglutinin: phytohaemagglutinin
-  piarhemic: piarhaemic
-  picogramme: picogram
-  picogrammes: picograms
-  picometer: picometre
-  picometers: picometres
-  pigmean: pigmaean
-  pillowbeer: pillowbere
-  pinnule: pinnulae
-  piscine: piscinae
-  pistoled: pistolled
-  pistoling: pistolling
-  plage: plagae
-  plantule: plantulae
-  plasmapheresis: plasmaphaeresis
-  plasmolyze: plasmolyse
-  plasmolyzed: plasmolysed
-  plasmolyzes: plasmolyses
-  plasmolyzing: plasmolysing
-  platea: plataea
-  platycelian: platycoelian
-  platycelous: platycoelous
-  pleuroperitoneal: pleuroperitonaeal
-  plow: plough
   plowable: ploughable
   plowboy: ploughboy
   plowboys: ploughboys
@@ -145,10 +54,6 @@ swap:
   postillion: postilion
   postillions: postilions
   postmedieval: postmediaeval
-  pouder: poudre
-  pouders: poudres
-  poulder: pouldre
-  poulders: pouldres
   practiced: practised
   practicer: practiser
   practicers: practisers
@@ -156,8 +61,6 @@ swap:
   praesidium: presidium
   preabdomen: praeabdomen
   preacetabular: praeacetabular
-  preacknowledgment: preacknowledgement
-  preacknowledgments: preacknowledgements
   preanal: praeanal
   preanesthetic: preanaesthetic
   preanesthetics: preanaesthetics
@@ -233,8 +136,6 @@ swap:
   prenomens: praenomens
   prenomina: praenomina
   prenominal: praenominal
-  preoffense: preoffence
-  preoffenses: preoffences
   preoperculum: praeoperculum
   prepaleolithic: prepalaeolithic
   prepositor: praepositor
@@ -256,7 +157,6 @@ swap:
   pretaxation: praetaxation
   pretense: pretence
   pretenses: pretences
-  pretensive: pretencive
   preterit: preterite
   preterits: preterites
   pretexta: praetexta
@@ -278,7 +178,6 @@ swap:
   proctodeum: proctodaeum
   proctodeums: proctodaeums
   proemium: prooemium
-  profer: profre
   programed: programmed
   programer: programmer
   programers: programmers
@@ -402,8 +301,6 @@ swap:
   rencounter: rencontre
   reprogramme: reprogram
   reprogrammes: reprograms
-  resepulcher: resepulchre
-  resepulchers: resepulchres
   reshes: reshoes
   retinule: retinulae
   retrocecal: retrocaecal
@@ -441,9 +338,6 @@ swap:
   rumorers: rumourers
   rumormonger: rumourmonger
   rumormongers: rumourmongers
-  saberbill: sabrebill
-  saberlike: sabrelike
-  saberlikes: sabrelikes
   sabertooth: sabretooth
   salable: saleable
   salabler: saleabler
@@ -489,9 +383,7 @@ swap:
   scandaling: scandalling
   scaped: scapaed
   scena: scaena
-  scepterdom: sceptredom
   scepterless: sceptreless
-  scepterlesses: sceptrelesses
   schistocelia: schistocoelia
   sclere: sclerae
   scorse: scourse
@@ -529,7 +421,6 @@ swap:
   sheik: sheikh
   sheiks: sheikhs
   sher: shoer
-  shere: shree
   shoveled: shovelled
   shoveler: shoveller
   shovelers: shovellers
@@ -546,7 +437,6 @@ swap:
   silique: siliquae
   sirup: syrup
   sirups: syrups
-  sistern: sistren
   sizable: sizeable
   sizably: sizeably
   skeer: skere
@@ -593,7 +483,6 @@ swap:
   snuffcolored: snuffcoloured
   somberer: sombrer
   somberest: sombrest
-  somberish: sombreish
   somberly: sombrely
   somberness: sombreness
   sombernesses: sombrenesses
@@ -604,15 +493,12 @@ swap:
   sordines: sourdines
   sory: soury
   souffled: soufflaed
-  soulter: soultre
   spanemia: spanaemia
   spanemic: spanaemic
   spanopnea: spanopnoea
   sparers: sparres
   specialties: specialities
   specialty: speciality
-  specterlike: spectrelike
-  specterlikes: spectrelikes
   spectrocolorimetry: spectrocolourimetry
   speer: spere
   spelaeological: speleological
@@ -639,7 +525,6 @@ swap:
   spirochetotic: spirochaetotic
   splanchnocele: splanchnocoele
   splendorproof: splendourproof
-  spyer: spyre
   squame: squamae
   squamule: squamulae
   squirreled: squirrelled
@@ -660,7 +545,6 @@ swap:
   stentors: stentours
   stercoremia: stercoraemia
   stere: stree
-  stert: stret
   stilbestrol: stilboestrol
   stilbestrols: stilboestrols
   stipule: stipulae
@@ -706,8 +590,6 @@ swap:
   sulfides: sulphides
   sulfuric: sulphuric
   sulfurous: sulphurous
-  superacknowledgment: superacknowledgement
-  superacknowledgments: superacknowledgements
   superfetation: superfoetation
   superfetations: superfoetations
   sweep-stake: sweepstake
@@ -739,14 +621,9 @@ swap:
   syphon: siphon
   syphoned: siphoned
   syphoning: siphoning
-  syphonless: siphonless
-  syphonlesses: siphonlesses
-  syphonlike: siphonlike
-  syphonlikes: siphonlikes
   syphonophore: siphonophore
   syphonostele: siphonostele
   syphonostelic: siphonostelic
-  syphonostely: siphonostely
   syphons: siphons
   syringocele: syringocoele
   tabored: taboured
@@ -805,7 +682,6 @@ swap:
   teniases: taeniases
   teniasis: taeniasis
   tenioid: taenioid
-  tenthmeter: tenthmetre
   terf: tref
   terma: trema
   termatic: trematic
@@ -823,10 +699,6 @@ swap:
   theatergoers: theatregoers
   theatergoing: theatregoing
   theatergoings: theatregoings
-  theaterless: theatreless
-  theaterlesses: theatrelesses
-  theaterlike: theatrelike
-  theaterlikes: theatrelikes
   therap: threap
   thereness: threeness
   therenesses: threenesses
@@ -884,8 +756,6 @@ swap:
   transcolor: transcolour
   transcoloration: transcolouration
   transcolorations: transcolourations
-  transcolorrer: transcolourer
-  transcolorrest: transcolourest
   traveled: travelled
   traveler: traveller
   travelers: travellers
@@ -946,7 +816,6 @@ swap:
   uncanceledder: uncancelledder
   uncanceleddest: uncancelleddest
   uncandor: uncandour
-  uncenter: uncentre
   uncolorable: uncolourable
   uncolorabler: uncolourabler
   uncolorables: uncolourables
@@ -965,14 +834,11 @@ swap:
   uncolorednesses: uncolourednesses
   uncoloreds: uncoloureds
   unconcerted: unconcreted
-  undefense: undefence
-  undefenses: undefences
   undercolor: undercolour
   undercolored: undercoloured
   undercoloring: undercolouring
   undercolorings: undercolourings
   undercolors: undercolours
-  undergoer: undergore
   underlaborer: underlabourer
   underlaborers: underlabourers
   undersavior: undersaviour
@@ -1078,7 +944,6 @@ swap:
   unparceled: unparcelled
   unparceledder: unparcelledder
   unparceleddest: unparcelleddest
-  unperceptively: unpreceptively
   unpracticed: unpractised
   unpracticedder: unpractisedder
   unpracticeddest: unpractiseddest
@@ -1091,19 +956,12 @@ swap:
   unraveler: unraveller
   unravelers: unravellers
   unraveling: unravelling
-  unreconnoitered: unreconnoitred
-  unreconnoiteredder: unreconnoitredder
-  unreconnoitereddest: unreconnoitreddest
-  unreconnoitereds: unreconnoitreds
   unrivaled: unrivalled
   unrivaledder: unrivalledder
   unrivaleddest: unrivalleddest
   unrumored: unrumoured
   unrumoredder: unrumouredder
   unrumoreddest: unrumoureddest
-  unsabered: unsabred
-  unsaberedder: unsabredder
-  unsabereddest: unsabreddest
   unsavored: unsavoured
   unsavoredder: unsavouredder
   unsavoreddest: unsavoureddest
@@ -1119,25 +977,14 @@ swap:
   unsavoriness: unsavouriness
   unsavorinesses: unsavourinesses
   unsavory: unsavoury
-  unscepter: unsceptre
   unsceptered: unsceptred
   unscepteredder: unsceptredder
   unsceptereddest: unsceptreddest
-  unscepters: unsceptres
   unscored: unscoured
   unscoring: unscouring
-  unsepulcher: unsepulchre
   unsepulchered: unsepulchred
-  unsepulchers: unsepulchres
   unshakable: unshakeable
   unshed: unshoed
-  unsiphon: unsyphon
-  unsiphons: unsyphons
-  unsomber: unsombre
-  unsomberly: unsombrely
-  unsomberness: unsombreness
-  unspecterlike: unspectrelike
-  unspecterlikes: unspectrelikes
   unsplendorous: unsplendourous
   unsplendorously: unsplendourously
   unsuccorable: unsuccourable
@@ -1244,7 +1091,6 @@ swap:
   wackes: wackoes
   waggon: wagon
   waggoned: wagoned
-  waggoneer: wagoneer
   waggoner: wagoner
   waggoners: wagoners
   waggonette: wagonette
@@ -1254,7 +1100,6 @@ swap:
   wainscotted: wainscoted
   wainscotting: wainscoting
   wainscottings: wainscotings
-  warer: warre
   watercolorist: watercolourist
   watercolorists: watercolourists
   weaseled: weaselled
