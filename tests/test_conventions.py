@@ -54,6 +54,13 @@ def test_dashes_chicago_and_oxford():
     assert uk == "one – two – three – four –\nnext\n"
 
 
+@pytest.mark.parametrize("target, guide", [("us", "chicago"), ("uk", "oxford")])
+def test_arrows_are_not_dashes(target, guide):
+    src = "capacity --> decisions, a <-- b, a <--> b, a -> b, and `x -- y`.\n\n```\na -- b\n```\n"
+    out, _ = normalize(src, target, guide)
+    assert out == src
+
+
 @pytest.mark.parametrize("src, us, uk", [
     ("> He paused —\n> then spoke.\n", "> He paused—\n> then spoke.\n", "> He paused –\n> then spoke.\n"),
     ("> [!note] Aside --\n> body\n", "> [!note] Aside—\n> body\n", "> [!note] Aside –\n> body\n"),
