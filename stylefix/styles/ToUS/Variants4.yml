@@ -7,14 +7,6 @@ ignorecase: true
 action:
   name: replace
 swap:
-  mahoganise: mahoganize
-  mahoganised: mahoganized
-  mahoganises: mahoganizes
-  mahoganising: mahoganizing
-  maigre: maiger
-  mainour: mainor
-  mainours: mainors
-  mainprise: mainprize
   maistres: maisters
   majorise: majorize
   majorises: majorizes
@@ -224,7 +216,6 @@ swap:
   metoestrus: metestrus
   metopae: metope
   metregram: metergram
-  metreless: meterless
   metreship: metership
   metrise: metrize
   metropolitanisation: metropolitanization
@@ -1507,3 +1498,12 @@ swap:
   pemmicanise: pemmicanize
   pemmicanises: pemmicanizes
   penalisabler: penalizabler
+  penalisables: penalizables
+  penalisablest: penalizablest
+  pencillings: pencilings
+  penelopise: penelopize
+  penelopised: penelopized
+  penelopises: penelopizes
+  penelopising: penelopizing
+  pennae: penne
+  pensae: pense

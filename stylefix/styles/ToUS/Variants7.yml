@@ -7,32 +7,6 @@ ignorecase: true
 action:
   name: replace
 swap:
-  unpulverised: unpulverized
-  unpulverisedder: unpulverizedder
-  unpulveriseddest: unpulverizeddest
-  unpulverises: unpulverizes
-  unquantised: unquantized
-  unradicalise: unradicalize
-  unradicalises: unradicalizes
-  unrancoured: unrancored
-  unrancouredder: unrancoredder
-  unrancoureddest: unrancoreddest
-  unrancoureds: unrancoreds
-  unrancourous: unrancorous
-  unrationalised: unrationalized
-  unrationalising: unrationalizing
-  unrealisable: unrealizable
-  unrealisables: unrealizables
-  unrealise: unrealize
-  unrealised: unrealized
-  unrealises: unrealizes
-  unrealising: unrealizing
-  unrealisings: unrealizings
-  unrecognisable: unrecognizable
-  unrecognisabler: unrecognizabler
-  unrecognisablest: unrecognizablest
-  unrecognisably: unrecognizably
-  unrecognised: unrecognized
   unrecognising: unrecognizing
   unrecognisingly: unrecognizingly
   unreconnoitred: unreconnoitered
@@ -96,8 +70,6 @@ swap:
   unschematisedder: unschematizedder
   unschematiseddest: unschematizeddest
   unschematiseds: unschematizeds
-  unscoured: unscored
-  unscouring: unscoring
   unscrutinised: unscrutinized
   unscrutinisedder: unscrutinizedder
   unscrutiniseddest: unscrutinizeddest
@@ -131,7 +103,6 @@ swap:
   unsepulchres: unsepulchers
   unserialised: unserialized
   unshakeable: unshakable
-  unshoed: unshed
   unsignalised: unsignalized
   unsignalisedder: unsignalizedder
   unsignaliseddest: unsignalizeddest
@@ -340,7 +311,6 @@ swap:
   vaginulae: vaginule
   vagrantise: vagrantize
   vagrantises: vagrantizes
-  valourousness: valorousness
   valvulae: valvule
   vampirise: vampirize
   vampirised: vampirized

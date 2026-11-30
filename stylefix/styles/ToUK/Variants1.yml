@@ -172,9 +172,7 @@ swap:
   anoxemia: anoxaemia
   anoxemic: anoxaemic
   anserine: anserinae
-  anthecological: anthoecological
   anthecologist: anthoecologist
-  anthecology: anthoecology
   anthracemia: anthracaemia
   anticatalyzer: anticatalyser
   anticatalyzers: anticatalysers
@@ -664,7 +662,6 @@ swap:
   colorcasters: colourcasters
   colorcasting: colourcasting
   colorcasts: colourcasts
-  colorectal: colourectal
   colorectitis: colourectitis
   colorectostomy: colourectostomy
   coloreds: coloureds
@@ -1144,8 +1141,6 @@ swap:
   entamebic: entamoebic
   entender: entendre
   entenders: entendres
-  enterocele: enterocoele
-  enteroceles: enterocoeles
   enthrall: enthral
   enthrallment: enthralment
   enthrallments: enthralments
@@ -1254,7 +1249,6 @@ swap:
   estus: aestus
   etheling: aetheling
   ethered: aethered
-  etheric: aetheric
   etiogenic: aetiogenic
   etiologically: aetiologically
   etiologist: aetiologist
@@ -1507,3 +1501,9 @@ swap:
   gelatine: gelatin
   gelatines: gelatins
   gelofer: gelofre
+  gemologies: gemmologies
+  gemology: gemmology
+  geodesia: geodaesia
+  ger: gre
+  gerenuk: greenuk
+  gers: gres

@@ -121,6 +121,9 @@ def our_family(word: str, target: str) -> Outcome:
     base = (stem + "or").lower()
     if base in OR_TO_OUR_NEVER:
         return Outcome("reject", family="our")
+    # A British word as it is: scored is from score, not a spelling of scoured.
+    if dictionary.known(word.lower(), "uk"):
+        return Outcome("skip", family="our")
     if dictionary.known(stem + "our", "uk"):
         return Outcome("auto", stem + "our" + tail, "our")
     return Outcome("skip" if dictionary.known(base, "uk") else "reject", family="our")
@@ -147,6 +150,9 @@ def re_family(word: str, target: str) -> Outcome:
     base = (stem + "er").lower()
     if base in ER_TO_RE_NEVER:
         return Outcome("reject", family="re")
+    # A British word as it is: a chancer is not a chancre.
+    if dictionary.known(word.lower(), "uk"):
+        return Outcome("skip", family="re")
     if dictionary.known(stem + "re", "uk"):
         return Outcome("auto", stem + _ER_RE[tail], "re")
     return Outcome("skip" if dictionary.known(base, "uk") else "reject", family="re")

@@ -65,7 +65,8 @@ Every candidate word lands in one of three tiers:
   handled as patterns: a hit is rewritten and looked up. A rewrite that is
   a real word is applied ("securitise" becomes "securitize" without anyone
   listing it); one in no dictionary goes to the model ("platformise"); a
-  word already valid in the target is left alone ("advertise", "glamour").
+  word already valid in the target is left alone ("advertise", "glamour",
+  "scored", which is not a spelling of "scoured").
 
 Patterns take what they can prove; the table carries everything else
 (closed families like -ogue and ae/oe, vocabulary like aluminium/aluminum,

@@ -7,18 +7,6 @@ ignorecase: true
 action:
   name: replace
 swap:
-  picogrammes: picograms
-  picometer: picometre
-  picometers: picometres
-  pigmean: pigmaean
-  pinnule: pinnulae
-  piscine: piscinae
-  pistoled: pistolled
-  pistoling: pistolling
-  plage: plagae
-  plantule: plantulae
-  plasmapheresis: plasmaphaeresis
-  plasmolyze: plasmolyse
   plasmolyzed: plasmolysed
   plasmolyzes: plasmolyses
   plasmolyzing: plasmolysing
@@ -95,7 +83,6 @@ swap:
   precavae: praecavae
   precipe: praecipe
   precipes: praecipes
-  precocial: praecocial
   precolor: precolour
   precolorable: precolourable
   precolorabler: precolourabler
@@ -109,8 +96,6 @@ swap:
   precolors: precolours
   precoracoid: praecoracoid
   precordia: praecordia
-  precordial: praecordial
-  precordium: praecordium
   precornu: praecornu
   precox: praecox
   precuneus: praecuneus
@@ -143,16 +128,13 @@ swap:
   prejudgments: prejudgements
   prelabor: prelabour
   prelabors: prelabours
-  prelabrum: praelabrum
   prelect: praelect
   prelected: praelected
   prelecting: praelecting
-  prelection: praelection
   prelector: praelector
   prelectorship: praelectorship
   prelectress: praelectress
   prelects: praelects
-  preludium: praeludium
   premaxilla: praemaxilla
   premial: proemial
   premiss: premise
@@ -163,10 +145,8 @@ swap:
   prenomen: praenomen
   prenomens: praenomens
   prenomina: praenomina
-  prenominal: praenominal
   preoffense: preoffence
   preoffenses: preoffences
-  preoperculum: praeoperculum
   prepaleolithic: prepalaeolithic
   prepositor: praepositor
   prepositure: praepositure
@@ -174,7 +154,6 @@ swap:
   prepostor: praepostor
   prepostors: praepostors
   preprogram: preprogramme
-  prepubis: praepubis
   prescutum: praescutum
   presidia: presidiums
   presphenoid: praesphenoid
@@ -239,7 +218,6 @@ swap:
   pseudoanemias: pseudoanaemias
   pseudoanemic: pseudoanaemic
   pseudoanemics: pseudoanaemics
-  pseudocele: pseudocoele
   pseudocelom: pseudocoelom
   pseudoedema: pseudooedema
   pseudoedemas: pseudooedemas
@@ -405,7 +383,6 @@ swap:
   savorlesses: savourlesses
   savorlessest: savourlessest
   savorly: savourly
-  savorous: savourous
   savorouser: savourouser
   savorousest: savourousest
   savory: savoury
@@ -483,7 +460,6 @@ swap:
   skillful: skilful
   skillfully: skilfully
   skillfulness: skilfulness
-  skyer: skyre
   skyers: skyres
   sle: slae
   slier: slyer
@@ -528,7 +504,6 @@ swap:
   spanemia: spanaemia
   spanemic: spanaemic
   spanopnea: spanopnoea
-  sparers: sparres
   specialties: specialities
   specialty: speciality
   specterlike: spectrelike
@@ -724,7 +699,6 @@ swap:
   tenthmeter: tenthmetre
   terf: tref
   tes: taes
-  teste: testae
   tetrachlorethylene: tetrachloroethylene
   tetrachlorethylenes: tetrachloroethylenes
   thalamocele: thalamocoele
@@ -1028,13 +1002,10 @@ swap:
   unscepteredder: unsceptredder
   unsceptereddest: unsceptreddest
   unscepters: unsceptres
-  unscored: unscoured
-  unscoring: unscouring
   unsepulcher: unsepulchre
   unsepulchered: unsepulchred
   unsepulchers: unsepulchres
   unshakable: unshakeable
-  unshed: unshoed
   unsiphon: unsyphon
   unsiphons: unsyphons
   unsomber: unsombre
@@ -1068,7 +1039,6 @@ swap:
   useable: usable
   vaagmer: vaagmaer
   vaginule: vaginulae
-  valorousness: valourousness
   valvule: valvulae
   vaporabilities: vapourabilities
   vaporability: vapourability

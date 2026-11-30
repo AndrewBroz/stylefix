@@ -144,7 +144,6 @@ swap:
   aet: et
   aetheling: etheling
   aethered: ethered
-  aetheric: etheric
   aetiogenic: etiogenic
   aetiologically: etiologically
   aetiologist: etiologist
@@ -400,9 +399,7 @@ swap:
   anoxaemia: anoxemia
   anoxaemic: anoxemic
   anserinae: anserine
-  anthoecological: anthecological
   anthoecologist: anthecologist
-  anthoecology: anthecology
   anthracaemia: anthracemia
   anthracitisation: anthracitization
   anthracitisations: anthracitizations
@@ -1338,7 +1335,6 @@ swap:
   colourcasters: colorcasters
   colourcasting: colorcasting
   colourcasts: colorcasts
-  colourectal: colorectal
   colourectitis: colorectitis
   colourectostomy: colorectostomy
   coloureds: coloreds
@@ -1507,3 +1503,7 @@ swap:
   copraemic: copremic
   corbellings: corbelings
   cordialise: cordialize
+  cordialised: cordialized
+  cordialises: cordializes
+  cordialising: cordializing
+  corinthianise: corinthianize

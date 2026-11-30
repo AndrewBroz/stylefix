@@ -7,12 +7,6 @@ ignorecase: true
 action:
   name: replace
 swap:
-  frivolling: frivoling
-  frowsier: frowzier
-  frowsiest: frowziest
-  frowsy: frowzy
-  fueliser: fuelizer
-  fuelisers: fuelizers
   fuelled: fueled
   fueller: fueler
   fuellers: fuelers
@@ -888,7 +882,6 @@ swap:
   hypocentres: hypocenters
   hypogaea: hypogea
   hypogaeal: hypogeal
-  hypogaean: hypogean
   hypogaeic: hypogeic
   hypogaeous: hypogeous
   hypogaeum: hypogeum
@@ -1500,10 +1493,17 @@ swap:
   maderised: maderized
   maderises: maderizes
   maderising: maderizing
-  maeandrine: meandrine
   maeandriniform: meandriniform
   maegbote: megbote
   magicalise: magicalize
   magicalises: magicalizes
   magnetisabilities: magnetizabilities
   magnetisables: magnetizables
+  mahoganise: mahoganize
+  mahoganised: mahoganized
+  mahoganises: mahoganizes
+  mahoganising: mahoganizing
+  maigre: maiger
+  mainour: mainor
+  mainours: mainors
+  mainprise: mainprize
