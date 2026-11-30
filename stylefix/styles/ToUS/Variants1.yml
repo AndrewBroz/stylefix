@@ -7,7 +7,6 @@ ignorecase: true
 action:
   name: replace
 swap:
-  aaerialness: aerialness
   abetter: abettor
   abetters: abettors
   abnormalise: abnormalize
@@ -96,10 +95,10 @@ swap:
   aeonisms: eonisms
   aeons: eons
   aeq: eq
+  aeric: eric
   aerical: erical
   aerofoil: airfoil
   aerofoils: airfoils
-  aerogel: airgel
   aerogenesis: erogenesis
   aerogenic: erogenic
   aeroplane: airplane
@@ -185,6 +184,8 @@ swap:
   aguised: aguized
   aguises: aguizes
   aguising: aguizing
+  aigre: aiger
+  akre: aker
   albitise: albitize
   albitised: albitized
   albitises: albitizes
@@ -334,6 +335,8 @@ swap:
   anaesthetisations: anesthetizations
   anaesthetise: anesthetize
   anaesthetised: anesthetized
+  anaesthetiser: anesthetizer
+  anaesthetisers: anesthetizers
   anaesthetises: anesthetizes
   anaesthetising: anesthetizing
   anaesthetist: anesthetist
@@ -342,6 +345,8 @@ swap:
   anaesthetizations: anesthetizations
   anaesthetize: anesthetize
   anaesthetized: anesthetized
+  anaesthetizer: anesthetizer
+  anaesthetizers: anesthetizers
   anaesthetizes: anesthetizes
   anaesthetizing: anesthetizing
   anaesthyl: anesthyl
@@ -407,6 +412,8 @@ swap:
   anticentralisations: anticentralizations
   anticise: anticize
   anticises: anticizes
+  antiepicentre: antiepicenter
+  antiepicentres: antiepicenters
   antifertiliser: antifertilizer
   antifertilisers: antifertilizers
   antiloemic: antilemic
@@ -434,6 +441,8 @@ swap:
   antisepticising: antisepticizing
   antiseptise: antiseptize
   antiseptises: antiseptizes
+  antisyphon: antisiphon
+  antisyphons: antisiphons
   antithesise: antithesize
   antithesises: antithesizes
   apaesthesia: apesthesia
@@ -455,6 +464,7 @@ swap:
   apnoeal: apneal
   apnoeas: apneas
   apnoeic: apneic
+  apocentre: apocenter
   apogaeic: apogeic
   apophthegmatise: apophthegmatize
   apophthegmatised: apophthegmatized
@@ -519,17 +529,11 @@ swap:
   archeology: archaeology
   arcticise: arcticize
   arcticises: arcticizes
-  areic: aeric
   arenicolour: arenicolor
-  areographer: aerographer
-  areographic: aerographic
   areographies: aerographies
   areography: aerography
   areolae: areole
-  areologic: aerologic
-  areological: aerological
   areologies: aerologies
-  areologist: aerologist
   areology: aerology
   areometer: aerometer
   areometers: aerometers
@@ -614,6 +618,7 @@ swap:
   atticise: atticize
   atticises: atticizes
   attitudinisings: attitudinizings
+  auntre: aunter
   aunty: auntie
   autocatalyse: autocatalyze
   autocatalysed: autocatalyzed
@@ -758,6 +763,7 @@ swap:
   behoved: behooved
   behoves: behooves
   behoving: behooving
+  behovingly: behoovingly
   behovings: behoovings
   bemedalled: bemedaled
   bestialise: bestialize
@@ -796,8 +802,6 @@ swap:
   biset: bizet
   bistre: bister
   bistred: bistered
-  bistredder: bisteredder
-  bistreddest: bistereddest
   bistres: bisters
   bittour: bittor
   bittours: bittors
@@ -838,9 +842,6 @@ swap:
   bowlder: boulder
   bowlders: boulders
   bradypnoea: bradypnea
-  breloque: berloque
-  breme: berme
-  bren: bern
   briar: brier
   briars: briers
   brisa: briza
@@ -895,9 +896,11 @@ swap:
   caestus: cestus
   caestuses: cestuses
   caesural: cesural
+  caffre: caffer
   cageyness: caginess
   cageynesses: caginesses
   cagy: cagey
+  calandre: calander
   calcaemia: calcemia
   calendarisation: calendarization
   calendarisations: calendarizations
@@ -1019,6 +1022,8 @@ swap:
   celestialises: celestializes
   centigramme: centigram
   centigrammes: centigrams
+  centreable: centerable
+  centreables: centerables
   centreboard: centerboard
   centreboards: centerboards
   centrefold: centerfold
@@ -1028,8 +1033,11 @@ swap:
   centrelessest: centerlessest
   centreline: centerline
   centrelines: centerlines
+  centremost: centermost
   centrepiece: centerpiece
   centrepieces: centerpieces
+  centrer: centerer
+  centrers: centerers
   centrifugalisation: centrifugalization
   centrifugalisations: centrifugalizations
   centrifugalise: centrifugalize
@@ -1057,6 +1065,7 @@ swap:
   characterisabler: characterizabler
   characterisables: characterizables
   characterisablest: characterizablest
+  charre: charer
   chattelisation: chattelization
   chattelisations: chattelizations
   chattelise: chattelize
@@ -1081,6 +1090,8 @@ swap:
   cheques: checks
   chequing: checking
   cherely: cheerly
+  chiffre: chiffer
+  childre: childer
   chile: chili
   chiles: chilies
   chilis: chilies
@@ -1153,11 +1164,11 @@ swap:
   cinchonises: cinchonizes
   cinchonising: cinchonizing
   cinematise: cinematize
+  cintre: cinter
   circumcentre: circumcenter
   circumcentres: circumcenters
   circumoesophagal: circumesophagal
   cise: cize
-  cithren: cithern
   cithrens: citherns
   citizenise: citizenize
   citizenised: citizenized
@@ -1194,6 +1205,7 @@ swap:
   climatised: climatized
   climatises: climatizes
   climatising: climatizing
+  clowre: clower
   coalise: coalize
   coalised: coalized
   coaliser: coalizer
@@ -1433,7 +1445,6 @@ swap:
   concretised: concretized
   concretises: concretizes
   concretising: concretizing
-  concretist: concertist
   conditionalise: conditionalize
   conditionalises: conditionalizes
   confederatise: confederatize
@@ -1496,14 +1507,3 @@ swap:
   copraemic: copremic
   corbellings: corbelings
   cordialise: cordialize
-  cordialised: cordialized
-  cordialises: cordializes
-  cordialising: cordializing
-  corinthianise: corinthianize
-  corinthianised: corinthianized
-  corinthianises: corinthianizes
-  corinthianising: corinthianizing
-  corporealisation: corporealization
-  corporealisations: corporealizations
-  corporealise: corporealize
-  corporealised: corporealized

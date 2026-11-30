@@ -40,30 +40,24 @@ swap:
   advisor: adviser
   advisors: advisers
   adz: adze
-  aerialness: aaerialness
-  aerographer: areographer
-  aerographic: areographic
   aerographies: areographies
   aerography: areography
-  aerologic: areologic
-  aerological: areological
   aerologies: areologies
-  aerologist: areologist
   aerology: areology
   aerometer: areometer
   aerometers: areometers
-  aerometric: areometric
   affeer: affere
   afterward: afterwards
   agathodemon: agathodaemon
   ager: agre
   aging: ageing
   agings: ageings
+  aiger: aigre
   airfoil: aerofoil
   airfoils: aerofoils
-  airgel: aerogel
   airplane: aeroplane
   airplanes: aeroplanes
+  aker: akre
   aleucemic: aleucaemic
   aleukemic: aleukaemic
   algesthesis: algaesthesis
@@ -184,6 +178,8 @@ swap:
   anthracemia: anthracaemia
   anticatalyzer: anticatalyser
   anticatalyzers: anticatalysers
+  antiepicenter: antiepicentre
+  antiepicenters: antiepicentres
   antilabor: antilabour
   antilabors: antilabours
   antilemic: antiloemic
@@ -193,6 +189,8 @@ swap:
   antimedievally: antimediaevally
   antirumor: antirumour
   antirumors: antirumours
+  antisiphon: antisyphon
+  antisiphons: antisyphons
   anviled: anvilled
   anviling: anvilling
   apesthesia: apaesthesia
@@ -204,6 +202,7 @@ swap:
   apneal: apnoeal
   apneas: apnoeas
   apneic: apnoeic
+  apocenter: apocentre
   apogeic: apogaeic
   aporrhea: aporrhoea
   appall: appal
@@ -234,6 +233,7 @@ swap:
   archeus: archaeus
   arenicolor: arenicolour
   areole: areolae
+  areometric: araeometric
   areometrical: araeometrical
   areostyle: araeostyle
   areostyles: araeostyles
@@ -267,6 +267,7 @@ swap:
   atmolyzing: atmolysing
   atroceruleus: atrocoeruleus
   attemper: attempre
+  aunter: auntre
   aunty: auntie
   autecious: autoecious
   auteciously: autoeciously
@@ -347,15 +348,13 @@ swap:
   behooved: behoved
   behooves: behoves
   behooving: behoving
+  behoovingly: behovingly
   behoovings: behovings
   bejeweled: bejewelled
   bejeweling: bejewelling
   bel: bael
   bels: baels
   bemedaled: bemedalled
-  berloque: breloque
-  berme: breme
-  bern: bren
   beveled: bevelled
   beveler: beveller
   bevelers: bevellers
@@ -378,8 +377,6 @@ swap:
   biocenotic: biocoenotic
   bister: bistre
   bistered: bistred
-  bisteredder: bistredder
-  bistereddest: bistreddest
   bisters: bistres
   bittor: bittour
   bittors: bittours
@@ -425,11 +422,13 @@ swap:
   cacoethes: cacoaethes
   cadaster: cadastre
   cadasters: cadastres
+  caffer: caffre
   caftan: kaftan
   caftans: kaftans
   cageyness: caginess
   cageynesses: caginesses
   cagy: cagey
+  calander: calandre
   calcemia: calcaemia
   caldron: cauldron
   caldrons: cauldrons
@@ -528,8 +527,12 @@ swap:
   cenospecific: coenospecific
   cenospecifically: coenospecifically
   cenozoic: caenozoic
+  centerable: centreable
+  centerables: centreables
   centerboard: centreboard
   centerboards: centreboards
+  centerer: centrer
+  centerers: centrers
   centerfold: centrefold
   centerfolds: centrefolds
   centerings: centrings
@@ -538,13 +541,12 @@ swap:
   centerlessest: centrelessest
   centerline: centreline
   centerlines: centrelines
+  centermost: centremost
   centerpiece: centrepiece
   centerpieces: centrepieces
   centigramme: centigram
   centigrammes: centigrams
   cer: cre
-  ceratin: creatin
-  ceratins: creatins
   cere: cree
   ceres: crees
   cerule: caerule
@@ -567,6 +569,7 @@ swap:
   channeling: channelling
   chaperon: chaperone
   chaperons: chaperones
+  charer: charre
   checkbook: chequebook
   checkbooks: chequebooks
   checkerboard: chequerboard
@@ -578,6 +581,8 @@ swap:
   chenix: choenix
   chenixes: choenixes
   chetopod: chaetopod
+  chiffer: chiffre
+  childer: childre
   chile: chilli
   chiles: chillies
   chili: chilli
@@ -607,10 +612,10 @@ swap:
   cigaret: cigarette
   cigarets: cigarettes
   cimicide: cimicidae
+  cinter: cintre
   circumcenter: circumcentre
   circumcenters: circumcentres
   circumesophagal: circumoesophagal
-  cithern: cithren
   citherns: cithrens
   clamorer: clamourer
   clamorers: clamourers
@@ -620,6 +625,7 @@ swap:
   clarinetist: clarinettist
   clarinetists: clarinettists
   clausule: clausulae
+  clower: clowre
   coenamor: coenamour
   coenamored: coenamoured
   coenamoring: coenamouring
@@ -727,7 +733,6 @@ swap:
   concentered: concentred
   concentering: concentring
   concenters: concentres
-  concertist: concretist
   conche: conchae
   concolor: concolour
   concolorous: concolourous
@@ -881,13 +886,13 @@ swap:
   demagoging: demagoguing
   demagogry: demagoguery
   demagogs: demagogues
+  demiluster: demilustre
   demonian: daemonian
   dentin: dentine
   dentins: dentines
   dependance: dependence
   dependances: dependences
   dependents: dependants
-  derk: drek
   dermatorrhea: dermatorrhoea
   descendents: descendants
   despatch: dispatch
@@ -971,7 +976,10 @@ swap:
   dishonorary: dishonourary
   dishonorer: dishonourer
   dishonorers: dishonourers
+  disluster: dislustre
   diss: dis
+  disscepter: dissceptre
+  disscepters: dissceptres
   disseizin: disseisin
   disseizins: disseisins
   disseizor: disseisor
@@ -979,6 +987,7 @@ swap:
   distill: distil
   distills: distils
   diversicolored: diversicoloured
+  divinister: divinistre
   dognaped: dognapped
   dognaping: dognapping
   domine: dominae
@@ -1026,7 +1035,6 @@ swap:
   duelings: duellings
   duelist: duellist
   duelists: duellists
-  duer: dure
   dysesthesia: dysaesthesia
   dysesthetic: dysaesthetic
   dysmenorrhea: dysmenorrhoea
@@ -1143,7 +1151,6 @@ swap:
   enthrallments: enthralments
   enthralls: enthrals
   entocele: entocoele
-  entre: entrae
   envapor: envapour
   envapors: envapours
   eolic: aeolic
@@ -1165,8 +1172,6 @@ swap:
   epilogs: epilogues
   equaled: equalled
   equaling: equalling
-  erbia: rebia
-  erbias: rebias
   eric: aeric
   erical: aerical
   ern: ren
@@ -1177,14 +1182,11 @@ swap:
   erogenic: aerogenic
   eros: aeros
   erose: aerose
-  erses: reses
   ersh: resh
   ert: ret
   eruginous: aeruginous
   erugo: aerugo
   erugos: aerugos
-  ervalenta: revalenta
-  ervalentas: revalentas
   erythrean: erythraean
   erythremia: erythraemia
   esc: aesc
@@ -1294,7 +1296,6 @@ swap:
   eyrie: aerie
   eyries: aeries
   eyry: aerie
-  faence: faoence
   faery: faerie
   fagot: faggot
   fagoted: faggoted
@@ -1342,6 +1343,9 @@ swap:
   fedaries: foedaries
   feer: fere
   feers: feres
+  femtometer: femtometre
+  femtometers: femtometres
+  ferd: fred
   ferie: feriae
   ferity: freity
   ferreled: ferrelled
@@ -1356,6 +1360,7 @@ swap:
   fetoscopies: foetoscopies
   fetoscopy: foetoscopy
   feture: foeture
+  feuter: feutre
   fiberboard: fibreboard
   fiberboards: fibreboards
   fiberfill: fibrefill
@@ -1364,9 +1369,11 @@ swap:
   fiberglasses: fibreglasses
   fiberless: fibreless
   fiberlesser: fibrelesser
+  fiberlesses: fibrelesses
   fiberlessest: fibrelessest
   fiberscope: fibrescope
   fiberscopes: fibrescopes
+  fiberware: fibreware
   filtrable: filterable
   flanneled: flannelled
   flannelet: flannelette
@@ -1499,11 +1506,4 @@ swap:
   ged: gaed
   gelatine: gelatin
   gelatines: gelatins
-  gemologies: gemmologies
-  gemology: gemmology
-  geodesia: geodaesia
-  ger: gre
-  gerenuk: greenuk
-  gers: gres
-  gessed: gessoed
-  gesses: gessoes
+  gelofer: gelofre

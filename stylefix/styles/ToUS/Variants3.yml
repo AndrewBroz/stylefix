@@ -7,6 +7,30 @@ ignorecase: true
 action:
   name: replace
 swap:
+  frivolling: frivoling
+  frowsier: frowzier
+  frowsiest: frowziest
+  frowsy: frowzy
+  fueliser: fuelizer
+  fuelisers: fuelizers
+  fuelled: fueled
+  fueller: fueler
+  fuellers: fuelers
+  fuelling: fueling
+  fulfil: fulfill
+  fulfilment: fulfillment
+  fulfilments: fulfillments
+  fulfils: fulfills
+  fulgour: fulgor
+  fulgourous: fulgorous
+  fulgours: fulgors
+  functionalise: functionalize
+  functionalises: functionalizes
+  functionise: functionize
+  functionises: functionizes
+  funeralise: funeralize
+  funeralises: funeralizes
+  furculae: furcule
   furore: furor
   furores: furors
   fustianise: fustianize
@@ -76,6 +100,7 @@ swap:
   gelatines: gelatins
   gelatinisabilities: gelatinizabilities
   gelatinisables: gelatinizables
+  gelofre: gelofer
   gemmologies: gemologies
   gemmology: gemology
   genealogise: genealogize
@@ -735,7 +760,6 @@ swap:
   humourlessnesses: humorlessnesses
   humoursome: humorsome
   humoursomeness: humorsomeness
-  hure: huer
   hurrahes: hurrahs
   hurrayed: hurrahed
   hurraying: hurrahing
@@ -907,6 +931,7 @@ swap:
   idiotised: idiotized
   idiotises: idiotizes
   idiotising: idiotizing
+  idolastre: idolaster
   idolatrise: idolatrize
   idolatrised: idolatrized
   idolatriser: idolatrizer
@@ -965,6 +990,10 @@ swap:
   imposter: impostor
   imposters: impostors
   imprescriptible: imperscriptible
+  improvisatorise: improvizatorize
+  improvisatorises: improvizatorizes
+  improvisatorize: improvizatorize
+  improvisatorizes: improvizatorizes
   inaesthetic: inesthetic
   incarnalise: incarnalize
   incarnalised: incarnalized
@@ -1064,6 +1093,8 @@ swap:
   interjectionalising: interjectionalizing
   interjectionise: interjectionize
   interjectionises: interjectionizes
+  interjudgement: interjudgment
+  interjudgements: interjudgments
   interorganisational: interorganizational
   inthrall: enthrall
   inthralled: enthralled
@@ -1333,6 +1364,8 @@ swap:
   libellously: libelously
   licence: license
   licenced: licensed
+  licenceless: licenseless
+  licencelesses: licenselesses
   licences: licenses
   licencing: licensing
   lichenisation: lichenization
@@ -1406,10 +1439,10 @@ swap:
   logorrhoeas: logorrheas
   longaeval: longeval
   longaevous: longevous
-  looed: loed
   lourdy: lordy
   lourings: lorings
   loury: lory
+  loutre: louter
   lovaebility: lovability
   loveable: lovable
   loveableness: lovableness
@@ -1449,7 +1482,6 @@ swap:
   lysogenised: lysogenized
   lysogenises: lysogenizes
   lysogenising: lysogenizing
-  maaed: maed
   macarise: macarize
   macarised: macarized
   macarises: macarizes
@@ -1460,6 +1492,7 @@ swap:
   machinises: machinizes
   macintosh: mackintosh
   macintoshes: mackintoshes
+  macrandre: macrander
   maculae: macule
   maderisation: maderization
   maderisations: maderizations
@@ -1474,36 +1507,3 @@ swap:
   magicalises: magicalizes
   magnetisabilities: magnetizabilities
   magnetisables: magnetizables
-  mahoganise: mahoganize
-  mahoganised: mahoganized
-  mahoganises: mahoganizes
-  mahoganising: mahoganizing
-  maigre: maiger
-  mainour: mainor
-  mainours: mainors
-  mainprise: mainprize
-  maistres: maisters
-  majorise: majorize
-  majorises: majorizes
-  majusculae: majuscule
-  malleablise: malleablize
-  malleablises: malleablizes
-  malodour: malodor
-  malodourousness: malodorousness
-  malodours: malodors
-  mandarinise: mandarinize
-  mandarinises: mandarinizes
-  manilla: manila
-  mannerise: mannerize
-  mannerises: mannerizes
-  manoeuver: maneuver
-  manoeuvered: maneuvered
-  manoeuvering: maneuvering
-  manoeuverings: maneuverings
-  manoeuvers: maneuvers
-  manoeuvrabilities: maneuverabilities
-  manoeuvrability: maneuverability
-  manoeuvrable: maneuverable
-  manoeuvrabler: maneuverabler
-  manoeuvrablest: maneuverablest
-  manoeuvre: maneuver

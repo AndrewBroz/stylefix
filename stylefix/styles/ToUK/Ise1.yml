@@ -140,12 +140,16 @@ swap:
   anesthetisations: anaesthetisations
   anesthetise: anaesthetise
   anesthetised: anaesthetised
+  anesthetiser: anaesthetiser
+  anesthetisers: anaesthetisers
   anesthetises: anaesthetises
   anesthetising: anaesthetising
   anesthetization: anaesthetisation
   anesthetizations: anaesthetisations
   anesthetize: anaesthetise
   anesthetized: anaesthetised
+  anesthetizer: anaesthetiser
+  anesthetizers: anaesthetisers
   anesthetizes: anaesthetises
   anesthetizing: anaesthetising
   angelicize: angelicise
@@ -1125,6 +1129,10 @@ swap:
   discanonizations: discanonisations
   discanonize: discanonise
   discanonizes: discanonises
+  discolorization: discolourisation
+  discolorizations: discolourisations
+  discolourization: discolourisation
+  discolourizations: discolourisations
   disdenominationalize: disdenominationalise
   disdenominationalizes: disdenominationalises
   disdiplomatize: disdiplomatise
@@ -1499,11 +1507,3 @@ swap:
   fabulizing: fabulising
   facsimilize: facsimilise
   facsimilizes: facsimilises
-  familiarizingly: familiarisingly
-  fanaticize: fanaticise
-  fanaticized: fanaticised
-  fanaticizes: fanaticises
-  fanaticizing: fanaticising
-  faradization: faradisation
-  faradizations: faradisations
-  faradize: faradise

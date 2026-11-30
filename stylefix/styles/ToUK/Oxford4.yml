@@ -7,6 +7,27 @@ ignorecase: true
 action:
   name: replace
 swap:
+  tautologise: tautologize
+  tautologised: tautologized
+  tautologises: tautologizes
+  tautologising: tautologizing
+  tavernise: tavernize
+  tavernises: tavernizes
+  taxidermise: taxidermize
+  taxidermised: taxidermized
+  taxidermises: taxidermizes
+  taxidermising: taxidermizing
+  technicalisation: technicalization
+  technicalise: technicalize
+  technicalises: technicalizes
+  technologise: technologize
+  tellurise: tellurize
+  tellurised: tellurized
+  tellurises: tellurizes
+  tellurising: tellurizing
+  templise: templize
+  templises: templizes
+  temporalise: temporalize
   temporalised: temporalized
   temporalises: temporalizes
   temporalising: temporalizing
@@ -524,6 +545,10 @@ swap:
   unmesmerisedder: unmesmerizedder
   unmesmeriseddest: unmesmerizeddest
   unmesmerises: unmesmerizes
+  unmetalized: unmetallized
+  unmetalizeds: unmetallizeds
+  unmetallised: unmetallized
+  unmetalliseds: unmetallizeds
   unmethodised: unmethodized
   unmethodisedder: unmethodizedder
   unmethodiseddest: unmethodizeddest
@@ -1069,3 +1094,11 @@ swap:
   wisen: wizen
   woodcockise: woodcockize
   woodcockises: woodcockizes
+  woolenization: woollenization
+  woolenizations: woollenizations
+  woolenize: woollenize
+  woolenizes: woollenizes
+  woollenisation: woollenization
+  woollenisations: woollenizations
+  woollenise: woollenize
+  woollenises: woollenizes

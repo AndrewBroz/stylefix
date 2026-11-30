@@ -7,6 +7,27 @@ ignorecase: true
 action:
   name: replace
 swap:
+  tenementize: tenementise
+  tenementizes: tenementises
+  terminalization: terminalisation
+  terminalizations: terminalisations
+  terminalized: terminalised
+  terminalizeds: terminaliseds
+  ternize: ternise
+  ternizes: ternises
+  terrestrialize: terrestrialise
+  terrestrializes: terrestrialises
+  territorialization: territorialisation
+  territorializations: territorialisations
+  territorialize: territorialise
+  territorialized: territorialised
+  territorializes: territorialises
+  territorializing: territorialising
+  testimonialization: testimonialisation
+  testimonializations: testimonialisations
+  testimonialize: testimonialise
+  testimonialized: testimonialised
+  testimonializer: testimonialiser
   testimonializers: testimonialisers
   testimonializes: testimonialises
   testimonializing: testimonialising
@@ -507,6 +528,10 @@ swap:
   unmesmerizedder: unmesmerisedder
   unmesmerizeddest: unmesmeriseddest
   unmesmerizes: unmesmerises
+  unmetalized: unmetallised
+  unmetalizeds: unmetalliseds
+  unmetallized: unmetallised
+  unmetallizeds: unmetalliseds
   unmethodized: unmethodised
   unmethodizedder: unmethodisedder
   unmethodizeddest: unmethodiseddest
@@ -1055,3 +1080,11 @@ swap:
   wizen: wisen
   woodcockize: woodcockise
   woodcockizes: woodcockises
+  woolenization: woollenisation
+  woolenizations: woollenisations
+  woolenize: woollenise
+  woolenizes: woollenises
+  woollenization: woollenisation
+  woollenizations: woollenisations
+  woollenize: woollenise
+  woollenizes: woollenises
