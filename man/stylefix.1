@@ -1,4 +1,4 @@
-.TH STYLEFIX 1 "November 2026" "stylefix 0.14.3" "User Commands"
+.TH STYLEFIX 1 "November 2026" "stylefix 0.14.4" "User Commands"
 .SH NAME
 stylefix \- regularize a Markdown file to US or UK English and a style guide
 .SH SYNOPSIS
@@ -51,7 +51,9 @@ curly, sets the primary quotation style (double for US, single for UK) with
 correct nesting, fixes apostrophes, normalizes parenthetical dashes
 (unspaced em dash for Chicago, spaced en dash for Oxford, from
 .BR \-\- ,
-a spaced hyphen between words or another dash), puts en dashes in
+a spaced hyphen between words or another dash; an arrow such as
+.B \-\->
+is left as typed), puts en dashes in
 number ranges, and reorders dates (September 4, 2026 for US, 4 September
 2026 for UK). Chicago also moves commas and periods inside closing quotes.
 Oxford and the Guardian use logical punctuation: a comma or full stop

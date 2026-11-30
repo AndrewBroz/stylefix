@@ -157,7 +157,8 @@ def set_primary_quotes(s: str, primary: str, stats: Stats, move_punct: bool) -> 
 # longer run, so _parenthetical_dashes leaves both alone; "---" is a rule or
 # front-matter fence. The blanks are taken whole, so the dash's neighbours are
 # the words around it.
-_DASH = re.compile(r"(?<![ \t])([ \t]*)(?:(?<!-)--(?!-)|—|(?<=\s)–(?=\s)|(?<=\S[ \t])-(?=[ \t]+[^\s\d–-]))"
+# "--" beside "<" or ">" is an arrow (-->, <--, <-->), written as typed.
+_DASH = re.compile(r"(?<![ \t])([ \t]*)(?:(?<![-<])--(?![->])|—|(?<=\s)–(?=\s)|(?<=\S[ \t])-(?=[ \t]+[^\s\d–-]))"
                    r"([ \t]*)(?![ \t])")
 
 

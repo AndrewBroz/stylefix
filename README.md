@@ -133,7 +133,8 @@ rules are generated from them.
 After the word-level edits, a punctuation pass handles what a regex rule
 cannot: curly quotes, primary double (US) or single (UK) quotes with correct
 nesting, apostrophes, parenthetical dashes (Chicago em dash / Oxford spaced en
-dash, from `--`, a spaced hyphen between words or another dash), en dashes in number ranges, and date order (September 4, 2026 /
+dash, from `--`, a spaced hyphen between words or another dash; an arrow such as
+`-->` or `<--` is left as typed), en dashes in number ranges, and date order (September 4, 2026 /
 4 September 2026). Chicago also moves commas and periods inside closing
 quotes. Oxford and the Guardian use logical punctuation: a comma or full stop
 inside a closing quote stays only if it belongs to the quotation. Each one is
