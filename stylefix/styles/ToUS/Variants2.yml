@@ -7,10 +7,6 @@ ignorecase: true
 action:
   name: replace
 swap:
-  cordialised: cordialized
-  cordialises: cordializes
-  cordialising: cordializing
-  corinthianise: corinthianize
   corinthianised: corinthianized
   corinthianises: corinthianizes
   corinthianising: corinthianizing
@@ -1019,8 +1015,6 @@ swap:
   entamoebic: entamebic
   entendre: entender
   entendres: entenders
-  enterocoele: enterocele
-  enterocoeles: enteroceles
   enthral: enthrall
   enthralment: enthrallment
   enthralments: enthrallments
@@ -1507,3 +1501,9 @@ swap:
   frivolled: frivoled
   frivoller: frivoler
   frivollers: frivolers
+  frivolling: frivoling
+  frowsier: frowzier
+  frowsiest: frowziest
+  frowsy: frowzy
+  fueliser: fuelizer
+  fuelisers: fuelizers

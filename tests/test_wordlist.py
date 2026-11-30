@@ -107,3 +107,10 @@ def test_regular_difference():
     for a, b in [("performant", "preformant"), ("aerographical", "areographical"),
                  ("gray", "grey"), ("zoea", "zooea"), ("thereness", "threeness")]:
         assert not varcon.regular_difference(a, b)
+
+
+def test_an_unchecked_cluster_whose_american_spelling_is_british_too_is_left_out():
+    uk = wordlist.to_uk_map()
+    for word in ("colorectal", "unshed", "valorousness", "unscored"):
+        assert word not in uk
+    assert uk["tachypnea"] == "tachypnoea"            # kept by review

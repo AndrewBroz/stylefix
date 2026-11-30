@@ -7,12 +7,6 @@ ignorecase: true
 action:
   name: replace
 swap:
-  gemologies: gemmologies
-  gemology: gemmology
-  geodesia: geodaesia
-  ger: gre
-  gerenuk: greenuk
-  gers: gres
   gessed: gessoed
   gesses: gessoes
   geste: gestae
@@ -452,7 +446,6 @@ swap:
   hypnopedias: hypnopaedias
   hypogea: hypogaea
   hypogeal: hypogaeal
-  hypogean: hypogaean
   hypogeic: hypogaeic
   hypogeous: hypogaeous
   hypogeum: hypogaeum
@@ -783,7 +776,6 @@ swap:
   meagernesses: meagrenesses
   meagerrer: meagrer
   meagerrest: meagrest
-  meandrine: maeandrine
   meandriniform: maeandriniform
   meck: moeck
   medaled: medalled
@@ -829,7 +821,6 @@ swap:
   metaled: metalled
   metaling: metalling
   metergram: metregram
-  meterless: metreless
   metership: metreship
   metestrus: metoestrus
   methemoglobin: methaemoglobin
@@ -1444,10 +1435,8 @@ swap:
   perse: prese
   perv: prev
   perve: preve
-  perved: preved
   perves: preves
   perviable: previable
-  perving: preving
   perviousness: previousness
   perviousnesses: previousnesses
   petaled: petalled
@@ -1473,7 +1462,6 @@ swap:
   phenogams: phaenogams
   phenogenesis: phaenogenesis
   phenogenetic: phaenogenetic
-  phenological: phaenological
   phenologies: phaenologies
   phenology: phaenology
   phenomenism: phaenomenism
@@ -1507,3 +1495,15 @@ swap:
   phytohemagglutinin: phytohaemagglutinin
   piarhemic: piarhaemic
   picogramme: picogram
+  picogrammes: picograms
+  picometer: picometre
+  picometers: picometres
+  pigmean: pigmaean
+  pinnule: pinnulae
+  piscine: piscinae
+  pistoled: pistolled
+  pistoling: pistolling
+  plage: plagae
+  plantule: plantulae
+  plasmapheresis: plasmaphaeresis
+  plasmolyze: plasmolyse

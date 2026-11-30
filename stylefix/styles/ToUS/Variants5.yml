@@ -7,15 +7,6 @@ ignorecase: true
 action:
   name: replace
 swap:
-  penalisables: penalizables
-  penalisablest: penalizablest
-  pencillings: pencilings
-  penelopise: penelopize
-  penelopised: penelopized
-  penelopises: penelopizes
-  penelopising: penelopizing
-  pennae: penne
-  pensae: pense
   peptisable: peptizable
   peptisables: peptizables
   peptisation: peptization
@@ -87,7 +78,6 @@ swap:
   phaenogams: phenogams
   phaenogenesis: phenogenesis
   phaenogenetic: phenogenetic
-  phaenological: phenological
   phaenologies: phenologies
   phaenology: phenology
   phaenomenism: phenomenism
@@ -411,11 +401,8 @@ swap:
   praecavae: precavae
   praecipe: precipe
   praecipes: precipes
-  praecocial: precocial
   praecoracoid: precoracoid
   praecordia: precordia
-  praecordial: precordial
-  praecordium: precordium
   praecornu: precornu
   praecox: precox
   praecuneus: precuneus
@@ -428,29 +415,23 @@ swap:
   praefloration: prefloration
   praefoliation: prefoliation
   praehallux: prehallux
-  praelabrum: prelabrum
   praelect: prelect
   praelected: prelected
   praelecting: prelecting
-  praelection: prelection
   praelector: prelector
   praelectorship: prelectorship
   praelectress: prelectress
   praelects: prelects
-  praeludium: preludium
   praemaxilla: premaxilla
   praemunire: premunire
   praenarial: prenarial
   praeneural: preneural
   praenomina: prenomina
-  praenominal: prenominal
-  praeoperculum: preoperculum
   praepositor: prepositor
   praepositure: prepositure
   praeposter: preposter
   praepostor: prepostor
   praepostors: prepostors
-  praepubis: prepubis
   praescutum: prescutum
   praesidium: presidium
   praesphenoid: presphenoid
@@ -586,10 +567,8 @@ swap:
   preutilises: preutilizes
   prev: perv
   preve: perve
-  preved: perved
   preves: perves
   previable: perviable
-  preving: perving
   previousness: perviousness
   previousnesses: perviousnesses
   previse: previze
@@ -714,7 +693,6 @@ swap:
   pseudoanaemias: pseudoanemias
   pseudoanaemic: pseudoanemic
   pseudoanaemics: pseudoanemics
-  pseudocoele: pseudocele
   pseudocoelom: pseudocelom
   pseudoelephant: pseudelephant
   pseudoembryo: pseudembryo
@@ -1281,7 +1259,6 @@ swap:
   savourlesses: savorlesses
   savourlessest: savorlessest
   savourly: savorly
-  savourous: savorous
   savourouser: savorouser
   savourousest: savorousest
   savoury: savory
@@ -1488,7 +1465,6 @@ swap:
   skilful: skillful
   skilfully: skillfully
   skilfulness: skillfulness
-  skyre: skyer
   skyres: skyers
   slae: sle
   slily: slyly
@@ -1507,3 +1483,27 @@ swap:
   smidgeon: smidgen
   smidgeons: smidgens
   smidges: smidgens
+  smidgin: smidgen
+  smidgins: smidgens
+  smoulder: smolder
+  smouldered: smoldered
+  smouldering: smoldering
+  smoulders: smolders
+  snivellings: snivelings
+  snobsnivelling: snobsniveling
+  snowplough: snowplow
+  snowploughs: snowplows
+  snowshoed: snowshed
+  snuffcoloured: snuffcolored
+  soberise: soberize
+  soberised: soberized
+  soberises: soberizes
+  soberising: soberizing
+  sockdologising: sockdologizing
+  soe: se
+  soldierise: soldierize
+  soldierises: soldierizes
+  solecise: solecize
+  solecised: solecized
+  solecises: solecizes
+  solecising: solecizing

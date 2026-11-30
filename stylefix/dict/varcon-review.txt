@@ -4,6 +4,10 @@
 # Format: verdict, reason, then the cluster exactly as varcon.txt writes it, tab-separated.
 # The lower-case clusters from level 80 up that varcon.py's rule leaves out were all
 # reviewed; names and other capitalised clusters were not.
+keep	-yse for -yze, as analyse	A: pyrolyzate / B: pyrolysate
+keep	-yse for -yze, as analyse	A: pyrolyzate's / B: pyrolysate's
+keep	ae for e, as palaeontology	A Dv: paleocrystic / B D: palaeocrystic
+keep	ae for e, as palaeontology	A Dv: paleozoological / B D: palaeozoological
 keep	bistre, past tense	A: bistered / B: bistred
 keep	centre with -er	A: centerer / B: centrer
 keep	centre with -er	A: centerers / B: centrers
@@ -24,6 +28,10 @@ keep	manoeuvre with -er: manoeuvrer	A: maneuverer's / B: manoeuvrer's
 keep	manoeuvre with -er: manoeuvrer	A: maneuverers / B: manoeuvrers
 keep	mitre with -er	A: miterer / B: mitrer
 keep	mitre with -er	A: miterer's / B: mitrer's
+keep	oe for e, as dyspnoea	A: tachypnea / B: tachypnoea
+keep	oe for e, as oedema	A Dv: myxedematous / B D: myxoedematous
+keep	oe for e, as oedema	A Dv: papilledema / B D: papilloedema
+keep	oe for e, as oesophagus	A: subesophageal / B: suboesophageal
 keep	spectre, past participle	A: spectered / B: spectred
 wrong	-eer read as -ere: a different word or none	A: neer / B: nere
 wrong	-eer read as -ere: a different word or none	A: skeer / B: skere
@@ -53,6 +61,8 @@ wrong	-er- read as -re- inside the word: a different word or none	A: owercome / 
 wrong	-er- read as -re- inside the word: a different word or none	A: owerword / B: owreword
 wrong	-er- read as -re- inside the word: a different word or none	A: puers / B: pures
 wrong	-er- read as -re- inside the word: a different word or none	A: roer / B: rore
+wrong	-er- read as -re- inside the word: a different word or none	A: skyer / B: skyre
+wrong	-er- read as -re- inside the word: a different word or none	A: sparers / B: sparres
 wrong	-er- read as -re- inside the word: a different word or none	A: stert / B: stret
 wrong	-er- read as -re- inside the word: a different word or none	A: suers / B: sures
 wrong	-er- read as -re- inside the word: a different word or none	A: terma / B: trema
@@ -65,6 +75,7 @@ wrong	a vowel added: no such British spelling	A: faence / B: faoence
 wrong	a vowel added: no such British spelling	A: faence's / B: faoence's
 wrong	a vowel added: no such British spelling	A: serre / B: serrae
 wrong	a vowel added: no such British spelling	A: terre / B: terrae
+wrong	a vowel added: no such British spelling	A: teste / B: testae
 wrong	a vowel doubled: no such British spelling	A: aerialness / B: aaerialness
 wrong	a vowel doubled: no such British spelling	A: aerialness's / B: aaerialness's
 wrong	a vowel doubled: no such British spelling	A: infere / B: infree
@@ -86,6 +97,7 @@ wrong	albumen and albumin are different words	A: albumenization / B: albuminisat
 wrong	albumen and albumin are different words	A: albumenization's / B: albuminisation's / Z: albuminization's
 wrong	albumen and albumin are different words	A: albumenizations / B: albuminisations / Z: albuminizations
 wrong	cithern and cithren are variants used in both varieties	A: cithern / B: cithren
+wrong	colorectal is colon and rectal: no -our	A: colorectal / B: colourectal
 wrong	letters swapped (aer- as are-)	A: aeric / B: areic
 wrong	letters swapped (aer- as are-)	A: aerographer / B: areographer
 wrong	letters swapped (aer- as are-)	A: aerographic / B: areographic
@@ -124,8 +136,11 @@ wrong	per- read as pre-: a different word or none	A: perotic / B: preotic
 wrong	per- read as pre-: a different word or none	A: perperfect / B: preperfect
 wrong	per- read as pre-: a different word or none	A: persolve / B: presolve
 wrong	per- read as pre-: a different word or none	A: perst / B: prest
+wrong	per- read as pre-: a different word or none	A: perved / B: preved
+wrong	per- read as pre-: a different word or none	A: perving / B: preving
 wrong	permissable is a misspelling of permissible in both varieties	A: permissable / B: premissable
 wrong	pillowbeer and pillowbere are variants used in both varieties	A: pillowbeer / B: pillowbere
+wrong	prenominal is pre- and nominal, not prae-	A: prenominal / B: praenominal
 wrong	pretensive keeps its s in British English, as pretension does	A: pretensive / B: pretencive
 wrong	prooemium is a Latin variant used in both varieties, not a British spelling	A: proemium / B: prooemium
 wrong	pyjamased is not a word; the British form is pyjamaed	A: pajamaed / B: pyjamased
@@ -138,4 +153,8 @@ wrong	twier and twire are variants used in both varieties	A: twier / B: twire
 wrong	twier and twire are variants used in both varieties	A: twiers / B: twires
 wrong	two plurals of one word, not two spellings	A: hypercatharsises / B: hypercatharses
 wrong	undergoer and undergore are different words	A: undergoer / B: undergore
+wrong	unscored is from score; unscoured is from scour	A: unscored / B: unscoured
+wrong	unscored is from score; unscoured is from scour	A: unscoring / B: unscouring
+wrong	unshed is a word of its own (not shed); unshoed is from shoe	A: unshed / B: unshoed
+wrong	valorous has no u in British English either	A: valorousness / B: valourousness
 wrong	vivandier is the word; vivandire is not a British form	A: vivandier / B: vivandire

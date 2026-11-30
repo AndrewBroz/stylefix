@@ -104,3 +104,17 @@ def test_patterns_agree_with_varcon():
     # VarCon is far larger than the Hunspell lists, so most of its obscure
     # entries come back "ask"; the table covers those. Roughly 40% auto.
     assert checked > 5000 and auto / checked > 0.35, (checked, auto)
+
+
+@pytest.mark.parametrize("word, family", [("scored", "our"), ("Scored", "our"), ("chancer", "re"),
+                                          ("chancers", "re")])
+def test_a_british_word_is_not_respelt(word, family):
+    # scored is from score, not a spelling of scoured; a chancer is not a chancre
+    assert decide(word, family, "uk").status != "auto"
+
+
+@pytest.mark.parametrize("word, family, want", [("colored", "our", "coloured"), ("centered", "re", "centred"),
+                                                ("Center", "re", "Centre")])
+def test_an_american_spelling_is_still_respelt(word, family, want):
+    out = decide(word, family, "uk")
+    assert (out.status, out.candidate) == ("auto", want)

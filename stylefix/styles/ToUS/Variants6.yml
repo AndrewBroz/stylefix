@@ -7,30 +7,6 @@ ignorecase: true
 action:
   name: replace
 swap:
-  smidgin: smidgen
-  smidgins: smidgens
-  smoulder: smolder
-  smouldered: smoldered
-  smouldering: smoldering
-  smoulders: smolders
-  snivellings: snivelings
-  snobsnivelling: snobsniveling
-  snowplough: snowplow
-  snowploughs: snowplows
-  snowshoed: snowshed
-  snuffcoloured: snuffcolored
-  soberise: soberize
-  soberised: soberized
-  soberises: soberizes
-  soberising: soberizing
-  sockdologising: sockdologizing
-  soe: se
-  soldierise: soldierize
-  soldierises: soldierizes
-  solecise: solecize
-  solecised: solecized
-  solecises: solecizes
-  solecising: solecizing
   soliloquisingly: soliloquizingly
   soliloquisings: soliloquizings
   solmisation: solmization
@@ -93,7 +69,6 @@ swap:
   spaniolises: spaniolizes
   spaniolising: spaniolizing
   spanopnoea: spanopnea
-  sparres: sparers
   spatialisation: spatialization
   spatialisations: spatializations
   spatialise: spatialize
@@ -582,7 +557,6 @@ swap:
   territorialised: territorialized
   territorialises: territorializes
   territorialising: territorializing
-  testae: teste
   testimonialisation: testimonialization
   testimonialisations: testimonializations
   testimonialise: testimonialize
@@ -1507,3 +1481,29 @@ swap:
   unprotestantising: unprotestantizing
   unpublicised: unpublicized
   unpulverise: unpulverize
+  unpulverised: unpulverized
+  unpulverisedder: unpulverizedder
+  unpulveriseddest: unpulverizeddest
+  unpulverises: unpulverizes
+  unquantised: unquantized
+  unradicalise: unradicalize
+  unradicalises: unradicalizes
+  unrancoured: unrancored
+  unrancouredder: unrancoredder
+  unrancoureddest: unrancoreddest
+  unrancoureds: unrancoreds
+  unrancourous: unrancorous
+  unrationalised: unrationalized
+  unrationalising: unrationalizing
+  unrealisable: unrealizable
+  unrealisables: unrealizables
+  unrealise: unrealize
+  unrealised: unrealized
+  unrealises: unrealizes
+  unrealising: unrealizing
+  unrealisings: unrealizings
+  unrecognisable: unrecognizable
+  unrecognisabler: unrecognizabler
+  unrecognisablest: unrecognizablest
+  unrecognisably: unrecognizably
+  unrecognised: unrecognized

@@ -55,6 +55,11 @@ class Cluster:
         # the British form is not an -ise word (colour stays colour).
         return None
 
+    def american(self) -> set[str]:
+        """The spellings American English prefers."""
+        return {w for w, tags in self.forms.items() if any(v == "A" and m in ("", ".") for v, m in tags)
+                and not any(v == "B" for v, _ in tags)}
+
     def accepted(self, variety: str) -> set[str]:
         """Spellings this variety uses at all (preferred or variant)."""
         return {w for w, tags in self.forms.items()
@@ -151,11 +156,17 @@ def _derived(a: str, b: str, checked: dict[str, set[str]]) -> bool:
     return False
 
 
-def trusted(c: Cluster, checked: dict[str, set[str]]) -> bool:
+def trusted(c: Cluster, checked: dict[str, set[str]], british=lambda word: False) -> bool:
     """Whether an unchecked cluster is used: lower case, or an -ise word (Americanise), and
-    each pair of spellings differs regularly or by a checked pair."""
+    each pair of spellings differs regularly or by a checked pair. Unless it is an -ise
+    word, its American spelling must not be a British word too (`british`): colorectal is
+    not a spelling of colourectal, nor unshed of unshoed. The British dictionary lists
+    Oxford -ize forms, so it can't judge an -ise word."""
     words = sorted(c.forms)
-    return (all(w == w.lower() for w in words) or is_ise_cluster(c)) and all(
+    ise = is_ise_cluster(c)
+    if not ise and any(british(w) for w in c.american()):
+        return False
+    return (all(w == w.lower() for w in words) or ise) and all(
         regular_difference(a, b) or _derived(a, b, checked) or _derived(b, a, checked)
         for k, a in enumerate(words) for b in words[k + 1:])
 
@@ -182,11 +193,12 @@ def clusters() -> list[Cluster]:
         if level <= CHECKED_LEVEL:
             for w in c.forms:
                 checked.setdefault(w, set()).update(x for x in c.forms if x != w)
+    from . import dictionary
     out = []
     for level, line, c in rows:
         use = review.get(line)
         if use is None:
-            use = level <= CHECKED_LEVEL or trusted(c, checked)
+            use = level <= CHECKED_LEVEL or trusted(c, checked, lambda w: dictionary.known(w, "uk"))
         if use:
             out.append(c)
     return out
