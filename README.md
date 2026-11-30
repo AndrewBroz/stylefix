@@ -50,12 +50,15 @@ Every candidate word lands in one of three tiers:
   "check / cheque | bank"; licence as noun, license as verb), the word is
   not converted but adjudicated, and VarCon's glosses become the rule of
   thumb the model reads: "British: 'check' for verify; 'cheque' for bank."
-  VarCon checked its entries only up to SCOWL level 80 ("can likely be
-  found in an unabridged dictionary"). Above that, an entry is used only
-  when it is lower case and its spellings differ regularly: s and z, -or and
-  -our, e and ae or oe, l and ll, -og and -ogue. That keeps abnormalise and
-  countercoloured, and leaves out entries that pair two different words
-  (performant and preformant) or names.
+  VarCon checked its entries up to SCOWL level 70. From 80 up it didn't,
+  and some of those entries are wrong: performant and preformant are two
+  words, not two spellings. stylefix uses an unchecked entry only when it is
+  lower case (or an -ise word) and its spellings differ regularly (s and z,
+  -or and -our, e and ae or oe, l and ll, -re, -ogue, -amme, -ence, -ement)
+  or by a checked entry inside a longer word (centreline from centre).
+  `stylefix/dict/varcon-review.txt` overrides that entry by entry. It keeps
+  real variants the rule can't prove (fibrise) and lists the wrong entries
+  with what is wrong, to report to VarCon.
 - **Hunspell dictionaries** (en_US, en_GB, read with the pure-Python
   `spylls`) confirm the pattern tier. English keeps coining -ize verbs, so
   the -ise/-ize, -yse/-yze, -our/-or, -re/-er and -ll-/-l- endings are
@@ -250,7 +253,8 @@ only the `--accept` file.
 - **Suffix families** live in `stylefix/patterns.py`: the regexes, the
   never-lists, and the decision logic. The conversion table comes from
   `stylefix/dict/varcon.txt.gz` through `stylefix/varcon.py`; local fixes
-  go in the override dicts in `stylefix/wordlist.py`. After editing any of
+  go in the override dicts in `stylefix/wordlist.py`, and a verdict on a
+  whole VarCon entry goes in `stylefix/dict/varcon-review.txt`. After editing any of
   these, run `python -m stylefix.wordlist` to regenerate the Vale rules (a
   test fails if they drift). Tests check that the patterns never contradict
   VarCon and that the old hand tables are still fully covered.

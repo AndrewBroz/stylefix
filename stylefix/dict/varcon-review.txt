@@ -1,0 +1,141 @@
+# VarCon clusters reviewed by hand. stylefix uses a cluster marked "keep" and leaves out
+# one marked "wrong", whatever its level or the rule in varcon.py says. The "wrong" lines
+# are meant for VarCon too: each names what is wrong with the cluster.
+# Format: verdict, reason, then the cluster exactly as varcon.txt writes it, tab-separated.
+# The lower-case clusters from level 80 up that varcon.py's rule leaves out were all
+# reviewed; names and other capitalised clusters were not.
+keep	bistre, past tense	A: bistered / B: bistred
+keep	centre with -er	A: centerer / B: centrer
+keep	centre with -er	A: centerers / B: centrers
+keep	doubled p	A: tittupy / B: tittuppy
+keep	doubled p, as kidnapped	A: dognaped / B: dognapped
+keep	doubled p, as kidnapped	A: tittuped / B: tittupped
+keep	doubled p, as kidnapping	A: dognaping / B: dognapping
+keep	doubled p, as kidnapping	A: tittuping / B: tittupping
+keep	fibre with -ise: fiberize, fibrise	A: fiberization / B: fibrisation / Z: fibrization
+keep	fibre with -ise: fiberize, fibrise	A: fiberize / B: fibrise / Z: fibrize
+keep	fibre with -ise: fiberize, fibrise	A: fiberized / B: fibrised / Z: fibrized
+keep	fibre with -ise: fiberize, fibrise	A: fiberizer / B: fibriser / Z: fibrizer
+keep	fibre with -ise: fiberize, fibrise	A: fiberizers / B: fibrisers / Z: fibrizers
+keep	fibre with -ise: fiberize, fibrise	A: fiberizes / B: fibrises / Z: fibrizes
+keep	fibre with -ise: fiberize, fibrise	A: fiberizing / B: fibrising / Z: fibrizing
+keep	manoeuvre with -er: manoeuvrer	A: maneuverer / B: manoeuvrer
+keep	manoeuvre with -er: manoeuvrer	A: maneuverer's / B: manoeuvrer's
+keep	manoeuvre with -er: manoeuvrer	A: maneuverers / B: manoeuvrers
+keep	mitre with -er	A: miterer / B: mitrer
+keep	mitre with -er	A: miterer's / B: mitrer's
+keep	spectre, past participle	A: spectered / B: spectred
+wrong	-eer read as -ere: a different word or none	A: neer / B: nere
+wrong	-eer read as -ere: a different word or none	A: skeer / B: skere
+wrong	-eer read as -ere: a different word or none	A: speer / B: spere
+wrong	-eer read as -ere: a different word or none	A: speer's / B: spere's
+wrong	-eer read as -ere: a different word or none	A: teers / B: teres
+wrong	-er- read as -re- inside the word: a different word or none	A: berloque / B: breloque
+wrong	-er- read as -re- inside the word: a different word or none	A: berme / B: breme
+wrong	-er- read as -re- inside the word: a different word or none	A: bern / B: bren
+wrong	-er- read as -re- inside the word: a different word or none	A: cera / B: crea
+wrong	-er- read as -re- inside the word: a different word or none	A: cerat / B: creat
+wrong	-er- read as -re- inside the word: a different word or none	A: ceratin / B: creatin
+wrong	-er- read as -re- inside the word: a different word or none	A: ceratins / B: creatins
+wrong	-er- read as -re- inside the word: a different word or none	A: cerolite / B: creolite
+wrong	-er- read as -re- inside the word: a different word or none	A: concertist / B: concretist
+wrong	-er- read as -re- inside the word: a different word or none	A: derk / B: drek
+wrong	-er- read as -re- inside the word: a different word or none	A: duer / B: dure
+wrong	-er- read as -re- inside the word: a different word or none	A: erbia / B: rebia
+wrong	-er- read as -re- inside the word: a different word or none	A: erbias / B: rebias
+wrong	-er- read as -re- inside the word: a different word or none	A: erke / B: reke
+wrong	-er- read as -re- inside the word: a different word or none	A: erses / B: reses
+wrong	-er- read as -re- inside the word: a different word or none	A: ervalenta / B: revalenta
+wrong	-er- read as -re- inside the word: a different word or none	A: ervalentas / B: revalentas
+wrong	-er- read as -re- inside the word: a different word or none	A: gerne / B: grene
+wrong	-er- read as -re- inside the word: a different word or none	A: huer / B: hure
+wrong	-er- read as -re- inside the word: a different word or none	A: owercome / B: owrecome
+wrong	-er- read as -re- inside the word: a different word or none	A: owerword / B: owreword
+wrong	-er- read as -re- inside the word: a different word or none	A: puers / B: pures
+wrong	-er- read as -re- inside the word: a different word or none	A: roer / B: rore
+wrong	-er- read as -re- inside the word: a different word or none	A: stert / B: stret
+wrong	-er- read as -re- inside the word: a different word or none	A: suers / B: sures
+wrong	-er- read as -re- inside the word: a different word or none	A: terma / B: trema
+wrong	-er- read as -re- inside the word: a different word or none	A: termatic / B: trematic
+wrong	-er- read as -re- inside the word: a different word or none	A: terts / B: trets
+wrong	-er- read as -re- inside the word: a different word or none	A: unconcerted / B: unconcreted
+wrong	-er- read as -re- inside the word: a different word or none	A: unperceptively / B: unpreceptively
+wrong	a vowel added: no such British spelling	A: entre / B: entrae
+wrong	a vowel added: no such British spelling	A: faence / B: faoence
+wrong	a vowel added: no such British spelling	A: faence's / B: faoence's
+wrong	a vowel added: no such British spelling	A: serre / B: serrae
+wrong	a vowel added: no such British spelling	A: terre / B: terrae
+wrong	a vowel doubled: no such British spelling	A: aerialness / B: aaerialness
+wrong	a vowel doubled: no such British spelling	A: aerialness's / B: aaerialness's
+wrong	a vowel doubled: no such British spelling	A: infere / B: infree
+wrong	a vowel doubled: no such British spelling	A: loed / B: looed
+wrong	a vowel doubled: no such British spelling	A: maed / B: maaed
+wrong	a vowel doubled: no such British spelling	A: phytoecology / B: phytooecology
+wrong	a vowel doubled: no such British spelling	A: roed / B: rooed
+wrong	a vowel doubled: no such British spelling	A: shere / B: shree
+wrong	a vowel doubled: no such British spelling	A: thereness / B: threeness
+wrong	a vowel doubled: no such British spelling	A: therenesses / B: threenesses
+wrong	a vowel doubled: no such British spelling	A: zoea / B: zooea
+wrong	a vowel doubled: no such British spelling	A: zoeae / B: zooeae
+wrong	a vowel doubled: no such British spelling	A: zoeal / B: zooeal
+wrong	a vowel doubled: no such British spelling	A: zoeas / B: zooeas
+wrong	a vowel doubled: no such British spelling	A: zoecia / B: zooecia
+wrong	a vowel doubled: no such British spelling	A: zoecium / B: zooecium
+wrong	aerogel is the spelling in both varieties; airgel is not a US form	A: airgel / B: aerogel
+wrong	albumen and albumin are different words	A: albumenization / B: albuminisation / Z: albuminization
+wrong	albumen and albumin are different words	A: albumenization's / B: albuminisation's / Z: albuminization's
+wrong	albumen and albumin are different words	A: albumenizations / B: albuminisations / Z: albuminizations
+wrong	cithern and cithren are variants used in both varieties	A: cithern / B: cithren
+wrong	letters swapped (aer- as are-)	A: aeric / B: areic
+wrong	letters swapped (aer- as are-)	A: aerographer / B: areographer
+wrong	letters swapped (aer- as are-)	A: aerographic / B: areographic
+wrong	letters swapped (aer- as are-)	A: aerographical / B: areographical
+wrong	letters swapped (aer- as are-)	A: aerologic / B: areologic
+wrong	letters swapped (aer- as are-)	A: aerological / B: areological
+wrong	letters swapped (aer- as are-)	A: aerologist / B: areologist
+wrong	letters swapped (aer- as are-)	A: aerologist's / B: areologist's
+wrong	letters swapped (aer- as are-)	A: aerometric / B: areometric
+wrong	mandore is the word; mandoer is not a US form	A: mandoer / B: mandore
+wrong	no such word: a comparative of a past tense	A: bisteredder / B: bistredder
+wrong	no such word: a comparative of a past tense	A: bistereddest / B: bistreddest
+wrong	per- read as pre-: a different word or none	A: peract / B: preact
+wrong	per- read as pre-: a different word or none	A: peracute / B: preacute
+wrong	per- read as pre-: a different word or none	A: perces / B: preces
+wrong	per- read as pre-: a different word or none	A: perchloric / B: prechloric
+wrong	per- read as pre-: a different word or none	A: perclose / B: preclose
+wrong	per- read as pre-: a different word or none	A: percompound / B: precompound
+wrong	per- read as pre-: a different word or none	A: percurrent / B: precurrent
+wrong	per- read as pre-: a different word or none	A: perdiligent / B: prediligent
+wrong	per- read as pre-: a different word or none	A: perdy / B: predy
+wrong	per- read as pre-: a different word or none	A: perfet / B: prefet
+wrong	per- read as pre-: a different word or none	A: perfoliation / B: prefoliation
+wrong	per- read as pre-: a different word or none	A: perfoliations / B: prefoliations
+wrong	per- read as pre-: a different word or none	A: performant / B: preformant
+wrong	per- read as pre-: a different word or none	A: perhazard / B: prehazard
+wrong	per- read as pre-: a different word or none	A: perjink / B: prejink
+wrong	per- read as pre-: a different word or none	A: perlection / B: prelection
+wrong	per- read as pre-: a different word or none	A: perlingual / B: prelingual
+wrong	per- read as pre-: a different word or none	A: perlingually / B: prelingually
+wrong	per- read as pre-: a different word or none	A: permixture / B: premixture
+wrong	per- read as pre-: a different word or none	A: pernasal / B: prenasal
+wrong	per- read as pre-: a different word or none	A: peroral / B: preoral
+wrong	per- read as pre-: a different word or none	A: perorally / B: preorally
+wrong	per- read as pre-: a different word or none	A: perotic / B: preotic
+wrong	per- read as pre-: a different word or none	A: perperfect / B: preperfect
+wrong	per- read as pre-: a different word or none	A: persolve / B: presolve
+wrong	per- read as pre-: a different word or none	A: perst / B: prest
+wrong	permissable is a misspelling of permissible in both varieties	A: permissable / B: premissable
+wrong	pillowbeer and pillowbere are variants used in both varieties	A: pillowbeer / B: pillowbere
+wrong	pretensive keeps its s in British English, as pretension does	A: pretensive / B: pretencive
+wrong	prooemium is a Latin variant used in both varieties, not a British spelling	A: proemium / B: prooemium
+wrong	pyjamased is not a word; the British form is pyjamaed	A: pajamaed / B: pyjamased
+wrong	rampier and rampire are variants used in both varieties	A: rampier / B: rampire
+wrong	routeing is a British form of routing (a route), not of misrouting	A: misrouting / B: misrouteing
+wrong	saltire is the word in both varieties; saltier is a different word	A: saltierwise / B: saltirewise
+wrong	sistern and sistren are different archaic words	A: sistern / B: sistren
+wrong	transcolorrer is a misspelling; the forms are transcolorer, transcolourer	A: transcolorrer / B: transcolourer
+wrong	twier and twire are variants used in both varieties	A: twier / B: twire
+wrong	twier and twire are variants used in both varieties	A: twiers / B: twires
+wrong	two plurals of one word, not two spellings	A: hypercatharsises / B: hypercatharses
+wrong	undergoer and undergore are different words	A: undergoer / B: undergore
+wrong	vivandier is the word; vivandire is not a British form	A: vivandier / B: vivandire

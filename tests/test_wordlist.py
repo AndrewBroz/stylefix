@@ -77,17 +77,33 @@ def test_no_swap_has_a_source_shorter_than_three_letters():
 
 
 def test_unchecked_varcon_clusters_are_kept_only_when_they_differ_regularly():
-    # VarCon never checked its rarest clusters. The regular ones stay (abnormalise,
-    # countercoloured); the junk goes: two words as one (performant / preformant) and names.
+    # VarCon never checked its clusters from level 80 up. The regular ones stay
+    # (abnormalise, countercoloured, centreline from centre); the junk goes: per- read as
+    # pre- (performant / preformant), -er- as -re- (thereness / threeness), names.
     uk, us = wordlist.to_uk_map(), wordlist.to_us_map()
     assert uk["countercolored"] == "countercoloured"
-    assert "performant" not in uk and "preformant" not in us
-    assert "Squier's" not in uk and "perfet" not in uk
+    assert uk["centerline"] == "centreline" and uk["desulfurization"] == "desulphurisation"
+    for word in ("performant", "peroral", "thereness", "zoea", "perfet"):
+        assert word not in uk
+    assert "preformant" not in us and "threeness" not in us
+
+
+def test_reviewed_clusters_override_the_rule():
+    uk = wordlist.to_uk_map()
+    assert uk["fiberize"] == "fibrise" and uk["maneuverer"] == "manoeuvrer"   # kept by review
+
+
+def test_every_reviewed_cluster_is_in_varcon():
+    lines = {line for _, line, _ in varcon._levelled()}
+    review = varcon.parse_review(varcon.REVIEW.read_text(encoding="utf-8"))
+    assert review and set(review) <= lines
 
 
 def test_regular_difference():
     for a, b in [("organize", "organise"), ("color", "colour"), ("paleo", "palaeo"),
-                 ("fetus", "foetus"), ("traveled", "travelled"), ("catalog", "catalogue")]:
+                 ("fetus", "foetus"), ("traveled", "travelled"), ("catalog", "catalogue"),
+                 ("decolorize", "decolourise"), ("center", "centre")]:
         assert varcon.regular_difference(a, b) and varcon.regular_difference(b, a)
-    for a, b in [("performant", "preformant"), ("aerographical", "areographical"), ("gray", "grey")]:
+    for a, b in [("performant", "preformant"), ("aerographical", "areographical"),
+                 ("gray", "grey"), ("zoea", "zooea"), ("thereness", "threeness")]:
         assert not varcon.regular_difference(a, b)

@@ -7,6 +7,17 @@ ignorecase: true
 action:
   name: replace
 swap:
+  cordialised: cordialized
+  cordialises: cordializes
+  cordialising: cordializing
+  corinthianise: corinthianize
+  corinthianised: corinthianized
+  corinthianises: corinthianizes
+  corinthianising: corinthianizing
+  corporealisation: corporealization
+  corporealisations: corporealizations
+  corporealise: corporealize
+  corporealised: corporealized
   corporealises: corporealizes
   corporealising: corporealizing
   cortinae: cortine
@@ -59,8 +70,6 @@ swap:
   crawlerise: crawlerize
   crawlerises: crawlerizes
   cre: cer
-  creatin: ceratin
-  creatins: ceratins
   creaturise: creaturize
   creaturises: creaturizes
   cree: cere
@@ -336,6 +345,7 @@ swap:
   demasculinise: demasculinize
   demasculinised: demasculinized
   demasculinising: demasculinizing
+  demilustre: demiluster
   demoralisingly: demoralizingly
   demutualisation: demutualization
   demutualisations: demutualizations
@@ -597,6 +607,10 @@ swap:
   discolourations: discolorations
   discolouredness: discoloredness
   discoloureds: discoloreds
+  discolourisation: discolorization
+  discolourisations: discolorizations
+  discolourization: discolorization
+  discolourizations: discolorizations
   discolourment: discolorment
   discolourments: discolorments
   disdenominationalise: disdenominationalize
@@ -647,6 +661,7 @@ swap:
   disindustrialised: disindustrialized
   disindustrialises: disindustrializes
   disindustrialising: disindustrializing
+  dislustre: disluster
   dismalise: dismalize
   dismalises: dismalizes
   disnaturalisation: disnaturalization
@@ -670,6 +685,8 @@ swap:
   disrealise: disrealize
   disrealises: disrealizes
   diss: dis
+  dissceptre: disscepter
+  dissceptres: disscepters
   disseise: disseize
   disseised: disseized
   disseisee: disseizee
@@ -701,6 +718,7 @@ swap:
   divinised: divinized
   divinises: divinizes
   divinising: divinizing
+  divinistre: divinister
   divisionalisation: divisionalization
   divisionalisations: divisionalizations
   dockisation: dockization
@@ -775,7 +793,6 @@ swap:
   draughtswomen: draftswomen
   draughty: drafty
   dreamt: dreamed
-  drek: derk
   drily: dryly
   drouth: drought
   drouthes: droughts
@@ -788,7 +805,6 @@ swap:
   duellings: duelings
   duellist: duelist
   duellists: duelists
-  dure: duer
   dyked: diked
   dyking: diking
   dynamise: dynamize
@@ -1020,7 +1036,6 @@ swap:
   entomologised: entomologized
   entomologises: entomologizes
   entomologising: entomologizing
-  entrae: entre
   envapour: envapor
   envapours: envapors
   envenomisation: envenomization
@@ -1233,7 +1248,6 @@ swap:
   fanaticised: fanaticized
   fanaticises: fanaticizes
   fanaticising: fanaticizing
-  faoence: faence
   fasciolae: fasciole
   fascisticisation: fascisticization
   fascisticisations: fascisticizations
@@ -1283,6 +1297,8 @@ swap:
   fecundises: fecundizes
   femalise: femalize
   femalises: femalizes
+  femtometre: femtometer
+  femtometres: femtometers
   feralised: feralized
   fere: feer
   feres: feers
@@ -1312,6 +1328,7 @@ swap:
   feudalised: feudalized
   feudalises: feudalizes
   feudalising: feudalizing
+  feutre: feuter
   fibreboard: fiberboard
   fibreboards: fiberboards
   fibrefill: fiberfill
@@ -1320,17 +1337,23 @@ swap:
   fibreglasses: fiberglasses
   fibreless: fiberless
   fibrelesser: fiberlesser
+  fibrelesses: fiberlesses
   fibrelessest: fiberlessest
   fibrescope: fiberscope
   fibrescopes: fiberscopes
+  fibreware: fiberware
   fibrisation: fiberization
   fibrise: fiberize
   fibrised: fiberized
+  fibriser: fiberizer
+  fibrisers: fiberizers
   fibrises: fiberizes
   fibrising: fiberizing
   fibrization: fiberization
   fibrize: fiberize
   fibrized: fiberized
+  fibrizer: fiberizer
+  fibrizers: fiberizers
   fibrizes: fiberizes
   fibrizing: fiberizing
   fictionisation: fictionization
@@ -1472,6 +1495,7 @@ swap:
   fragmentising: fragmentizing
   framboesia: frambesia
   framboesias: frambesias
+  fred: ferd
   freity: ferity
   fribourg: friborg
   frictionise: frictionize
@@ -1483,27 +1507,3 @@ swap:
   frivolled: frivoled
   frivoller: frivoler
   frivollers: frivolers
-  frivolling: frivoling
-  frowsier: frowzier
-  frowsiest: frowziest
-  frowsy: frowzy
-  fueliser: fuelizer
-  fuelisers: fuelizers
-  fuelled: fueled
-  fueller: fueler
-  fuellers: fuelers
-  fuelling: fueling
-  fulfil: fulfill
-  fulfilment: fulfillment
-  fulfilments: fulfillments
-  fulfils: fulfills
-  fulgour: fulgor
-  fulgourous: fulgorous
-  fulgours: fulgors
-  functionalise: functionalize
-  functionalises: functionalizes
-  functionise: functionize
-  functionises: functionizes
-  funeralise: funeralize
-  funeralises: funeralizes
-  furculae: furcule

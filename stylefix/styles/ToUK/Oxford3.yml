@@ -7,6 +7,24 @@ ignorecase: true
 action:
   name: replace
 swap:
+  overemotionalises: overemotionalizes
+  overfertilisation: overfertilization
+  overhumanise: overhumanize
+  overhumanises: overhumanizes
+  overindustrialisation: overindustrialization
+  overindustrialisations: overindustrializations
+  overindustrialise: overindustrialize
+  overindustrialises: overindustrializes
+  overnationalisation: overnationalization
+  overnationalisations: overnationalizations
+  overrapturise: overrapturize
+  overrapturises: overrapturizes
+  overrationalise: overrationalize
+  overrationalises: overrationalizes
+  oversentimentalise: oversentimentalize
+  oversentimentalises: oversentimentalizes
+  oversystematise: oversystematize
+  oversystematises: oversystematizes
   overunionised: overunionized
   overunioniseds: overunionizeds
   overurbanisation: overurbanization
@@ -71,6 +89,7 @@ swap:
   panegyrises: panegyrizes
   panegyrising: panegyrizing
   panelised: panelized
+  panelization: panellization
   pantheonisation: pantheonization
   pantheonisations: pantheonizations
   pantheonise: pantheonize
@@ -884,6 +903,8 @@ swap:
   reutilising: reutilizing
   revaporise: revaporize
   revaporises: revaporizes
+  revapourisation: revaporization
+  revapourisations: revaporizations
   revelationise: revelationize
   revelationises: revelationizes
   revisualisation: revisualization
@@ -1486,24 +1507,3 @@ swap:
   tartarised: tartarized
   tartarises: tartarizes
   tartarising: tartarizing
-  tautologise: tautologize
-  tautologised: tautologized
-  tautologises: tautologizes
-  tautologising: tautologizing
-  tavernise: tavernize
-  tavernises: tavernizes
-  taxidermise: taxidermize
-  taxidermised: taxidermized
-  taxidermises: taxidermizes
-  taxidermising: taxidermizing
-  technicalisation: technicalization
-  technicalise: technicalize
-  technicalises: technicalizes
-  technologise: technologize
-  tellurise: tellurize
-  tellurised: tellurized
-  tellurises: tellurizes
-  tellurising: tellurizing
-  templise: templize
-  templises: templizes
-  temporalise: temporalize

@@ -152,12 +152,16 @@ swap:
   anesthetisations: anaesthetizations
   anesthetise: anaesthetize
   anesthetised: anaesthetized
+  anesthetiser: anaesthetizer
+  anesthetisers: anaesthetizers
   anesthetises: anaesthetizes
   anesthetising: anaesthetizing
   anesthetization: anaesthetization
   anesthetizations: anaesthetizations
   anesthetize: anaesthetize
   anesthetized: anaesthetized
+  anesthetizer: anaesthetizer
+  anesthetizers: anaesthetizers
   anesthetizes: anaesthetizes
   anesthetizing: anaesthetizing
   angelicise: angelicize
@@ -1144,6 +1148,10 @@ swap:
   discanonisations: discanonizations
   discanonise: discanonize
   discanonises: discanonizes
+  discolorization: discolourization
+  discolorizations: discolourizations
+  discolourisation: discolourization
+  discolourisations: discolourizations
   disdenominationalise: disdenominationalize
   disdenominationalises: disdenominationalizes
   disdiplomatise: disdiplomatize
@@ -1499,11 +1507,3 @@ swap:
   euphuises: euphuizes
   euphuising: euphuizing
   europeanise: europeanize
-  europeanised: europeanized
-  europeanises: europeanizes
-  europeanising: europeanizing
-  eventualise: eventualize
-  eventualised: eventualized
-  eventualises: eventualizes
-  eventualising: eventualizing
-  evolutionise: evolutionize

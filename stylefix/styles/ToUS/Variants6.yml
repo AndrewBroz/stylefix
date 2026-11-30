@@ -7,6 +7,59 @@ ignorecase: true
 action:
   name: replace
 swap:
+  smidgin: smidgen
+  smidgins: smidgens
+  smoulder: smolder
+  smouldered: smoldered
+  smouldering: smoldering
+  smoulders: smolders
+  snivellings: snivelings
+  snobsnivelling: snobsniveling
+  snowplough: snowplow
+  snowploughs: snowplows
+  snowshoed: snowshed
+  snuffcoloured: snuffcolored
+  soberise: soberize
+  soberised: soberized
+  soberises: soberizes
+  soberising: soberizing
+  sockdologising: sockdologizing
+  soe: se
+  soldierise: soldierize
+  soldierises: soldierizes
+  solecise: solecize
+  solecised: solecized
+  solecises: solecizes
+  solecising: solecizing
+  soliloquisingly: soliloquizingly
+  soliloquisings: soliloquizings
+  solmisation: solmization
+  solmisations: solmizations
+  solonisation: solonization
+  solonisations: solonizations
+  solutise: solutize
+  solutiser: solutizer
+  solutisers: solutizers
+  solutises: solutizes
+  somaesthesia: somesthesia
+  somaesthesis: somesthesis
+  sombreish: somberish
+  sombrely: somberly
+  sombreness: somberness
+  sombrenesses: sombernesses
+  sombrer: somberer
+  sombrest: somberest
+  somniloquise: somniloquize
+  somniloquised: somniloquized
+  somniloquises: somniloquizes
+  somniloquising: somniloquizing
+  sonantised: sonantized
+  sonantiseds: sonantizeds
+  sonnetisation: sonnetization
+  sonnetise: sonnetize
+  sonnetised: sonnetized
+  sonnetises: sonnetizes
+  sonnetising: sonnetizing
   sorbitisation: sorbitization
   sorbitisations: sorbitizations
   sorbitise: sorbitize
@@ -18,6 +71,7 @@ swap:
   sororises: sororizes
   sororising: sororizing
   soufflaed: souffled
+  soultre: soulter
   sourd: sord
   sourdine: sordine
   sourdines: sordines
@@ -50,12 +104,13 @@ swap:
   specificises: specificizes
   specimenise: specimenize
   specimenises: specimenizes
+  spectrelike: specterlike
+  spectrelikes: specterlikes
   spectrocolourimetry: spectrocolorimetry
   spelaean: spelean
   spelaeological: speleological
   spelaeothem: speleothem
   spelaeothems: speleothems
-  spere: speer
   spermatorrhoea: spermatorrhea
   spermatorrhoeas: spermatorrheas
   speronaroes: speronares
@@ -91,6 +146,7 @@ swap:
   splenisation: splenization
   splenisations: splenizations
   spoilt: spoiled
+  spyre: spyer
   squamae: squame
   squamulae: squamule
   stabilisator: stabilizator
@@ -254,6 +310,8 @@ swap:
   sultanises: sultanizes
   summerise: summerize
   summerises: summerizes
+  superacknowledgement: superacknowledgment
+  superacknowledgements: superacknowledgments
   supercanonisation: supercanonization
   supercanonisations: supercanonizations
   supercarbonisation: supercarbonization
@@ -295,7 +353,6 @@ swap:
   supersubtiliseds: supersubtilizeds
   supersulphurise: supersulphurize
   supersulphurises: supersulphurizes
-  sures: suers
   surgerise: surgerize
   surgerises: surgerizes
   surprisal: surprizal
@@ -385,9 +442,14 @@ swap:
   syphon: siphon
   syphoned: siphoned
   syphoning: siphoning
+  syphonless: siphonless
+  syphonlesses: siphonlesses
+  syphonlike: siphonlike
+  syphonlikes: siphonlikes
   syphonophore: siphonophore
   syphonostele: siphonostele
   syphonostelic: siphonostelic
+  syphonostely: siphonostely
   syphons: siphons
   syringocoele: syringocele
   systemisable: systemizable
@@ -505,14 +567,13 @@ swap:
   tenementisations: tenementizations
   tenementise: tenementize
   tenementises: tenementizes
-  teres: teers
+  tenthmetre: tenthmeter
   terminalisation: terminalization
   terminalisations: terminalizations
   terminalised: terminalized
   terminaliseds: terminalizeds
   ternise: ternize
   ternises: ternizes
-  terrae: terre
   terrestrialise: terrestrialize
   terrestrialises: terrestrializes
   territorialisation: territorialization
@@ -551,6 +612,10 @@ swap:
   theatregoers: theatergoers
   theatregoing: theatergoing
   theatregoings: theatergoings
+  theatreless: theaterless
+  theatrelesses: theaterlesses
+  theatrelike: theaterlike
+  theatrelikes: theaterlikes
   theatricalisation: theatricalization
   theatricalisations: theatricalizations
   theatricalise: theatricalize
@@ -585,8 +650,6 @@ swap:
   thraldom: thralldom
   thraldoms: thralldoms
   threap: therap
-  threeness: thereness
-  threenesses: therenesses
   thronise: thronize
   thronises: thronizes
   throughway: thruway
@@ -679,15 +742,13 @@ swap:
   transcolour: transcolor
   transcolouration: transcoloration
   transcolourations: transcolorations
+  transcolourest: transcolorrest
   transparentise: transparentize
   transparentises: transparentizes
   travellings: travelings
   travelog: travelogue
   travelogs: travelogues
   tref: terf
-  trema: terma
-  trematic: termatic
-  trets: terts
   triaene: triene
   trialisation: trialization
   trialled: trialed
@@ -764,8 +825,6 @@ swap:
   tutorised: tutorized
   tutorises: tutorizes
   tutorising: tutorizing
-  twire: twier
-  twires: twiers
   typhaemia: typhemia
   typhloenteritis: typhlenteritis
   typhoaemia: typhoemia
@@ -884,6 +943,7 @@ swap:
   uncelestialised: uncelestialized
   uncelestialiseds: uncelestializeds
   uncentralised: uncentralized
+  uncentre: uncenter
   uncharacterised: uncharacterized
   uncharacterisedder: uncharacterizedder
   uncharacteriseddest: uncharacterizeddest
@@ -932,7 +992,6 @@ swap:
   uncolouredness: uncoloredness
   uncolourednesses: uncolorednesses
   uncoloureds: uncoloreds
-  unconcreted: unconcerted
   unconventionalise: unconventionalize
   unconventionalises: unconventionalizes
   uncriticisable: uncriticizable
@@ -952,6 +1011,8 @@ swap:
   uncrystallised: uncrystallized
   uncurricularised: uncurricularized
   uncurriculariseds: uncurricularizeds
+  undefence: undefense
+  undefences: undefenses
   undemagnetisable: undemagnetizable
   undemagnetisables: undemagnetizables
   undemocratisation: undemocratization
@@ -1241,6 +1302,10 @@ swap:
   unmesmerisedder: unmesmerizedder
   unmesmeriseddest: unmesmerizeddest
   unmesmerises: unmesmerizes
+  unmetallised: unmetalized
+  unmetalliseds: unmetalizeds
+  unmetallized: unmetalized
+  unmetallizeds: unmetalizeds
   unmethodised: unmethodized
   unmethodisedder: unmethodizedder
   unmethodiseddest: unmethodizeddest
@@ -1442,68 +1507,3 @@ swap:
   unprotestantising: unprotestantizing
   unpublicised: unpublicized
   unpulverise: unpulverize
-  unpulverised: unpulverized
-  unpulverisedder: unpulverizedder
-  unpulveriseddest: unpulverizeddest
-  unpulverises: unpulverizes
-  unquantised: unquantized
-  unradicalise: unradicalize
-  unradicalises: unradicalizes
-  unrancoured: unrancored
-  unrancouredder: unrancoredder
-  unrancoureddest: unrancoreddest
-  unrancoureds: unrancoreds
-  unrancourous: unrancorous
-  unrationalised: unrationalized
-  unrationalising: unrationalizing
-  unrealisable: unrealizable
-  unrealisables: unrealizables
-  unrealise: unrealize
-  unrealised: unrealized
-  unrealises: unrealizes
-  unrealising: unrealizing
-  unrealisings: unrealizings
-  unrecognisable: unrecognizable
-  unrecognisabler: unrecognizabler
-  unrecognisablest: unrecognizablest
-  unrecognisably: unrecognizably
-  unrecognised: unrecognized
-  unrecognising: unrecognizing
-  unrecognisingly: unrecognizingly
-  unregularised: unregularized
-  unreorganised: unreorganized
-  unreorganisedder: unreorganizedder
-  unreorganiseddest: unreorganizeddest
-  unrevelationise: unrevelationize
-  unrevelationises: unrevelationizes
-  unrivalled: unrivaled
-  unrivalledder: unrivaledder
-  unrivalleddest: unrivaleddest
-  unromanised: unromanized
-  unromanticised: unromanticized
-  unromanticisedder: unromanticizedder
-  unromanticiseddest: unromanticizeddest
-  unromanticiseds: unromanticizeds
-  unroyalised: unroyalized
-  unroyaliseds: unroyalizeds
-  unrumoured: unrumored
-  unrumouredder: unrumoredder
-  unrumoureddest: unrumoreddest
-  unsatirisable: unsatirizable
-  unsatirise: unsatirize
-  unsatirised: unsatirized
-  unsatirisedder: unsatirizedder
-  unsatiriseddest: unsatirizeddest
-  unsatirises: unsatirizes
-  unsavoured: unsavored
-  unsavouredder: unsavoredder
-  unsavoureddest: unsavoreddest
-  unsavouredly: unsavoredly
-  unsavouredness: unsavoredness
-  unsavourier: unsavorier
-  unsavouries: unsavories
-  unsavouriest: unsavoriest
-  unsavourilier: unsavorilier
-  unsavourilies: unsavorilies
-  unsavouriliest: unsavoriliest
-  unsavourily: unsavorily

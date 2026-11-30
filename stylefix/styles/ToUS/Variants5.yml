@@ -7,6 +7,65 @@ ignorecase: true
 action:
   name: replace
 swap:
+  penalisables: penalizables
+  penalisablest: penalizablest
+  pencillings: pencilings
+  penelopise: penelopize
+  penelopised: penelopized
+  penelopises: penelopizes
+  penelopising: penelopizing
+  pennae: penne
+  pensae: pense
+  peptisable: peptizable
+  peptisables: peptizables
+  peptisation: peptization
+  peptisations: peptizations
+  peptise: peptize
+  peptised: peptized
+  peptiser: peptizer
+  peptisers: peptizers
+  peptises: peptizes
+  peptising: peptizing
+  peptonaemia: peptonemia
+  peptonisation: peptonization
+  peptonisations: peptonizations
+  peptonise: peptonize
+  peptonised: peptonized
+  peptoniser: peptonizer
+  peptonises: peptonizes
+  peptonising: peptonizing
+  peraea: perea
+  peraeon: pereon
+  peraeopod: pereopod
+  peraeopods: pereopods
+  perchloroethane: perchlorethane
+  perchloroethylene: perchlorethylene
+  percussionise: percussionize
+  percussionises: percussionizes
+  perdicinae: perdicine
+  perennialise: perennialize
+  perennialises: perennializes
+  perfectivise: perfectivize
+  perfectivises: perfectivizes
+  perfervour: perfervor
+  perfervours: perfervors
+  pericaecal: pericecal
+  pericaecitis: pericecitis
+  pericentre: pericenter
+  perichaete: perichete
+  pericopae: pericope
+  periodicalise: periodicalize
+  periodicalises: periodicalizes
+  periodisation: periodization
+  periodisations: periodizations
+  periodise: periodize
+  periodised: periodized
+  periodises: periodizes
+  periodising: periodizing
+  perioesophageal: periesophageal
+  peroxidise: peroxidize
+  peroxidised: peroxidized
+  peroxidisement: peroxidizement
   peroxidisements: peroxidizements
   peroxidises: peroxidizes
   peroxidising: peroxidizing
@@ -131,10 +190,11 @@ swap:
   phrenologises: phrenologizes
   phrenologising: phrenologizing
   phytohaemagglutinin: phytohemagglutinin
-  phytooecology: phytoecology
   piarhaemic: piarhemic
   picogramme: picogram
   picogrammes: picograms
+  picometre: picometer
+  picometres: picometers
   pictorialisation: pictorialization
   pictorialisations: pictorializations
   pictorialise: pictorialize
@@ -321,6 +381,10 @@ swap:
   potentised: potentized
   potentises: potentizes
   potentising: potentizing
+  poudre: pouder
+  poudres: pouders
+  pouldre: poulder
+  pouldres: poulders
   pourer: porer
   pourers: porers
   pouringly: poringly
@@ -404,8 +468,9 @@ swap:
   preacherise: preacherize
   preacherises: preacherizes
   preacid: peracid
-  preact: peract
-  preacute: peracute
+  preacidity: peracidity
+  preacknowledgement: preacknowledgment
+  preacknowledgements: preacknowledgments
   preaemptor: preemptor
   preaestival: preestival
   preaexistent: preexistent
@@ -418,7 +483,6 @@ swap:
   prebaptise: prebaptize
   prebaptises: prebaptizes
   precancellation: precancelation
-  prechloric: perchloric
   precisionise: precisionize
   precisionises: precisionizes
   precivilisation: precivilization
@@ -436,8 +500,6 @@ swap:
   precolours: precolors
   precriticise: precriticize
   precriticises: precriticizes
-  precurrent: percurrent
-  predy: perdy
   prefavour: prefavor
   prefavourable: prefavorable
   prefavourables: prefavorables
@@ -454,7 +516,6 @@ swap:
   preflavouring: preflavoring
   preflavourings: preflavorings
   preflavours: preflavors
-  prefoliations: perfoliations
   preformative: performative
   pregalvanise: pregalvanize
   pregalvanises: pregalvanizes
@@ -464,7 +525,6 @@ swap:
   preinitialised: preinitialized
   preinitialises: preinitializes
   preinitialising: preinitializing
-  prejink: perjink
   prejudgement: prejudgment
   prejudgements: prejudgments
   prelabour: prelabor
@@ -473,7 +533,6 @@ swap:
   prelatised: prelatized
   prelatises: prelatizes
   prelatising: prelatizing
-  prelingual: perlingual
   prelocalisation: prelocalization
   prelocalisations: prelocalizations
   premillennialise: premillennialize
@@ -483,12 +542,11 @@ swap:
   premisses: premises
   premonopolise: premonopolize
   premonopolises: premonopolizes
-  prenasal: pernasal
   prenomen: praenomen
   prenomens: praenomens
   preoesophageal: preesophageal
-  preoral: peroral
-  preorally: perorally
+  preoffence: preoffense
+  preoffences: preoffenses
   preorganisation: preorganization
   preorganisations: preorganizations
   preorganise: preorganize
@@ -506,12 +564,10 @@ swap:
   prerecognise: prerecognize
   prerecognises: prerecognizes
   prese: perse
-  presolve: persolve
   prespecialise: prespecialize
   prespecialises: prespecializes
   presplendour: presplendor
   presplendours: presplendors
-  prest: perst
   prestandardisation: prestandardization
   prestandardisations: prestandardizations
   prestandardise: prestandardize
@@ -581,6 +637,7 @@ swap:
   profanises: profanizes
   professionise: professionize
   professionises: professionizes
+  profre: profer
   programed: programmed
   programer: programmer
   programers: programmers
@@ -599,7 +656,6 @@ swap:
   prolusionises: prolusionizes
   pronominalisation: pronominalization
   pronominalise: pronominalize
-  prooemium: proemium
   propositionise: propositionize
   propositionises: propositionizes
   propraetor: propretor
@@ -688,7 +744,6 @@ swap:
   pupilises: pupilizes
   puppetise: puppetize
   puppetises: puppetizes
-  pures: puers
   puritanise: puritanize
   puritanised: puritanized
   puritanises: puritanizes
@@ -699,7 +754,6 @@ swap:
   pygmaean: pygmean
   pyjama: pajama
   pyjamas: pajamas
-  pyjamased: pajamaed
   pyorrhoea: pyorrhea
   pyorrhoeal: pyorrheal
   pyorrhoealer: pyorrhealer
@@ -772,7 +826,6 @@ swap:
   radiumisations: radiumizations
   radiumise: radiumize
   radiumises: radiumizes
-  rampire: rampier
   raphae: raphe
   raphidae: raphide
   rapturise: rapturize
@@ -816,8 +869,6 @@ swap:
   rebaptised: rebaptized
   rebaptises: rebaptizes
   rebaptising: rebaptizing
-  rebia: erbia
-  rebias: erbias
   rebourbonise: rebourbonize
   rebourbonises: rebourbonizes
   rebrutalise: rebrutalize
@@ -998,7 +1049,8 @@ swap:
   resensitisations: resensitizations
   resensitise: resensitize
   resensitises: resensitizes
-  reses: erses
+  resepulchre: resepulcher
+  resepulchres: resepulchers
   resh: ersh
   reshoes: reshes
   resinise: resinize
@@ -1039,10 +1091,10 @@ swap:
   reutilised: reutilized
   reutilises: reutilizes
   reutilising: reutilizing
-  revalenta: ervalenta
-  revalentas: ervalentas
   revaporise: revaporize
   revaporises: revaporizes
+  revapourisation: revaporization
+  revapourisations: revaporizations
   revelationise: revelationize
   revelationises: revelationizes
   revellings: revelings
@@ -1110,8 +1162,6 @@ swap:
   rivalless: rivaless
   rivallesses: rivalesses
   roentgenise: roentgenize
-  rooed: roed
-  rore: roer
   rouble: ruble
   roubles: rubles
   royalisation: royalization
@@ -1150,6 +1200,9 @@ swap:
   sabbatised: sabbatized
   sabbatises: sabbatizes
   sabbatising: sabbatizing
+  sabrebill: saberbill
+  sabrelike: saberlike
+  sabrelikes: saberlikes
   sabretooth: sabertooth
   saccharisation: saccharization
   saccharisations: saccharizations
@@ -1184,7 +1237,6 @@ swap:
   salinise: salinize
   salinises: salinizes
   saltires: saltiers
-  saltirewise: saltierwise
   sanctuarise: sanctuarize
   sanctuarised: sanctuarized
   sanctuarises: sanctuarizes
@@ -1255,7 +1307,9 @@ swap:
   scepticism: skepticism
   scepticisms: skepticisms
   sceptics: skeptics
+  sceptredom: scepterdom
   sceptreless: scepterless
+  sceptrelesses: scepterlesses
   schedulise: schedulize
   schedulises: schedulizes
   schillerisation: schillerization
@@ -1372,7 +1426,6 @@ swap:
   serpentised: serpentized
   serpentises: serpentizes
   serpentising: serpentizing
-  serrae: serre
   servilise: servilize
   servilises: servilizes
   setulae: setule
@@ -1432,7 +1485,6 @@ swap:
   skeletonising: skeletonizing
   skepticise: skepticize
   skepticises: skepticizes
-  skere: skeer
   skilful: skillful
   skilfully: skillfully
   skilfulness: skillfulness
@@ -1455,55 +1507,3 @@ swap:
   smidgeon: smidgen
   smidgeons: smidgens
   smidges: smidgens
-  smidgin: smidgen
-  smidgins: smidgens
-  smoulder: smolder
-  smouldered: smoldered
-  smouldering: smoldering
-  smoulders: smolders
-  snivellings: snivelings
-  snobsnivelling: snobsniveling
-  snowplough: snowplow
-  snowploughs: snowplows
-  snowshoed: snowshed
-  snuffcoloured: snuffcolored
-  soberise: soberize
-  soberised: soberized
-  soberises: soberizes
-  soberising: soberizing
-  sockdologising: sockdologizing
-  soe: se
-  soldierise: soldierize
-  soldierises: soldierizes
-  solecise: solecize
-  solecised: solecized
-  solecises: solecizes
-  solecising: solecizing
-  soliloquisingly: soliloquizingly
-  soliloquisings: soliloquizings
-  solmisation: solmization
-  solmisations: solmizations
-  solonisation: solonization
-  solonisations: solonizations
-  solutise: solutize
-  solutiser: solutizer
-  solutisers: solutizers
-  solutises: solutizes
-  somaesthesia: somesthesia
-  somaesthesis: somesthesis
-  sombrely: somberly
-  sombreness: somberness
-  sombrenesses: sombernesses
-  sombrer: somberer
-  sombrest: somberest
-  somniloquise: somniloquize
-  somniloquised: somniloquized
-  somniloquises: somniloquizes
-  somniloquising: somniloquizing
-  sonantised: sonantized
-  sonantiseds: sonantizeds
-  sonnetisation: sonnetization
-  sonnetise: sonnetize
-  sonnetised: sonnetized
-  sonnetises: sonnetizes
-  sonnetising: sonnetizing
